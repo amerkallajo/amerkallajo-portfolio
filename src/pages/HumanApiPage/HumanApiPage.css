@@ -92,7 +92,7 @@
 
 .header-copy {
   min-height: 42px;
-  margin-left: 1.25rem;
+  margin-inline-start: 1.25rem;
   padding: 0 1.1rem;
   border: 1px solid var(--ink);
   background: var(--ink);
@@ -120,7 +120,7 @@
 .hero-v2::after {
   content: "";
   position: absolute;
-  right: 27%;
+  inset-inline-end: 27%;
   bottom: -10vw;
   width: 32vw;
   aspect-ratio: 1;
@@ -147,7 +147,7 @@
   display: inline-block;
   width: 0.55rem;
   height: 0.55rem;
-  margin-right: 0.45rem;
+  margin-inline-end: 0.45rem;
   border-radius: 50%;
   background: #15935a;
 }
@@ -675,13 +675,13 @@
   gap: 0;
   margin-top: 2.5rem;
   border-top: 1px solid var(--ink);
-  border-left: 1px solid var(--ink);
+  border-inline-start: 1px solid var(--ink);
 }
 
 .evidence-links a {
   flex: 1 1 230px;
   padding: 1rem;
-  border-right: 1px solid var(--ink);
+  border-inline-end: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   font-family: var(--mono);
   font-size: 0.68rem;
@@ -701,13 +701,13 @@
   gap: 0;
   margin-top: 2.5rem;
   border-top: 1px solid var(--ink);
-  border-left: 1px solid var(--ink);
+  border-inline-start: 1px solid var(--ink);
 }
 
 .thinking-grid article {
   min-height: 220px;
   padding: 1.5rem;
-  border-right: 1px solid var(--ink);
+  border-inline-end: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
 
@@ -789,7 +789,7 @@
 
 .signal-list--fit {
   background: #d9e7d9;
-  border-right: 1px solid var(--ink);
+  border-inline-end: 1px solid var(--ink);
 }
 
 .signal-list--risk {
@@ -804,14 +804,15 @@
 
 .signal-list li {
   position: relative;
-  padding: 0.8rem 0 0.8rem 1.5rem;
+  padding-block: 0.8rem;
+  padding-inline: 1.5rem 0;
   border-bottom: 1px solid var(--line);
 }
 
 .signal-list li::before {
   content: "+";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   font-family: var(--mono);
   font-weight: 800;
 }
@@ -822,7 +823,8 @@
 
 .recommendation-section blockquote {
   margin-top: 3rem;
-  padding: 2rem 0 0 clamp(1.5rem, 5vw, 6rem);
+  padding-block: 2rem 0;
+  padding-inline: clamp(1.5rem, 5vw, 6rem) 0;
   border-top: 1px solid var(--ink);
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.5rem, 3vw, 3.25rem);
@@ -985,7 +987,7 @@
   }
 
   .header-copy {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .hero-v2 {
@@ -1009,7 +1011,7 @@
 
   .hero-actions .text-link {
     width: 100%;
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 
   .hero-v2__stamp {
@@ -1092,12 +1094,12 @@
   }
 
   .signal-list--fit {
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--ink);
   }
 
   .recommendation-section blockquote {
-    padding-left: 1.5rem;
+    padding-inline-start: 1.5rem;
   }
 
   .protocol-section,

@@ -11,43 +11,36 @@ const repo = (name) => `https://github.com/amerkallajo/${name}`;
 const image = (slug) => `/images/work/${slug}.webp`;
 
 export const CATEGORIES = [
-  { id: 'all', label: 'All' },
-  { id: 'client', label: 'Business websites' },
-  { id: 'product', label: 'Products & platforms' },
-  { id: 'dashboard', label: 'Dashboards & tools' },
-  { id: 'game', label: 'Games' },
-  { id: 'automation', label: 'AI & automation' },
+  { id: 'all' },
+  { id: 'client' },
+  { id: 'product' },
+  { id: 'dashboard' },
+  { id: 'game' },
+  { id: 'automation' },
 ];
-
-export const STATUS_LABELS = {
-  live: 'Live',
-  demo: 'Live demo',
-  private: 'Not hosted',
-  native: 'Desktop',
-};
 
 export const PROJECTS = [
   // Business websites
   {
-    id: 'afandi-group', title: 'Afandi Group', category: 'client', year: 2026, status: 'live', featured: true,
+    id: 'afandi-group', title: 'Afandi Group', category: 'client', year: 2026, status: 'live',
     summary: 'Arabic and English site for a Damascus architecture, interiors and real-estate group, with an animated observatory hero.',
     stack: ['React', 'TypeScript', 'Vite'], languages: 'AR / EN',
     url: demo('afandi-group'), domain: 'https://alafandi.pro/', image: image('afandi-group'),
   },
   {
-    id: 'benfresh', title: 'BenFresh Reinigung', category: 'client', year: 2025, status: 'live', featured: true,
+    id: 'benfresh', title: 'BenFresh Reinigung', category: 'client', year: 2025, status: 'live',
     summary: 'Cleaning company site in Cologne with a price calculator, contact forms and full legal pages.',
     stack: ['Next.js', 'React', 'TypeScript'], languages: 'DE',
     url: demo('benfresh'), domain: 'https://www.benfresh.de/', image: image('benfresh'),
   },
   {
-    id: 'econic-media', title: 'Econic Media', category: 'client', year: 2026, status: 'demo', featured: true,
+    id: 'econic-media', title: 'Econic Media', category: 'client', year: 2026, status: 'demo',
     summary: 'Website for my own web studio in three languages, with services, case studies and an email-first contact path.',
     stack: ['React', 'TypeScript', 'Three.js'], languages: 'EN / DE / AR',
     url: demo('econic-media'), domain: 'https://econicmedia.vercel.app/', domainLabel: 'Earlier version', image: image('econic-media'),
   },
   {
-    id: 'tatiana-garder', title: 'Tatiana Garder Steuerberatung', category: 'client', year: 2026, status: 'demo', featured: true,
+    id: 'tatiana-garder', title: 'Tatiana Garder Steuerberatung', category: 'client', year: 2026, status: 'demo',
     summary: 'Tax adviser website with a fee calculator, appointment calendar, dark mode and a Russian version.',
     stack: ['React', 'TypeScript', 'Vite'], languages: 'DE / RU',
     url: demo('tatiana-garder'), image: image('tatiana-garder'),
@@ -71,7 +64,7 @@ export const PROJECTS = [
     url: demo('eyad'), image: image('eyad'),
   },
   {
-    id: 'easy-food', title: 'Easy Food', category: 'client', year: 2026, status: 'live', featured: true,
+    id: 'easy-food', title: 'Easy Food', category: 'client', year: 2026, status: 'live',
     summary: 'Healthy takeaway concept in Damascus: brand identity, kitchen plans and an interactive 3D kitchen.',
     stack: ['HTML', 'CSS', '3D'], languages: 'AR',
     url: 'https://amerkallajo.github.io/easy-food/', source: repo('easy-food'), image: image('easy-food'),
@@ -109,19 +102,19 @@ export const PROJECTS = [
 
   // Products and platforms
   {
-    id: 'uae-tax', title: 'UAE Corporate Tax Engine', category: 'product', year: 2026, status: 'live', featured: true,
+    id: 'uae-tax', title: 'UAE Corporate Tax Engine', category: 'product', year: 2026, status: 'live',
     summary: 'Client intake and qualification for accounting firms: guided assessment, scoring and a firm console.',
     stack: ['TypeScript', 'React', 'Cloudflare'], languages: 'EN / AR',
     url: 'https://amerkallajo.github.io/uae-tax-engine-demo/', domain: 'https://uae-tax-client-engine.econic.workers.dev/', source: repo('uae-tax-engine-demo'), image: image('uae-tax'),
   },
   {
-    id: 'riwaq-medical', title: 'Riwaq Medical', category: 'product', year: 2026, status: 'demo', featured: true,
+    id: 'riwaq-medical', title: 'Riwaq Medical', category: 'product', year: 2026, status: 'demo',
     summary: 'Clinic management: appointments, patients, doctors, accounts, invoices, inventory and online booking.',
     stack: ['React', 'TypeScript', 'Vite'], languages: 'AR / EN',
     url: demo('riwaq-medical'), image: image('riwaq-medical'),
   },
   {
-    id: 'freela', title: 'Freela Syria', category: 'product', year: 2025, status: 'demo', featured: true,
+    id: 'freela', title: 'Freela Syria', category: 'product', year: 2025, status: 'demo',
     summary: 'Freelance marketplace for Syrian experts, with a landing site in two languages and expert listings.',
     stack: ['Next.js', 'TypeScript', 'Tailwind'], languages: 'AR / EN',
     url: demo('freela'), image: image('freela'),
@@ -171,7 +164,7 @@ export const PROJECTS = [
 
   // Dashboards and tools
   {
-    id: 'taxi-fuel', title: 'Road Cost', category: 'dashboard', year: 2026, status: 'live', featured: true,
+    id: 'taxi-fuel', title: 'Road Cost', category: 'dashboard', year: 2026, status: 'live',
     summary: 'Trip cost calculator with a map, saved cars, expenses and a journal. Works offline after the first load.',
     stack: ['JavaScript', 'PWA', 'Maps'], languages: 'AR / EN',
     url: 'https://amerkallajo.github.io/taxi-fuel-calculator/', source: repo('taxi-fuel-calculator'), image: image('taxi-fuel'),
@@ -221,7 +214,7 @@ export const PROJECTS = [
 
   // Games
   {
-    id: 'saltline', title: 'Saltline Online', category: 'game', year: 2026, status: 'live', featured: true,
+    id: 'saltline', title: 'Saltline Online', category: 'game', year: 2026, status: 'live',
     summary: 'Browser shooter extended with online free-for-all rooms and shareable invites.',
     stack: ['JavaScript', 'WebGL', 'WebSocket'], languages: 'EN',
     note: 'Builds on the original single-player game by Felix.',
@@ -242,7 +235,7 @@ export const PROJECTS = [
 
   // AI and automation
   {
-    id: 'swarm', title: 'SWARM', category: 'automation', year: 2026, status: 'live', linkLabel: 'View code',
+    id: 'swarm', title: 'SWARM', category: 'automation', year: 2026, status: 'live',
     summary: 'Outreach system that audits websites, scores leads and drafts email, with approval required before sending.',
     stack: ['TypeScript', 'MCP', 'SQLite'], languages: 'AR / DE / EN',
     source: repo('swarm'), image: null,
@@ -260,5 +253,3 @@ export const PROJECTS = [
     note: 'Runs locally because it holds business contact data.', image: null,
   },
 ];
-
-export const HOSTED_COUNT = PROJECTS.filter((project) => project.url).length;

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useLang } from '../../i18n/useLang.js';
 import styles from './GalleryGrid.module.css';
 
 const containerVariants = {
@@ -24,6 +25,7 @@ const itemVariants = {
 };
 
 function GalleryGrid({ items = [], onItemClick }) {
+  const { t } = useLang();
   return (
     <motion.div
       className={styles.grid}
@@ -42,7 +44,7 @@ function GalleryGrid({ items = [], onItemClick }) {
         ))
       ) : (
         <motion.div className={styles.emptyState} variants={itemVariants}>
-          <p>Gallery items will appear here</p>
+          <p>{t.photos.empty}</p>
         </motion.div>
       )}
     </motion.div>

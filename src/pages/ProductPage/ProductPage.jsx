@@ -3,11 +3,13 @@ import { motion } from 'framer-motion';
 import BackButton from '../../components/BackButton/BackButton';
 import GalleryGrid from '../../components/GalleryGrid/GalleryGrid';
 import Lightbox from '../../components/Lightbox/Lightbox';
+import { useLang } from '../../i18n/useLang.js';
 import { PAGE_CONTENT } from '../../utils/constants';
 import styles from './ProductPage.module.css';
 
 function ProductPage() {
-  const { title, description, items } = PAGE_CONTENT.product;
+  const { t: { photos: t } } = useLang();
+  const items = PAGE_CONTENT.product.items.map(t.item);
   const [selectedIndex, setSelectedIndex] = useState(-1);
 
   const handleItemClick = (item) => {
@@ -31,14 +33,14 @@ function ProductPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
         >
-          {title}
+          {t.title}
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
         >
-          {description}
+          {t.description}
         </motion.p>
       </header>
 

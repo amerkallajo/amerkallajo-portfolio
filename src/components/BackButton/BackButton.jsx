@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useLang } from '../../i18n/useLang.js';
 import styles from './BackButton.module.css';
 
 function BackButton() {
+  const { t, home, dir } = useLang();
   return (
     <motion.div
       className={styles.container}
@@ -13,9 +15,9 @@ function BackButton() {
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
     >
-      <Link to="/" className={styles.backButton} aria-label="Back to hub">
-        <span className={styles.arrow}>←</span>
-        <span className={styles.label}>Back</span>
+      <Link to={home} className={styles.backButton} aria-label={t.backLabel}>
+        <span className={styles.arrow}>{dir === 'rtl' ? '→' : '←'}</span>
+        <span className={styles.label}>{t.back}</span>
       </Link>
     </motion.div>
   );

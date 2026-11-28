@@ -49,7 +49,7 @@
 }
 
 .work-filters button span {
-  margin-left: 0.3rem;
+  margin-inline-start: 0.3rem;
   color: var(--muted-ink);
   font-variant-numeric: tabular-nums;
   font-weight: 400;
@@ -128,7 +128,7 @@
 }
 
 .work-card__meta span:last-child {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
 }
 
@@ -233,7 +233,7 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding: clamp(1.25rem, 2.2vw, 2rem);
-  border-left: 1px solid var(--ink);
+  border-inline-start: 1px solid var(--ink);
 }
 
 .work-photos__copy strong {
@@ -267,7 +267,7 @@
 
   .work-photos__copy {
     border-top: 1px solid var(--ink);
-    border-left: 0;
+    border-inline-start: 0;
   }
 }
 

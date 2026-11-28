@@ -1,8 +1,10 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import { useLang } from '../../i18n/useLang.js';
 import styles from './Lightbox.module.css';
 
 function Lightbox({ images = [], selectedIndex = -1, onClose }) {
+    const { t: { photos: t } } = useLang();
     const [currentIndex, setCurrentIndex] = useState(selectedIndex);
     const [touchStart, setTouchStart] = useState(null);
     const [touchEnd, setTouchEnd] = useState(null);
@@ -110,9 +112,9 @@ function Lightbox({ images = [], selectedIndex = -1, onClose }) {
     const currentImage = images[currentIndex];
 
     const lightboxContent = (
-        <div className={styles.overlay}>
+        <div className={styles.overlay} dir="ltr">
             {/* Close button */}
-            <button className={styles.closeButton} onClick={onClose} aria-label="Close">
+            <button className={styles.closeButton} onClick={onClose} aria-label={t.close}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -123,7 +125,7 @@ function Lightbox({ images = [], selectedIndex = -1, onClose }) {
             <button 
                 className={`${styles.navButton} ${styles.prevButton}`} 
                 onClick={goToPrevious}
-                aria-label="Previous image"
+                aria-label={t.previous}
             >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <polyline points="15,18 9,12 15,6"></polyline>
@@ -141,7 +143,7 @@ function Lightbox({ images = [], selectedIndex = -1, onClose }) {
                 <div className={styles.imageWrapper} onClick={(e) => e.stopPropagation()}>
                     <img 
                         src={currentImage?.image} 
-                        alt={currentImage?.title || 'Gallery image'} 
+                        alt={currentImage?.title || t.image} 
                         className={styles.image}
                         draggable={false}
                     />
@@ -152,7 +154,7 @@ function Lightbox({ images = [], selectedIndex = -1, onClose }) {
             <button 
                 className={`${styles.navButton} ${styles.nextButton}`} 
                 onClick={goToNext}
-                aria-label="Next image"
+                aria-label={t.next}
             >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <polyline points="9,18 15,12 9,6"></polyline>
@@ -166,7 +168,7 @@ function Lightbox({ images = [], selectedIndex = -1, onClose }) {
 
             {/* Image title */}
             {currentImage?.title && (
-                <div className={styles.title}>{currentImage.title}</div>
+                <div className={styles.title} dir="auto">{currentImage.title}</div>
             )}
         </div>
     );

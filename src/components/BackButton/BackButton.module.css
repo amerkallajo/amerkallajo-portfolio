@@ -1,7 +1,7 @@
 .container {
   position: fixed;
   top: 1rem;
-  left: 1rem;
+  inset-inline-start: 1rem;
   z-index: 90;
 }
 .backButton {

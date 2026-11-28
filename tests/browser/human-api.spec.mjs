@@ -16,8 +16,11 @@ for (const viewport of viewports) {
     });
 
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/en/');
     await expect(page.getByRole('heading', { name: /don’t hire amer/i })).toBeVisible();
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.getByRole('heading', { name: /لا توظّف عامر/ })).toBeVisible();
     await expect(page.locator('main')).toHaveCount(1);
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -27,7 +30,7 @@ for (const viewport of viewports) {
 }
 
 test('fit evaluator produces an evidence-led prompt', async ({ page }) => {
-  await page.goto('/#evaluate');
+  await page.goto('/en/#evaluate');
   await page.getByLabel('Your actual problem').fill('Launch a physical product in Germany with a six-week deadline.');
   await page.getByRole('button', { name: 'Build decision packet' }).click();
   await expect(page.locator('pre')).toContainText('specific public evidence ID');
@@ -86,10 +89,28 @@ test('evidence images and portfolio routes are functional', async ({ page }) => 
     expect(await image.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
   }
 
-  for (const [route, heading] of [['/product', /Product Photography/], ['/web', /Everything I’ve built/]]) {
+  for (const [route, heading] of [['/product/', /تصوير المنتجات/], ['/en/product/', /Product Photography/], ['/web/', /كل ما بنيته/], ['/en/', /Everything I’ve built/]]) {
     await page.goto(route);
     await expect(page.getByRole('heading', { name: heading })).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
   }
+});
+
+test('Arabic works end to end and the language switch works', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.work-card')).toHaveCount(37);
+  await page.getByLabel('مشكلتك الفعلية').fill('أريد إطلاق منتج.');
+  await page.getByRole('button', { name: 'أنشئ ملف القرار' }).click();
+  await expect(page.locator('pre')).toContainText('درجة ملاءمة');
+  await page.getByRole('link', { name: 'English' }).first().click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('heading', { name: /Everything I’ve built/ })).toBeVisible();
+});
+
+test('English home has no serious accessibility violations', async ({ page }) => {
+  await page.goto('/en/');
+  await page.waitForTimeout(800);
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations.filter(({ impact }) => impact === 'serious' || impact === 'critical')).toEqual([]);
 });

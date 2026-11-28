@@ -22,6 +22,8 @@ function App() {
               </PageTransition>
             }
           />
+          <Route path="/en" element={<PageTransition><HomePage /></PageTransition>} />
+          <Route path="/en/product" element={<PageTransition><ProductPage /></PageTransition>} />
           <Route
             path="/product"
             element={

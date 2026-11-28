@@ -1,7 +1,9 @@
 {
-  "name": "Amer Kallajo — Human API #0001",
-  "short_name": "Human API",
-  "description": "Evidence-led professional interface for Amer Kallajo.",
+  "name": "عامر قلاجو",
+  "lang": "ar",
+  "dir": "rtl",
+  "short_name": "عامر قلاجو",
+  "description": "كل أعمال عامر قلاجو في مكان واحد.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f1efe8",
