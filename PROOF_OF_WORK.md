@@ -88,7 +88,7 @@ Status: current reference implementation. It proves ownership of this code histo
 
 ### freela-landing-page
 
-Status: public prototype repository. Its committed build output and broad “production-ready” language are not sufficient evidence of readiness, adoption, or outcomes. It is excluded from the positive capability ledger pending a tighter source audit and an externally verifiable deployment.
+Status: private since 2026-11-29, so it cannot be reviewed publicly. Its committed build output and broad “production-ready” language are not sufficient evidence of readiness, adoption, or outcomes. It is excluded from the positive capability ledger pending a tighter source audit and an externally verifiable deployment.
 
 ## Evidence gaps that matter
 
