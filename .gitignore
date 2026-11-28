@@ -42,3 +42,6 @@ playwright-report
 # Misc
 *.local
 
+# Static site build and leftover host state
+dist-pages
+.netlify

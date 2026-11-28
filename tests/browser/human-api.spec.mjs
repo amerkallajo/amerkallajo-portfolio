@@ -86,7 +86,7 @@ test('evidence images and portfolio routes are functional', async ({ page }) => 
     expect(await image.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
   }
 
-  for (const [route, heading] of [['/product', /Product Photography/], ['/web', /Web Design/]]) {
+  for (const [route, heading] of [['/product', /Product Photography/], ['/web', /Everything I’ve built/]]) {
     await page.goto(route);
     await expect(page.getByRole('heading', { name: heading })).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

@@ -14,7 +14,7 @@ export const SITE_CONFIG = {
   name: 'Amer Kallajo',
   tagline: 'Multidisciplinary Builder',
   description: 'Web, visual production, AI workflows, research, and commercial execution',
-  url: 'https://github.com/amerkallajo/amerkallajo-portfolio',
+  url: 'https://amerkallajo.github.io/',
 };
 
 // ================================
@@ -29,8 +29,8 @@ export const NAV_LINKS = [
   },
   {
     id: 'web',
-    label: 'Web Design',
-    path: '/web',
+    label: 'Work',
+    path: '/#work',
   },
 ];
 
@@ -116,40 +116,6 @@ export const PAGE_CONTENT = {
       { id: 28, title: 'Sip', description: 'Beverage photography', image: '/images/portfolio/sip-1.webp' },
       { id: 29, title: 'Sphinx Cat Feeder', description: 'Pet product', image: '/images/portfolio/sphinxcatfeeder-1.webp' },
       { id: 30, title: 'Jerky', description: 'Food photography', image: '/images/portfolio/jerky-1.webp' },
-    ],
-  },
-  web: {
-    title: 'Web Design',
-    description: 'Crafting stunning websites that transform brands and elevate businesses to new heights.',
-    items: [
-      {
-        id: 1,
-        title: 'Econic Media',
-        description: 'A public agency website presented here as an inspectable portfolio artifact. Authorship is asserted by this repository; commercial outcomes are not independently verified.',
-        image: '/images/web/econic-media.webp',
-        link: 'https://www.econicmedia.pro/'
-      },
-      {
-        id: 2,
-        title: 'Alafandi',
-        description: 'A live architecture and real-estate website presented as a portfolio artifact. The public page can be inspected; client outcomes are not independently verified.',
-        image: '/images/web/alafandi.webp',
-        link: 'https://alafandi.pro/'
-      },
-      {
-        id: 3,
-        title: 'Benfresh',
-        description: 'A live German business website whose footer publicly attributes Econic Media and displays Amer’s public WhatsApp number. This supports delivery, not performance claims.',
-        image: '/images/web/benfresh.webp',
-        link: 'https://www.benfresh.de/'
-      },
-      {
-        id: 4,
-        title: 'SUZ Reinigung',
-        description: 'A hosted website artifact presented by this repository. Treat authorship and client relationship as self-asserted unless corroborated externally.',
-        image: '/images/web/suz-reinigung.webp',
-        link: 'https://suzreinigungweb.netlify.app/'
-      },
     ],
   },
   contact: {

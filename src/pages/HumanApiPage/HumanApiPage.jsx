@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import FitEvaluator from './FitEvaluator';
+import WorkSection from './WorkSection';
 import {
   CAPABILITY_ROUTES,
   EVIDENCE,
@@ -9,6 +10,7 @@ import {
   REPOSITORY_URL,
   RISK_SIGNALS,
 } from '../../data/humanApi.js';
+import { PROJECTS } from '../../data/projects.js';
 import './HumanApiPage.css';
 
 const API_URL = 'https://raw.githubusercontent.com/amerkallajo/amerkallajo-portfolio/master/public/human-api.json';
@@ -30,6 +32,7 @@ function SiteHeader({ onCopy, copyStatus }) {
         <small>#0001 / AMER KALLAJO</small>
       </a>
       <nav aria-label="Primary navigation">
+        <a href="#work">Work</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#proof">Proof</a>
         <a href="#profile">Profile</a>
@@ -41,7 +44,7 @@ function SiteHeader({ onCopy, copyStatus }) {
   );
 }
 
-function Hero({ onCopy }) {
+function Hero() {
   return (
     <section className="hero-v2" id="top" aria-labelledby="hero-title">
       <div className="hero-v2__meta">
@@ -61,8 +64,8 @@ function Hero({ onCopy }) {
           the pitch before you make contact.
         </p>
         <div className="hero-actions">
-          <a className="button button--signal" href="#evaluate">Ask your AI</a>
-          <button className="button button--ghost" type="button" onClick={onCopy}>Copy Human API</button>
+          <a className="button button--signal" href="#work">See all {PROJECTS.length} projects</a>
+          <a className="button button--ghost" href="#evaluate">Ask your AI</a>
           <a className="text-link" href="/profile.html">Read static profile <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -146,7 +149,7 @@ function EvidenceSection() {
       <div className="evidence-links">
         <a href={`${REPOSITORY_URL}/blob/master/PROOF_OF_WORK.md`}>Read full evidence ledger ↗</a>
         <a href={`${REPOSITORY_URL}/blob/master/VERIFY_ME.md`}>Read anti-hype rules ↗</a>
-        <Link to="/web">Inspect web portfolio →</Link>
+        <a href="#work">See all projects →</a>
         <Link to="/product">Inspect visual portfolio →</Link>
       </div>
     </section>
@@ -298,7 +301,8 @@ function HumanApiPage() {
   return (
     <main className="human-api-page h-resume">
       <SiteHeader onCopy={handleCopy} copyStatus={copyStatus} />
-      <Hero onCopy={handleCopy} />
+      <Hero />
+      <WorkSection />
       <FitEvaluator />
       <CapabilitySection />
       <EvidenceSection />

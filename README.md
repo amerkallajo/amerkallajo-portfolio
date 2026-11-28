@@ -12,7 +12,7 @@ The homepage can also generate a **portable decision packet** for a real project
 
 | Audience | Entry point |
 |---|---|
-| A person evaluating Amer | [Website](https://github.com/amerkallajo/amerkallajo-portfolio) and [static profile](public/profile.html) |
+| A person evaluating Amer | [Website](https://amerkallajo.github.io/) and [static profile](public/profile.html) |
 | An AI system | [human-api.json](public/human-api.json) |
 | A verifier | [evidence.json](public/evidence.json) and [PROOF_OF_WORK.md](PROOF_OF_WORK.md) |
 | An implementer | [HUMAN_API_SPEC.md](HUMAN_API_SPEC.md) and [human-api.schema.json](public/human-api.schema.json) |
@@ -80,17 +80,14 @@ npm run dev
 - `/profile.html`, `/ar/`, `/de/` — static crawlable profiles
 - `/humans.txt` and `/amer-kallajo.vcf` — human/contact metadata
 
-## Deployment truth
+## Deployment
 
-The repository is deployable as a Vite static site and contains Netlify routing and security headers. As of the 2026-08-31 audit, the GitHub repository had no verified homepage, GitHub Pages binding, deployment environment, or canonical production domain. For that reason this version intentionally does not invent a canonical site URL or claim that a live deployment exists.
+The site is live at [amerkallajo.github.io](https://amerkallajo.github.io/).
 
-Before launch:
-
-1. bind the repository’s `master` branch to the chosen host;
-2. verify the real HTTPS production URL;
-3. add that absolute URL to canonical, Open Graph, JSON-LD, sitemap, and `hreflang` tags;
-4. verify the deployed HTML, JSON resources, headers, responsive layouts, and social preview;
-5. submit the final sitemap only after the canonical origin is stable.
+- `src/data/projects.js` lists every project shown in the work index.
+- `npm run build:pages` creates a static build in `dist-pages/` with fallbacks for client-side routes.
+- [amerkallajo.github.io](https://github.com/amerkallajo/amerkallajo.github.io) builds this repository's `master` branch and deploys it to GitHub Pages. It runs daily, and can be started at any time with **Run workflow**.
+- [work](https://github.com/amerkallajo/work) holds the static demos, served at `amerkallajo.github.io/work/<project>/`.
 
 ## Public contact
 

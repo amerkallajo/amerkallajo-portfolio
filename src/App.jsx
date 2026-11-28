@@ -5,7 +5,6 @@ import PageTransition from './components/PageTransition/PageTransition';
 
 import HomePage from './pages/HomePage/HomePage';
 import ProductPage from './pages/ProductPage/ProductPage';
-import WebPage from './pages/WebPage/WebPage';
 
 
 function App() {
@@ -31,14 +30,8 @@ function App() {
               </PageTransition>
             }
           />
-          <Route
-            path="/web"
-            element={
-              <PageTransition>
-                <WebPage />
-              </PageTransition>
-            }
-          />
+          <Route path="/web" element={<Navigate to="/#work" replace />} />
+          <Route path="/work" element={<Navigate to="/#work" replace />} />
 
           <Route path="/profile" element={<Navigate to="/#profile" replace />} />
           <Route path="/proof" element={<Navigate to="/#proof" replace />} />
