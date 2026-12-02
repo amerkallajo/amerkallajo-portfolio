@@ -2,31 +2,32 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const viewports = [
-  { name: 'small-mobile', width: 320, height: 740 },
-  { name: 'mobile', width: 390, height: 844 },
-  { name: 'tablet', width: 768, height: 1024 },
-  { name: 'desktop', width: 1440, height: 1000 },
+  { width: 320, height: 740 },
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 900 },
+  { width: 1440, height: 1000 },
+  { width: 1920, height: 1080 },
 ];
 
 for (const viewport of viewports) {
-  test(`home is usable at ${viewport.name}`, async ({ page }) => {
-    const errors = [];
-    page.on('console', (message) => {
-      if (message.type() === 'error') errors.push(message.text());
+  for (const [path, lang, dir, name] of [['/', 'ar', 'rtl', /عامر قلاجو/], ['/en/', 'en', 'ltr', /Amer Kallajo/]]) {
+    test(`${lang} home is usable at ${viewport.width}px`, async ({ page }) => {
+      const errors = [];
+      page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.setViewportSize(viewport);
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('html')).toHaveAttribute('dir', dir);
+      await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+      await expect(page.locator('main')).toHaveCount(1);
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(1);
+      expect(errors).toEqual([]);
     });
-
-    await page.setViewportSize(viewport);
-    await page.goto('/en/');
-    await expect(page.getByRole('heading', { name: /don’t hire amer/i })).toBeVisible();
-    await page.goto('/');
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await expect(page.getByRole('heading', { name: /لا توظّف عامر/ })).toBeVisible();
-    await expect(page.locator('main')).toHaveCount(1);
-
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(overflow).toBeLessThanOrEqual(1);
-    expect(errors).toEqual([]);
-  });
+  }
 }
 
 test('fit evaluator produces an evidence-led prompt', async ({ page }) => {
@@ -99,6 +100,7 @@ test('evidence images and portfolio routes are functional', async ({ page }) => 
 
 test('Arabic works end to end and the language switch works', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: /اعرض المشاريع كلها/ }).click();
   await expect(page.locator('.work-card')).toHaveCount(37);
   await page.getByLabel('مشكلتك الفعلية').fill('أريد إطلاق منتج.');
   await page.getByRole('button', { name: 'أنشئ ملف القرار' }).click();
@@ -113,4 +115,65 @@ test('English home has no serious accessibility violations', async ({ page }) =>
   await page.waitForTimeout(800);
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations.filter(({ impact }) => impact === 'serious' || impact === 'critical')).toEqual([]);
+});
+
+
+test('archive supports combined filtering, search, reset and direct project links', async ({ page }) => {
+  await page.goto('/en/#work');
+  const search = page.getByRole('searchbox', { name: 'Search projects' });
+  await search.fill('road cost');
+  await expect(page.locator('.work-card')).toHaveCount(1);
+  await page.locator('.work-card summary').click();
+  await expect(page.getByRole('link', { name: 'Open project' })).toHaveAttribute('href', /taxi-fuel-calculator/);
+  await search.fill('no matching projects 99192');
+  await expect(page.getByText('No projects match your search.')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear search and filters' }).click();
+  await expect(search).toBeFocused();
+  await page.goto('/en/#project-saltline');
+  await expect(page.locator('#project-saltline details')).toHaveAttribute('open', '');
+});
+
+test('mobile menu, bilingual case navigation and reduced motion work', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/en/');
+  const menu = page.getByRole('button', { name: 'Menu' });
+  await menu.press('Enter');
+  await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('.folio-hero__copy')).toHaveCSS('animation-name', 'none');
+  await page.getByRole('link', { name: 'Afandi Group', exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/case-studies\/afandi-group\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Afandi Group' })).toBeVisible();
+  await page.getByRole('link', { name: 'العربية', exact: true }).click();
+  await expect(page).toHaveURL(/\/case-studies\/afandi-group\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'مجموعة الأفندي' })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+});
+
+test('production serves direct localized case routes and canonical metadata', async ({ request }) => {
+  for (const prefix of ['', '/en']) {
+    for (const id of ['afandi-group', 'uae-tax', 'taxi-fuel']) {
+      const route = `${prefix}/case-studies/${id}/`;
+      const response = await request.get(route);
+      expect(response.ok()).toBe(true);
+      expect(await response.text()).toContain(`rel="canonical" href="https://amerkallajo.github.io${route}"`);
+    }
+  }
+});
+
+test('photo viewer is keyboard navigable and restores focus', async ({ page }) => {
+  await page.goto('/en/product/');
+  const opener = page.locator('main li button').first();
+  await opener.click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('figcaption')).toContainText('1 / 40');
+  await page.keyboard.press('ArrowRight');
+  await expect(dialog.locator('figcaption')).toContainText('2 / 40');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
 });

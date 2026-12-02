@@ -1,89 +1,22 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import FitEvaluator from './FitEvaluator';
-import WorkSection from './WorkSection';
-import { PROFILE, REPOSITORY_URL } from '../../data/humanApi.js';
-import { PROJECTS } from '../../data/projects.js';
+import { REPOSITORY_URL } from '../../data/humanApi.js';
 import { localizeEvidence, localizeRoutes, localizeSignals } from '../../i18n/localize.js';
 import { useLang } from '../../i18n/useLang.js';
 import './HumanApiPage.css';
-import './rtl.css';
-
-const API_URL = 'https://raw.githubusercontent.com/amerkallajo/amerkallajo-portfolio/master/public/human-api.json';
-const ENDPOINTS = ['/human-api.json', '/evidence.json', '/ai-profile.json', '/llms.txt', '/.well-known/human-api.json', '/openapi.json'];
 
 function TwoLines({ lines }) {
   return <>{lines[0]}<br />{lines[1]}</>;
 }
 
-function SiteHeader({ onCopy, copyStatus }) {
-  const { t, switchHref } = useLang();
-  return (
-    <header className="site-header">
-      <a className="wordmark" href="#top" aria-label={t.header.home}>
-        <span>HUMAN API</span>
-        <small>{t.header.tagline}</small>
-      </a>
-      <nav aria-label={t.header.nav}>
-        <a href="#work">{t.header.work}</a>
-        <a href="#capabilities">{t.header.capabilities}</a>
-        <a href="#proof">{t.header.proof}</a>
-        <a href="#profile">{t.header.profile}</a>
-        <a href="#contact">{t.header.contact}</a>
-      </nav>
-      <div className="header-actions">
-        <a className="header-lang" href={switchHref} lang={t.switchTo.lang} hrefLang={t.switchTo.lang}>{t.switchTo.label}</a>
-        <button className="header-copy" type="button" onClick={onCopy}>{t.header.copy}</button>
-      </div>
-      <span className="visually-hidden" role="status" aria-live="polite">{copyStatus}</span>
-    </header>
-  );
-}
-
-function Hero() {
-  const { t, lang } = useLang();
-  const { hero } = t;
-  return (
-    <section className="hero-v2" id="top" aria-labelledby="hero-title">
-      <div className="hero-v2__meta">
-        <span className="status-dot">{hero.status}</span>
-        <span dir="ltr">{hero.version}</span>
-        <span>AR · DE · EN</span>
-      </div>
-      <div className="hero-v2__copy h-card">
-        <p className="hero-kicker p-role">{hero.kicker} <span className="p-name">{hero.name}</span> / <bdi lang={lang === 'ar' ? 'en' : 'ar'}>{hero.otherName}</bdi></p>
-        <h1 id="hero-title">
-          <span>{hero.line1}</span>
-          <em>{hero.line2}</em>
-        </h1>
-        <p className="hero-deck p-note">{hero.deck}</p>
-        <div className="hero-actions">
-          <a className="button button--signal" href="#work">{hero.seeAll(PROJECTS.length)}</a>
-          <a className="button button--ghost" href="#evaluate">{hero.ask}</a>
-          <a className="text-link" href={hero.profileUrl}>{hero.profile} <span aria-hidden="true">{t.work.arrow}</span></a>
-        </div>
-      </div>
-      <aside className="hero-console" aria-label={hero.console}>
-        <div className="console-bar" dir="ltr"><span>HUMAN_API.request</span><span>●</span></div>
-        <dl>
-          {hero.rows.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}
-        </dl>
-        <a href="/human-api.json" dir="ltr">GET /human-api.json <span>200 OK</span></a>
-      </aside>
-      {hero.stamp && <div className="hero-v2__stamp" aria-hidden="true">{hero.stamp}</div>}
-    </section>
-  );
-}
-
-function CapabilitySection() {
+export function CapabilitySection() {
   const { t, lang } = useLang();
   const text = t.capabilities;
   return (
-    <section className="section-shell routes-section" id="capabilities" aria-labelledby="capabilities-title">
+    <section className="section-shell routes-section" aria-labelledby="technical-capabilities-title">
       <div className="section-index" aria-hidden="true">{text.index}</div>
       <div className="section-heading">
         <p className="eyebrow">{text.eyebrow}</p>
-        <h2 id="capabilities-title">{text.title}</h2>
+        <h2 id="technical-capabilities-title">{text.title}</h2>
         <p>{text.intro}</p>
       </div>
       <div className="route-list">
@@ -107,7 +40,7 @@ function CapabilitySection() {
   );
 }
 
-function EvidenceSection() {
+export function EvidenceSection() {
   const { t, lang, photos } = useLang();
   const text = t.proof;
   return (
@@ -147,41 +80,7 @@ function EvidenceSection() {
   );
 }
 
-function ProfileSection() {
-  const { profile } = useLang().t;
-  return (
-    <section className="section-shell profile-section" id="profile" aria-labelledby="profile-title">
-      <div className="section-index" aria-hidden="true">{profile.index}</div>
-      <div className="section-heading">
-        <p className="eyebrow">{profile.eyebrow}</p>
-        <h2 id="profile-title">{profile.title}</h2>
-        <p>{profile.intro}</p>
-      </div>
-      <div className="thinking-grid">
-        {profile.strengths.map(([title, body]) => (
-          <article key={title}><h3>{title}</h3><p>{body}</p></article>
-        ))}
-      </div>
-      <div className="tradeoff-panel">
-        <div>
-          <p className="eyebrow">{profile.tradeEyebrow}</p>
-          <h3>{profile.tradeTitle}</h3>
-        </div>
-        <div className="tradeoff-list">
-          {profile.trades.map(([strength, cost]) => (
-            <p key={strength}><span>{strength}</span><span>{profile.arrow}</span><span>{cost}</span></p>
-          ))}
-        </div>
-      </div>
-      <div className="resilience-note">
-        <span>{profile.contextLabel}</span>
-        <p>{profile.context}</p>
-      </div>
-    </section>
-  );
-}
-
-function RecommendationSection() {
+export function RecommendationSection() {
   const { t, lang } = useLang();
   const { decide } = t;
   const signals = localizeSignals(lang);
@@ -206,88 +105,3 @@ function RecommendationSection() {
     </section>
   );
 }
-
-function ProtocolSection() {
-  const { protocol } = useLang().t;
-  return (
-    <section className="protocol-section" aria-labelledby="protocol-title">
-      <div className="protocol-section__copy">
-        <p className="eyebrow">{protocol.eyebrow}</p>
-        <h2 id="protocol-title"><TwoLines lines={protocol.title} /></h2>
-        <p>{protocol.intro}</p>
-        <div className="protocol-actions">
-          <a className="button button--paper" href={`${REPOSITORY_URL}/fork`}>{protocol.fork}</a>
-          <a className="text-link text-link--paper" href={`${REPOSITORY_URL}/blob/master/HUMAN_API_SPEC.md`}>{protocol.spec}</a>
-        </div>
-      </div>
-      <div className="endpoint-list">
-        {ENDPOINTS.map((path, index) => <p key={path}><code dir="ltr">GET {path}</code><span>{protocol.endpoints[index]}</span></p>)}
-      </div>
-    </section>
-  );
-}
-
-function ContactFooter() {
-  const { t, lang } = useLang();
-  const { contact } = t;
-  return (
-    <footer className="contact-footer" id="contact">
-      <div>
-        <p className="eyebrow">{contact.eyebrow}</p>
-        <h2><TwoLines lines={contact.title} /></h2>
-      </div>
-      <div className="contact-footer__links">
-        <a className="contact-link u-email" href={`mailto:${PROFILE.email}`}><bdi dir="ltr">{PROFILE.email}</bdi><span>{contact.email}</span></a>
-        <a className="contact-link" href={PROFILE.whatsapp}><bdi dir="ltr">{'+49 172 3773552'}</bdi><span>{contact.whatsapp}</span></a>
-        <a className="contact-link" href={REPOSITORY_URL}><bdi dir="ltr">github.com/amerkallajo</bdi><span>{contact.source}</span></a>
-      </div>
-      <div className="footer-meta">
-        <span>{t.hero.name} / <bdi lang={lang === 'ar' ? 'en' : 'ar'}>{t.hero.otherName}</bdi></span>
-        <span>العربية · English · Deutsch</span>
-        <span>{contact.privacy}</span>
-        <a href="#top">{contact.top}</a>
-      </div>
-    </footer>
-  );
-}
-
-function HumanApiPage() {
-  const { t } = useLang();
-  const [copyStatus, setCopyStatus] = useState('');
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(API_URL);
-      setCopyStatus(t.header.copied);
-    } catch {
-      setCopyStatus(`${t.header.copyManually} ${API_URL}`);
-    }
-  };
-
-  useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (!id) return undefined;
-
-    const frame = window.requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ block: 'start' });
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
-
-  return (
-    <main className="human-api-page h-resume">
-      <SiteHeader onCopy={handleCopy} copyStatus={copyStatus} />
-      <Hero />
-      <WorkSection />
-      <FitEvaluator />
-      <CapabilitySection />
-      <EvidenceSection />
-      <ProfileSection />
-      <RecommendationSection />
-      <ProtocolSection />
-      <ContactFooter />
-    </main>
-  );
-}
-
-export default HumanApiPage;

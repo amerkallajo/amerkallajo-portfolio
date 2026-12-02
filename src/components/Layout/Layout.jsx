@@ -1,33 +1,48 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLang } from '../../i18n/useLang.js';
 import styles from './Layout.module.css';
 
 function Layout({ children }) {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const { lang, dir, t } = useLang();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+  useLayoutEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return undefined;
+    }
 
-  useEffect(() => {
+    return scrollToHash(hash);
+  }, [pathname, hash]);
+
+  useLayoutEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
     document.title = t.meta.title;
-  }, [lang, dir, t]);
+  }, [lang, dir, t, pathname]);
 
   return (
     <div className={styles.layout}>
-      <a href="#main-content" className={styles.skipLink}>
-        {t.skip}
-      </a>
-      <div id="main-content" className={styles.main}>
-        {children}
-      </div>
+      <a href="#main-content" className={styles.skipLink}>{t.skip}</a>
+      <div id="main-content" className={styles.main} tabIndex={-1}>{children}</div>
     </div>
   );
 }
 
-export default Layout;
+function scrollToHash(hash) {
+  let id;
+  try {
+    id = decodeURIComponent(hash.slice(1));
+  } catch {
+    return undefined;
+  }
+  const frame = requestAnimationFrame(() => {
+    const target = document.getElementById(id);
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
+  return () => cancelAnimationFrame(frame);
+}
 
+export default Layout;

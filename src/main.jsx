@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import '@fontsource-variable/alexandria';
+import '@fontsource-variable/space-grotesk';
 import './index.css';
 
 // TODO: Import global styles

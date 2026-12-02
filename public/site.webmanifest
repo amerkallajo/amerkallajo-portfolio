@@ -6,8 +6,8 @@
   "description": "كل أعمال عامر قلاجو في مكان واحد.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f1efe8",
-  "theme_color": "#f1efe8",
+  "background_color": "#111a16",
+  "theme_color": "#111a16",
   "icons": [
     {
       "src": "/favicon.svg",

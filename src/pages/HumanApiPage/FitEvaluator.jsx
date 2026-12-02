@@ -1,26 +1,10 @@
 import { useState } from 'react';
+import { copyText } from '../../utils/copyText.js';
 import { useLang } from '../../i18n/useLang.js';
 import { buildEvaluationPrompt, MAX_PROJECT_LENGTH } from '../../utils/evaluationPrompt.js';
 import { buildArabicEvaluationPrompt } from '../../utils/evaluationPromptAr.js';
 
 const AI_LABELS = ['ChatGPT', 'Claude', 'Gemini', 'Perplexity'];
-
-async function copyText(text) {
-  if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(text);
-    return;
-  }
-
-  const textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.setAttribute('readonly', '');
-  textarea.style.position = 'fixed';
-  textarea.style.opacity = '0';
-  document.body.appendChild(textarea);
-  textarea.select();
-  document.execCommand('copy');
-  textarea.remove();
-}
 
 function FitEvaluator() {
   const { t: { evaluator: t }, lang } = useLang();
@@ -65,7 +49,7 @@ function FitEvaluator() {
         <textarea
           id="project-problem"
           value={problem}
-          onChange={(event) => setProblem(event.target.value)}
+          onChange={(event) => { setProblem(event.target.value); setPrompt(''); setStatus(''); }}
           placeholder={t.placeholder}
           rows="6"
           maxLength={MAX_PROJECT_LENGTH}
@@ -73,7 +57,7 @@ function FitEvaluator() {
         />
         <div className="evaluator-meta">
           <span>{t.selfContained}</span>
-          <span id="project-problem-count">{problem.length.toLocaleString('en')} / {MAX_PROJECT_LENGTH.toLocaleString('en')}</span>
+          <span id="project-problem-count" dir="ltr">{problem.length.toLocaleString('en')} / {MAX_PROJECT_LENGTH.toLocaleString('en')}</span>
         </div>
         <div className="evaluator-actions">
           <button className="button button--ink" type="button" onClick={generate}>
@@ -91,7 +75,7 @@ function FitEvaluator() {
               <span>PORTABLE_DECISION_PACKET.txt</span>
               <span>{prompt.length} {t.characters}</span>
             </div>
-            <pre>{prompt}</pre>
+            <pre dir={lang === 'ar' ? 'rtl' : 'ltr'} tabIndex={0}>{prompt}</pre>
           </div>
         )}
 
