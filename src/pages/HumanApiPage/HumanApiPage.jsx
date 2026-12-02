@@ -8,6 +8,7 @@ import { localizeEvidence, localizeRoutes, localizeSignals } from '../../i18n/lo
 import { useLang } from '../../i18n/useLang.js';
 import './HumanApiPage.css';
 import './rtl.css';
+import './Studio.css';
 
 const API_URL = 'https://raw.githubusercontent.com/amerkallajo/amerkallajo-portfolio/master/public/human-api.json';
 const ENDPOINTS = ['/human-api.json', '/evidence.json', '/ai-profile.json', '/llms.txt', '/.well-known/human-api.json', '/openapi.json'];
@@ -17,12 +18,12 @@ function TwoLines({ lines }) {
 }
 
 function SiteHeader({ onCopy, copyStatus }) {
-  const { t, switchHref } = useLang();
+  const { t, switchHref, lang } = useLang();
   return (
     <header className="site-header">
       <a className="wordmark" href="#top" aria-label={t.header.home}>
-        <span>HUMAN API</span>
-        <small>{t.header.tagline}</small>
+        <span>{lang === 'ar' ? 'عامر قلاجو' : 'AMER KALLAJO'}<i aria-hidden="true">.</i></span>
+        <small>HUMAN API / 0001</small>
       </a>
       <nav aria-label={t.header.nav}>
         <a href="#work">{t.header.work}</a>
@@ -40,37 +41,85 @@ function SiteHeader({ onCopy, copyStatus }) {
   );
 }
 
+const HERO_PROJECTS = ['afandi-group', 'uae-tax', 'easy-food', 'riwaq-medical'].map((id) =>
+  PROJECTS.find((project) => project.id === id)
+).filter(Boolean);
+
 function Hero() {
   const { t, lang } = useLang();
   const { hero } = t;
+  const ar = lang === 'ar';
   return (
-    <section className="hero-v2" id="top" aria-labelledby="hero-title">
+    <section className="hero-v2 studio-hero" id="top" aria-labelledby="hero-title">
       <div className="hero-v2__meta">
-        <span className="status-dot">{hero.status}</span>
-        <span dir="ltr">{hero.version}</span>
-        <span>AR · DE · EN</span>
+        <span className="status-dot">{ar ? 'هندسة · تصميم · إبداع' : 'ENGINEERING · DESIGN · CREATIVE'}</span>
+        <span>AR / DE / EN</span>
       </div>
       <div className="hero-v2__copy h-card">
-        <p className="hero-kicker p-role">{hero.kicker} <span className="p-name">{hero.name}</span> / <bdi lang={lang === 'ar' ? 'en' : 'ar'}>{hero.otherName}</bdi></p>
+        <p className="hero-kicker p-role"><span className="p-name">{hero.name}</span> / <bdi lang={ar ? 'en' : 'ar'}>{hero.otherName}</bdi></p>
         <h1 id="hero-title">
-          <span>{hero.line1}</span>
-          <em>{hero.line2}</em>
+          <span>{ar ? 'أفكار جريئة.' : 'Bold ideas.'}</span>
+          <em>{ar ? 'هندسة دقيقة.' : 'Built to work.'}</em>
         </h1>
-        <p className="hero-deck p-note">{hero.deck}</p>
+        <p className="hero-deck p-note">{ar ? 'أصمّم وأطوّر مواقع ومنتجات رقمية وتجارب بصرية تجمع بين الإبداع والهندسة، من الفكرة الأولى إلى التنفيذ.' : 'I design and build websites, digital products and visual experiences where creative ambition meets real engineering.'}</p>
         <div className="hero-actions">
-          <a className="button button--signal" href="#work">{hero.seeAll(PROJECTS.length)}</a>
-          <a className="button button--ghost" href="#evaluate">{hero.ask}</a>
-          <a className="text-link" href={hero.profileUrl}>{hero.profile} <span aria-hidden="true">{t.work.arrow}</span></a>
+          <a className="button button--signal" href="#work">{hero.seeAll(PROJECTS.length)} <span aria-hidden="true">↗</span></a>
+          <a className="button button--ghost" href="#contact">{ar ? 'لنعمل معاً' : 'Let’s work together'} <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <aside className="hero-console" aria-label={hero.console}>
-        <div className="console-bar" dir="ltr"><span>HUMAN_API.request</span><span>●</span></div>
-        <dl>
-          {hero.rows.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}
-        </dl>
-        <a href="/human-api.json" dir="ltr">GET /human-api.json <span>200 OK</span></a>
-      </aside>
-      {hero.stamp && <div className="hero-v2__stamp" aria-hidden="true">{hero.stamp}</div>}
+      <div className="studio-showcase">
+        {HERO_PROJECTS.map((project, index) => (
+          <a className={'studio-shot studio-shot--' + (index + 1)} key={project.id} href={'#project-' + project.id} aria-label={project.title}>
+            <img src={project.image} alt="" width="960" height="600" loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} />
+            <span className="studio-shot__label" dir="auto">{project.title}<span aria-hidden="true">↗</span></span>
+          </a>
+        ))}
+      </div>
+      <div className="studio-interface">
+        <div>
+          <p className="eyebrow">HUMAN API / 0001</p>
+          <h2>{hero.line1} {hero.line2}</h2>
+          <p>{hero.deck}</p>
+        </div>
+        <div className="studio-interface__links">
+          <a className="text-link" href="#evaluate">{hero.ask} <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href={hero.profileUrl}>{hero.profile} <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="/human-api.json" dir="ltr">GET /human-api.json ↗</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StudioServices() {
+  const { lang } = useLang();
+  const ar = lang === 'ar';
+  const services = ar ? [
+    ['01', 'المواقع والتجارب الرقمية', 'تصميم واجهات وتطوير مواقع متعددة اللغات وتجارب تفاعلية.', '#work'],
+    ['02', 'المنتجات والبرمجيات', 'منصات وتطبيقات ولوحات تحكم وأدوات رقمية.', '#work'],
+    ['03', 'الذكاء الاصطناعي والأتمتة', 'حلول تربط البرمجيات بالعمليات وتختصر العمل المتكرر.', '#capabilities'],
+    ['04', 'الهوية والتصميم البصري', 'تصوير المنتجات والتصميم الجرافيكي والتواصل البصري.', '#work'],
+  ] : [
+    ['01', 'Web & digital experiences', 'Multilingual websites, interactive experiences and thoughtful interfaces.', '#work'],
+    ['02', 'Products & software', 'Platforms, applications, dashboards and digital tools.', '#work'],
+    ['03', 'AI & automation', 'Software that connects workflows and reduces repetitive work.', '#capabilities'],
+    ['04', 'Visual design & identity', 'Product photography, graphic design and visual communication.', '#work'],
+  ];
+  return (
+    <section className="studio-services" aria-labelledby="studio-services-title">
+      <div className="studio-services__heading">
+        <p className="eyebrow">{ar ? 'مجالات العمل' : 'WHAT I DO / 01—04'}</p>
+        <h2 id="studio-services-title">{ar ? 'إبداع يلتقي بالتقنية.' : 'Creative thinking. Technical depth.'}</h2>
+      </div>
+      <div className="studio-services__list">
+        {services.map(([number, title, description, href]) => (
+          <a key={number} href={href} className="studio-service">
+            <span className="studio-service__number" dir="ltr">{number}</span>
+            <div><h3>{title}</h3><p>{description}</p></div>
+            <span className="studio-service__arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
     </section>
   );
 }
@@ -279,6 +328,7 @@ function HumanApiPage() {
       <SiteHeader onCopy={handleCopy} copyStatus={copyStatus} />
       <Hero />
       <WorkSection />
+      <StudioServices />
       <FitEvaluator />
       <CapabilitySection />
       <EvidenceSection />
