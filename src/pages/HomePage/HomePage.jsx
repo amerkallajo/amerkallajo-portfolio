@@ -1,7 +1,1 @@
-import HumanApiPage from '../HumanApiPage/HumanApiPage';
-
-function HomePage() {
-  return <HumanApiPage />;
-}
-
-export default HomePage;
+export { Portfolio as default } from '../Portfolio/Portfolio.jsx';

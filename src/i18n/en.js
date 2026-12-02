@@ -1,7 +1,7 @@
 export default {
   meta: {
-    title: 'Amer Kallajo: work and Human API',
-    description: 'Every website, product, tool and game Amer Kallajo has built, with evidence, limits and fit guidance.',
+    title: 'Amer Kallajo | Software and digital design',
+    description: 'Explore Amer Kallajo’s websites, software, AI workflows and commercial photography, with case studies and a public Human API.',
   },
   skip: 'Skip to content',
   back: 'Back',

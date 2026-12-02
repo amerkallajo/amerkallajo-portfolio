@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Human API">
-  <rect width="64" height="64" fill="#11120f"/>
-  <rect x="6" y="6" width="52" height="52" fill="#ed5b35"/>
-  <path d="M16 16h8v12h16V16h8v32h-8V36H24v12h-8z" fill="#11120f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Amer Kallajo">
+  <rect width="64" height="64" rx="8" fill="#111a16"/>
+  <path d="M32 9v46M9 32h46M16 16l32 32m0-32L16 48" stroke="#deed9c" stroke-width="2.4"/>
+  <circle cx="32" cy="32" r="15" fill="none" stroke="#deed9c" stroke-width="2.4"/>
+  <circle cx="32" cy="32" r="3.3" fill="#deed9c"/>
 </svg>
