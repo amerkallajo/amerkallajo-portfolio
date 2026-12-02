@@ -6,6 +6,7 @@ import { useLang } from '../../i18n/useLang.js';
 import { PAGE_CONTENT } from '../../utils/constants.js';
 import './WorkSection.css';
 
+const FEATURED_IDS = ['afandi-group', 'uae-tax', 'econic-media', 'riwaq-medical'];
 const PHOTO_IDS = [101, 103, 2, 5];
 const photoItems = PAGE_CONTENT.product.items;
 const photoStrip = PHOTO_IDS.map((id) => photoItems.find((item) => item.id === id)).filter(Boolean);
@@ -55,9 +56,38 @@ function WorkSection() {
   const projects = useMemo(() => localizeProjects(lang), [lang]);
   const visible = category === 'all' ? projects : projects.filter((project) => project.category === category);
 
+  const featured = FEATURED_IDS.map((id) => projects.find((project) => project.id === id)).filter(Boolean);
+  const ar = lang === 'ar';
+
   return (
     <section className="work-section" id="work" aria-labelledby="work-title">
-      <div className="work-section__heading">
+      <div className="studio-featured-heading">
+        <div>
+          <p className="eyebrow">{ar ? 'مختارات من أعمالي' : 'SELECTED WORK / 2025—2026'}</p>
+          <h2>{ar ? 'أعمال تتحدث.' : 'Work that speaks.'}</h2>
+        </div>
+        <a className="studio-round-link" href="#work-archive">{ar ? 'كل المشاريع' : 'All projects'} <span aria-hidden="true">↘</span></a>
+      </div>
+      <div className="studio-featured-grid">
+        {featured.map((project, index) => {
+          const link = primaryLink(project, t);
+          return (
+            <article key={project.id} className="studio-featured-card">
+              <a href={link?.href || '#project-' + project.id} target={link ? '_blank' : undefined} rel={link ? 'noreferrer' : undefined} className="studio-featured-media" aria-label={project.title}>
+                <img src={project.image} alt="" loading="lazy" width="960" height="600" />
+                <span className="studio-featured-index" aria-hidden="true">0{index + 1}</span>
+                <span className="studio-featured-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div className="studio-featured-meta">
+                <div><p>{t.categories[project.category]} / {project.year}</p><h3>{project.title}</h3></div>
+                <span className="studio-featured-tag">{t.status[project.status]}</span>
+              </div>
+              <p className="studio-featured-description">{project.summary}</p>
+            </article>
+          );
+        })}
+      </div>
+      <div id="work-archive" className="work-section__heading studio-archive-heading">
         <h2 id="work-title">{t.title}</h2>
         <p>{t.intro}</p>
       </div>
