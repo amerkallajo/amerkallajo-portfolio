@@ -375,8 +375,7 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
   to { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .folio-hero__copy, .folio-case__header { animation: folio-arrive .65s cubic-bezier(.15,.55,.3,1) backwards; }
-  .folio-instrument__field { animation: folio-arrive .85s cubic-bezier(.15,.55,.3,1) backwards; }
+  .folio-case__header { animation: folio-arrive .65s cubic-bezier(.15,.55,.3,1) backwards; }
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

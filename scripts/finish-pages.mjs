@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { cases } from '../src/pages/Portfolio/cases.js';
 import { editorial } from '../src/pages/Portfolio/editorial.js';
 import ar from '../src/i18n/ar.js';
@@ -10,12 +10,17 @@ const shell = new URL('index.html', out);
 const html = await readFile(shell, 'utf8');
 const origin = 'https://amerkallajo.github.io';
 const dictionaries = { ar, en };
+const assets = await readdir(new URL('assets/', out));
+const homeFont = {
+  ar: assets.find((name) => name.startsWith('alexandria-arabic-wght-normal-')),
+  en: assets.find((name) => name.startsWith('space-grotesk-latin-wght-normal-')),
+};
 
 function escape(text) {
   return String(text).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
-function metadata({ lang = 'ar', route = '', alternate = 'en', title, description, photo, fallback }) {
+function metadata({ lang = 'ar', route = '', alternate = 'en', title, description, photo, fallback, home = false }) {
   const local = dictionaries[lang];
   const canonical = `${origin}/${route ? `${route}/` : ''}`;
   const alternateUrl = `${origin}/${alternate ? `${alternate}/` : ''}`;
@@ -25,7 +30,14 @@ function metadata({ lang = 'ar', route = '', alternate = 'en', title, descriptio
   const arUrl = lang === 'ar' ? canonical : alternateUrl;
   const enUrl = lang === 'en' ? canonical : alternateUrl;
 
+  const preload = home ? [
+    '<link rel="preload" as="image" href="/images/studio/ribbon-small.webp" media="(max-width: 600px)" fetchpriority="high">',
+    '<link rel="preload" as="image" href="/images/studio/ribbon.webp" media="(min-width: 600.01px)" fetchpriority="high">',
+    homeFont[lang] && `<link rel="preload" as="font" type="font/woff2" href="/assets/${homeFont[lang]}" crossorigin>`,
+  ].filter(Boolean).join('\n    ') : '';
+
   return html
+    .replace('<meta name="theme-color"', preload ? `${preload}\n    <meta name="theme-color"` : '<meta name="theme-color"')
     .replace('<html lang="ar" dir="rtl">', `<html lang="${lang}" dir="${direction}">`)
     .replace(/<title>.*?<\/title>/, `<title>${pageTitle}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, (_, prefix) => prefix + pageDescription)
@@ -58,8 +70,8 @@ async function page(route, content) {
 }
 
 const arabic = metadata({ fallback: homeFallback('ar') });
-await page('', arabic);
-await page('en', metadata({ lang: 'en', route: 'en', alternate: '', fallback: homeFallback('en') }));
+await page('', metadata({ fallback: homeFallback('ar'), home: true }));
+await page('en', metadata({ lang: 'en', route: 'en', alternate: '', fallback: homeFallback('en'), home: true }));
 for (const route of ['web', 'proof', 'profile', 'capabilities', 'recommend']) await page(route, arabic);
 
 const indexed = [];

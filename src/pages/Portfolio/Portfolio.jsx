@@ -110,7 +110,7 @@ function Hero() {
           <div className="folio-instrument__grid" aria-hidden="true"><span /><span /></div>
           <picture className="folio-instrument__render" ref={artwork}>
             <source media="(max-width: 600px)" srcSet="/images/studio/ribbon-small.webp" />
-            <img src="/images/studio/ribbon.webp" width="1000" height="960" alt="" fetchPriority="high" decoding="async" />
+            <img src="/images/studio/ribbon.webp" width="1000" height="960" alt="" fetchPriority="high" />
           </picture>
         </div>
         <figcaption className="folio-instrument__caption">
