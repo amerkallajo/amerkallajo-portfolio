@@ -8,7 +8,7 @@ const INITIAL_LIMIT = 7;
 
 const archive = {
   en: {
-    label: 'Project archive',
+    count: (count) => `${count} projects`,
     search: 'Search projects',
     placeholder: 'Try “React” or “Road Cost”',
     more: (count) => `Show all ${count} projects`,
@@ -17,7 +17,7 @@ const archive = {
     reset: 'Clear search and filters',
   },
   ar: {
-    label: 'أرشيف المشاريع',
+    count: (count) => `${count} مشروعًا`,
     search: 'ابحث عن مشروع',
     placeholder: 'جرّب البحث عن «React» أو «تكاليف الطريق»',
     more: (count) => `اعرض المشاريع كلها (${count})`,
@@ -27,6 +27,11 @@ const archive = {
   },
 };
 const asSearchText = (value) => value.normalize('NFKC').toLowerCase().replace(/[\u064b-\u065f]/g, '');
+
+function previewProjects(projects) {
+  const categoryExamples = CATEGORIES.map(({ id }) => projects.find((project) => project.category === id)).filter(Boolean);
+  return [...new Set([...categoryExamples, ...projects])].slice(0, INITIAL_LIMIT);
+}
 
 function ProjectRow({ project, t, open }) {
   const primary = project.url || project.source;
@@ -76,7 +81,7 @@ function WorkSection() {
     return (category === 'all' || project.category === category) && asSearchText(fields.join(' ')).includes(normalized);
   });
   const limited = !all && !hash.startsWith('#project-') && !normalized && category === 'all';
-  const visible = limited ? matches.slice(0, INITIAL_LIMIT) : matches;
+  const visible = limited ? previewProjects(matches) : matches;
 
   useEffect(() => {
     if (!hash.startsWith('#project-')) return;
@@ -86,7 +91,7 @@ function WorkSection() {
 
   return (
     <section className="folio-archive folio-frame" id="work" aria-labelledby="work-title">
-      <p className="folio-label">{copy.label} / {PROJECTS.length}</p>
+      <p className="folio-label">{copy.count(PROJECTS.length)}</p>
       <div className="folio-section-head">
         <h2 className="folio-display" id="work-title">{t.title}</h2>
         <p>{t.intro}</p>

@@ -23,8 +23,8 @@ export default {
     stamp: 'A HUMAN IS NOT A JOB TITLE',
   },
   work: {
-    title: 'Everything I’ve built.',
-    intro: 'Websites, products, tools and games, including unfinished ones. Live demos run on GitHub Pages without a server, so forms are not sent and some signed-in features are off.',
+    title: 'Project index',
+    intro: 'Browse websites, products, tools and games. Some demos have limited functionality.',
     filter: 'Filter projects', shown: (count) => `${count} projects shown`,
     categories: { all: 'All', client: 'Business websites', product: 'Products & platforms', dashboard: 'Dashboards & tools', game: 'Games', automation: 'AI & automation' },
     status: { live: 'Live', demo: 'Live demo', private: 'Not hosted', native: 'Desktop', source: 'Open source' },

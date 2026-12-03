@@ -4,7 +4,7 @@ import { useLang } from '../../i18n/useLang.js';
 import styles from './Layout.module.css';
 
 function Layout({ children }) {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const { lang, dir, t } = useLang();
 
   useLayoutEffect(() => {
@@ -14,7 +14,7 @@ function Layout({ children }) {
     }
 
     return scrollToHash(hash);
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   useLayoutEffect(() => {
     document.documentElement.lang = lang;
@@ -39,7 +39,9 @@ function scrollToHash(hash) {
   }
   const frame = requestAnimationFrame(() => {
     const target = document.getElementById(id);
-    if (target instanceof HTMLDetailsElement) target.open = true;
+    for (let details = target?.closest('details'); details; details = details.parentElement.closest('details')) {
+      details.open = true;
+    }
     target?.scrollIntoView({ block: 'start', behavior: 'instant' });
   });
   return () => cancelAnimationFrame(frame);

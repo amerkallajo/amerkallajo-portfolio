@@ -81,7 +81,7 @@ test('public discovery resources resolve with expected content', async ({ reques
 });
 
 test('evidence images and portfolio routes are functional', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#proof');
   const cards = page.locator('.evidence-card img');
   for (let index = 0; index < await cards.count(); index += 1) {
     const image = cards.nth(index);
@@ -90,7 +90,11 @@ test('evidence images and portfolio routes are functional', async ({ page }) => 
     expect(await image.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
   }
 
-  for (const [route, heading] of [['/product/', /تصوير المنتجات/], ['/en/product/', /Product Photography/], ['/web/', /كل ما بنيته/], ['/en/', /Everything I’ve built/]]) {
+  await page.getByRole('link', { name: 'اقرأ كيف أحدّد نطاق العمل' }).click();
+  await expect(page.locator('.folio-api__tools')).toHaveAttribute('open', '');
+  await expect(page.locator('#technical-capabilities')).toHaveAttribute('open', '');
+
+  for (const [route, heading] of [['/product/', /تصوير المنتجات/], ['/en/product/', /Product Photography/], ['/web/', /فهرس المشاريع/], ['/en/work/', /Project index/]]) {
     await page.goto(route);
     await expect(page.getByRole('heading', { name: heading })).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -102,12 +106,13 @@ test('Arabic works end to end and the language switch works', async ({ page }) =
   await page.goto('/');
   await page.getByRole('button', { name: /اعرض المشاريع كلها/ }).click();
   await expect(page.locator('.work-card')).toHaveCount(37);
+  await page.getByRole('link', { name: 'أنشئ ملف قرار' }).click();
   await page.getByLabel('مشكلتك الفعلية').fill('أريد إطلاق منتج.');
   await page.getByRole('button', { name: 'أنشئ ملف القرار' }).click();
   await expect(page.locator('pre')).toContainText('درجة ملاءمة');
   await page.getByRole('link', { name: 'English' }).first().click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { name: /Everything I’ve built/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Project index' })).toBeVisible();
 });
 
 test('English home has no serious accessibility violations', async ({ page }) => {
@@ -120,6 +125,8 @@ test('English home has no serious accessibility violations', async ({ page }) =>
 
 test('archive supports combined filtering, search, reset and direct project links', async ({ page }) => {
   await page.goto('/en/#work');
+  await expect(page.locator('.work-card')).toHaveCount(7);
+  await expect(page.locator('.work-card .folio-archive__category', { hasText: 'Games' })).toHaveCount(1);
   const search = page.getByRole('searchbox', { name: 'Search projects' });
   await search.fill('road cost');
   await expect(page.locator('.work-card')).toHaveCount(1);
@@ -144,6 +151,7 @@ test('mobile menu, bilingual case navigation and reduced motion work', async ({ 
   await expect(menu).toBeFocused();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('.folio-hero__copy')).toHaveCSS('animation-name', 'none');
+  await expect(page.getByRole('button', { name: 'Pause motion' })).toBeHidden();
   await page.getByRole('link', { name: 'Afandi Group', exact: true }).click();
   await expect(page).toHaveURL(/\/en\/case-studies\/afandi-group\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Afandi Group' })).toBeVisible();
@@ -151,6 +159,31 @@ test('mobile menu, bilingual case navigation and reduced motion work', async ({ 
   await expect(page).toHaveURL(/\/case-studies\/afandi-group\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'مجموعة الأفندي' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+});
+
+test('orbital artwork animates and can be paused with the keyboard', async ({ page }) => {
+  await page.goto('/en/');
+  const canvas = page.locator('.folio-instrument__canvas');
+  await expect(canvas).toHaveAttribute('data-ready', 'true');
+  const frame = () => canvas.evaluate((surface) => surface.toDataURL());
+  const initial = await frame();
+  await expect.poll(frame).not.toBe(initial);
+
+  const pause = page.getByRole('button', { name: 'Pause motion' });
+  await pause.press('Enter');
+  const resume = page.getByRole('button', { name: 'Resume motion' });
+  await expect(resume).toBeFocused();
+  const paused = await frame();
+  await page.waitForTimeout(180);
+  expect(await frame()).toBe(paused);
+
+  await resume.press('Enter');
+  await expect.poll(frame).not.toBe(paused);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(pause).toBeHidden();
+  const reduced = await frame();
+  await page.waitForTimeout(180);
+  expect(await frame()).toBe(reduced);
 });
 
 test('production serves direct localized case routes and canonical metadata', async ({ request }) => {

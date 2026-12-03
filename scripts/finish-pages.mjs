@@ -31,8 +31,6 @@ function metadata({ lang = 'ar', route = '', alternate = 'en', title, descriptio
   const enUrl = lang === 'en' ? canonical : alternateUrl;
 
   const preload = home ? [
-    '<link rel="preload" as="image" href="/images/studio/ribbon-small.webp" media="(max-width: 600px)" fetchpriority="high">',
-    '<link rel="preload" as="image" href="/images/studio/ribbon.webp" media="(min-width: 600.01px)" fetchpriority="high">',
     homeFont[lang] && `<link rel="preload" as="font" type="font/woff2" href="/assets/${homeFont[lang]}" crossorigin>`,
   ].filter(Boolean).join('\n    ') : '';
 
@@ -61,7 +59,7 @@ function homeFallback(lang) {
   const copy = editorial[lang];
   const path = lang === 'ar' ? '/' : '/en/';
   const projects = cases.map((project) => `<li>${link(`${path}case-studies/${project.id}/`, project[lang].title)}</li>`).join('');
-  return `<main><h1>${copy.brand}</h1><p>${copy.intro}</p><h2>${copy.selectedTitle.join(' ')}</h2><ul>${projects}</ul><p>${link('/work/', copy.all)} · ${link('/human-api.json', 'Human API')} · ${link('/evidence.json', copy.humanProof)} · ${link(lang === 'ar' ? '/ar/' : '/profile.html', copy.aboutProfile)} · ${link('/de/', copy.german)} · ${link('mailto:Amerkallajoo@gmail.com', copy.contactAction)}</p></main>`;
+  return `<main><h1>${copy.brand}</h1><p>${copy.intro}</p><h2>${copy.selectedTitle.join(' ')}</h2><ul>${projects}</ul><p>${link(`${path}work/`, copy.all)} · ${link('/human-api.json', 'Human API')} · ${link('/evidence.json', copy.humanProof)} · ${link(lang === 'ar' ? '/ar/' : '/profile.html', copy.aboutProfile)} · ${link('/de/', copy.german)} · ${link('mailto:Amerkallajoo@gmail.com', copy.contactAction)}</p></main>`;
 }
 
 async function page(route, content) {
@@ -73,6 +71,7 @@ const arabic = metadata({ fallback: homeFallback('ar') });
 await page('', metadata({ fallback: homeFallback('ar'), home: true }));
 await page('en', metadata({ lang: 'en', route: 'en', alternate: '', fallback: homeFallback('en'), home: true }));
 for (const route of ['web', 'proof', 'profile', 'capabilities', 'recommend']) await page(route, arabic);
+await page('en/work', metadata({ lang: 'en', route: 'en', alternate: '', fallback: homeFallback('en') }));
 
 const indexed = [];
 for (const lang of ['ar', 'en']) {

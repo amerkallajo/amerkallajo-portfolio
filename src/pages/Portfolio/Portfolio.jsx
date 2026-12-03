@@ -9,6 +9,7 @@ import WorkSection from '../HumanApiPage/WorkSection.jsx';
 import { casePath, cases } from './cases.js';
 import { editorial } from './editorial.js';
 import { copyText } from '../../utils/copyText.js';
+import OrbitArtwork from './OrbitArtwork.jsx';
 import './Portfolio.css';
 
 const resources = ['/human-api.json', '/evidence.json', '/ai-profile.json', '/llms.txt', '/.well-known/human-api.json', '/openapi.json'];
@@ -44,9 +45,9 @@ export function Header({ alternate }) {
   const section = (id) => isHome ? `#${id}` : `${home}#${id}`;
   const navigation = [
     ['selected-work', copy.links[0]],
-    ['capabilities', copy.links[1]],
-    ['profile', copy.links[2]],
-    ['human-api', copy.humanTitle],
+    ['work', copy.links[1]],
+    ['capabilities', copy.links[2]],
+    ['profile', copy.links[3]],
   ];
   const closeMenu = () => setExpanded(false);
 
@@ -81,14 +82,6 @@ export function Header({ alternate }) {
 
 function Hero() {
   const { copy } = useEditorial();
-  const artwork = useRef(null);
-
-  function trackPointer(event) {
-    if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    artwork.current.style.setProperty('--shift-x', `${((event.clientX - rect.left) / rect.width - 0.5) * 22}px`);
-    artwork.current.style.setProperty('--shift-y', `${((event.clientY - rect.top) / rect.height - 0.5) * 22}px`);
-  }
 
   return (
     <section className="folio-hero folio-frame" id="top" aria-labelledby="hero-title">
@@ -102,22 +95,7 @@ function Hero() {
           <a href="#selected-work" className="folio-button folio-button--accent">{copy.view}<Arrow direction="inline" /></a>
         </div>
       </div>
-      <figure className="folio-instrument" onPointerMove={trackPointer} onPointerLeave={() => {
-        artwork.current.style.removeProperty('--shift-x');
-        artwork.current.style.removeProperty('--shift-y');
-      }}>
-        <div className="folio-instrument__field">
-          <div className="folio-instrument__grid" aria-hidden="true"><span /><span /></div>
-          <picture className="folio-instrument__render" ref={artwork}>
-            <source media="(max-width: 600px)" srcSet="/images/studio/ribbon-small.webp" />
-            <img src="/images/studio/ribbon.webp" width="1000" height="960" alt="" fetchPriority="high" />
-          </picture>
-        </div>
-        <figcaption className="folio-instrument__caption">
-          <span className="folio-instrument__caption-title"><i aria-hidden="true" />{copy.artTitle}</span>
-          <span>{copy.artMedium}</span>
-        </figcaption>
-      </figure>
+      <OrbitArtwork copy={copy} />
     </section>
   );
 }
@@ -155,28 +133,29 @@ function SelectedWork() {
   return (
     <section className="folio-selected" id="selected-work" aria-labelledby="selected-title">
       <div className="folio-frame">
-        <div className="folio-section-top">
-          <p className="folio-label">{copy.selectedLabel}</p>
+        <div className="folio-selected__head">
+          <div>
+            <h2 className="folio-display" id="selected-title">{copy.selectedTitle[0]} <em>{copy.selectedTitle[1]}</em></h2>
+            <p>{copy.selectedIntro}</p>
+          </div>
           <a href="#work" className="folio-inline">{copy.all}<Arrow direction="inline" /></a>
         </div>
-        <div className="folio-section-head">
-          <h2 className="folio-display" id="selected-title">{copy.selectedTitle[0]} <em>{copy.selectedTitle[1]}</em></h2>
-          <p>{copy.selectedIntro}</p>
-        </div>
         <div className="folio-showcases">
-          {projects.map((item) => (
-            <article key={item.id} className={`folio-showcase folio-showcase--${item.theme}`}>
-              <Link to={item.href} className="folio-showcase__art" aria-label={`${copy.caseStudy} — ${item.title}`}>
-                <ProjectVisual item={item} copy={copy} />
-              </Link>
-              <div className="folio-showcase__caption">
-                <div>
+          {projects.map((item, index) => (
+            <article key={item.id} className={`folio-showcase${index === 0 ? ' folio-showcase--lead' : ''}`}>
+              <Link to={item.href} className="folio-showcase__link" aria-labelledby={`selected-${item.id}`}>
+                {index === 0 ? (
+                  <ProjectVisual item={item} copy={copy} />
+                ) : (
+                  <img className={`folio-showcase__thumbnail folio-plate--${item.theme}`} src={item.image} alt="" width="1200" height="750" loading="lazy" decoding="async" />
+                )}
+                <div className="folio-showcase__caption">
                   <p className="folio-label">{item.field}</p>
-                  <h3><Link to={item.href}>{item.title}</Link></h3>
+                  <h3 id={`selected-${item.id}`}>{item.title}</h3>
+                  <p>{item.lead}</p>
+                  <span className="folio-showcase__action">{copy.caseStudy}<Arrow /></span>
                 </div>
-                <p>{item.lead}</p>
-                <Link to={item.href} className="folio-round-link" aria-label={`${copy.caseStudy} — ${item.title}`}><Arrow /></Link>
-              </div>
+              </Link>
             </article>
           ))}
         </div>
@@ -208,9 +187,8 @@ function Services() {
   const { copy, photos: gallery, home } = useEditorial();
   return (
     <section className="folio-services folio-frame" id="capabilities" aria-labelledby="capabilities-title">
-      <p className="folio-label">{copy.capabilitiesLabel}</p>
       <div className="folio-section-head">
-        <h2 id="capabilities-title" className="folio-display">{copy.capabilitiesTitle[0]}<br /><em>{copy.capabilitiesTitle[1]}</em></h2>
+        <h2 id="capabilities-title" className="folio-display">{copy.capabilitiesTitle[0]}<br /> <em>{copy.capabilitiesTitle[1]}</em></h2>
         <p>{copy.capabilitiesIntro}</p>
       </div>
       <div className="folio-services__list">
@@ -224,7 +202,7 @@ function Services() {
           );
         })}
       </div>
-      <a className="folio-inline folio-services__technical" href="#technical-capabilities">{copy.details}<Arrow direction="inline" /></a>
+      <Link className="folio-inline folio-services__technical" to="#technical-capabilities">{copy.details}<Arrow direction="inline" /></Link>
     </section>
   );
 }
@@ -243,6 +221,7 @@ function About() {
           <div className="folio-about__links">
             <a className="folio-inline" href={lang === 'ar' ? '/ar/' : '/profile.html'}>{copy.aboutProfile}<Arrow /></a>
             <a className="folio-inline" href="/de/" lang="de" hrefLang="de">{copy.german}<Arrow /></a>
+            <a className="folio-inline" href="#human-api">{copy.humanTitle}<Arrow direction="inline" /></a>
           </div>
         </div>
       </div>
@@ -262,45 +241,45 @@ function HumanApi() {
       setCopyStatus(`${t.header.copyManually} ${url}`);
     }
   }
-  const { hash } = useLocation();
-  const technical = ['#technical-capabilities', '#recommendation'].includes(hash);
   return (
     <section className="folio-api" id="human-api" aria-labelledby="human-api-title">
       <div className="folio-frame">
         <div className="folio-api__intro">
           <div>
-            <p className="folio-label">{copy.humanLabel}</p>
             <h2 className="folio-display" id="human-api-title" dir="ltr">{copy.humanTitle}<i aria-hidden="true">.</i></h2>
-            <p>{copy.humanIntro}</p>
-            <div className="folio-api__actions">
-              <a className="folio-button folio-button--accent" href="#evaluate">{copy.humanAction}<Arrow direction="inline" /></a>
-              <a className="folio-inline" href="#proof">{copy.humanProof}<Arrow direction="inline" /></a>
-            </div>
           </div>
           <div>
-            <ul className="folio-endpoints" aria-label={copy.humanTitle}>
-              {resources.map((path) => <li key={path}><a href={path} dir="ltr"><code>{path}</code><Arrow /></a></li>)}
-            </ul>
-            <button type="button" className="folio-api__copy folio-inline" onClick={copyApi}>{t.header.copy}</button>
-            <p className="folio-api__status" role="status">{copyStatus}</p>
+            <p>{copy.humanIntro}</p>
+            <div className="folio-api__actions">
+              <Link className="folio-button folio-button--outline" to="#evaluate">{copy.humanAction}<Arrow direction="inline" /></Link>
+              <Link className="folio-inline" to="#proof">{copy.humanProof}<Arrow direction="inline" /></Link>
+            </div>
           </div>
         </div>
-        <div className="folio-technical human-api-page">
-          <FitEvaluator />
-          <EvidenceSection />
-          <details id="technical-capabilities" open={technical || undefined}>
-            <summary>{copy.humanRoutes}</summary>
-            <CapabilitySection />
-          </details>
-          <details id="recommendation" open={hash === '#recommendation' || undefined}>
-            <summary>{copy.humanRecommendation}</summary>
-            <RecommendationSection />
-          </details>
-          <div className="folio-api__docs">
-            <a href={`${REPOSITORY_URL}/blob/master/HUMAN_API_SPEC.md`}>Human API v0.1 <Arrow /></a>
-            <a href={`${REPOSITORY_URL}/fork`}>{'GitHub · Fork'} <Arrow /></a>
+        <details className="folio-api__tools">
+          <summary>{copy.humanTools}</summary>
+          <div className="folio-technical human-api-page">
+            <FitEvaluator />
+            <EvidenceSection />
+            <details id="technical-capabilities">
+              <summary>{copy.humanRoutes}</summary>
+              <CapabilitySection />
+            </details>
+            <details id="recommendation">
+              <summary>{copy.humanRecommendation}</summary>
+              <RecommendationSection />
+            </details>
+            <div className="folio-api__docs">
+              <a href={`${REPOSITORY_URL}/blob/master/HUMAN_API_SPEC.md`}>Human API v0.1 <Arrow /></a>
+              <a href={`${REPOSITORY_URL}/fork`}>{'GitHub · Fork'} <Arrow /></a>
+            </div>
           </div>
-        </div>
+          <ul className="folio-endpoints" aria-label={copy.humanFiles}>
+            {resources.map((path) => <li key={path}><a href={path} dir="ltr"><code>{path}</code><Arrow /></a></li>)}
+          </ul>
+          <button type="button" className="folio-api__copy folio-inline" onClick={copyApi}>{t.header.copy}</button>
+          <p className="folio-api__status" role="status">{copyStatus}</p>
+        </details>
       </div>
     </section>
   );
@@ -342,8 +321,8 @@ export function Portfolio() {
       <main>
         <Hero />
         <SelectedWork />
-        <WorkSection />
         <Photography />
+        <WorkSection />
         <Services />
         <About />
         <HumanApi />

@@ -19,6 +19,7 @@ function App() {
           <Route path="/product" element={<ProductPage />} />
           <Route path="/web" element={<Navigate to="/#work" replace />} />
           <Route path="/work" element={<Navigate to="/#work" replace />} />
+          <Route path="/en/work" element={<Navigate to="/en/#work" replace />} />
           <Route path="/profile" element={<Navigate to="/#profile" replace />} />
           <Route path="/proof" element={<Navigate to="/#proof" replace />} />
           <Route path="/capabilities" element={<Navigate to="/#capabilities" replace />} />
