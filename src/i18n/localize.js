@@ -1,39 +1,41 @@
 import { CAPABILITY_ROUTES, EVIDENCE, FIT_SIGNALS, RISK_SIGNALS } from '../data/humanApi.js';
 import { PROJECTS } from '../data/projects.js';
 import ar from './ar.js';
+import de from './de.js';
+const dictionaries = { ar, de };
 
 export function localizeProjects(lang) {
-  if (lang !== 'ar') return PROJECTS;
+  if (lang === 'en') return PROJECTS;
   return PROJECTS.map((project) => {
-    const [title, summary, note] = ar.projects[project.id];
+    const [title, summary, note] = dictionaries[lang].projects[project.id];
     return {
       ...project,
       title,
       summary,
       note,
-      stack: project.stack.map((item) => ar.stack[item] ?? item),
-      languages: project.languages.split(' / ').map((code) => ar.languages[code]).join('، '),
-      domainLabel: project.domainLabel && ar.domainLabels[project.domainLabel],
+      stack: project.stack.map((item) => dictionaries[lang].stack[item] ?? item),
+      languages: project.languages.split(' / ').map((code) => dictionaries[lang].languages[code]).join(lang === 'ar' ? '، ' : ', '),
+      domainLabel: project.domainLabel && dictionaries[lang].domainLabels[project.domainLabel],
     };
   });
 }
 
 export function localizeRoutes(lang) {
-  if (lang !== 'ar') return CAPABILITY_ROUTES;
+  if (lang === 'en') return CAPABILITY_ROUTES;
   return CAPABILITY_ROUTES.map((item) => {
-    const [combination, input, output, boundary] = ar.routes[item.route];
+    const [combination, input, output, boundary] = dictionaries[lang].routes[item.route];
     return { ...item, combination, input, output, boundary };
   });
 }
 
 export function localizeEvidence(lang) {
-  if (lang !== 'ar') return EVIDENCE;
+  if (lang === 'en') return EVIDENCE;
   return EVIDENCE.map((item) => {
-    const [type, status, title, description, alt] = ar.evidence[item.id];
+    const [type, status, title, description, alt] = dictionaries[lang].evidence[item.id];
     return { ...item, type, status, title, description, alt };
   });
 }
 
-export const localizeSignals = (lang) => (lang === 'ar'
-  ? { fit: ar.fitSignals, risk: ar.riskSignals }
+export const localizeSignals = (lang) => (lang !== 'en'
+  ? { fit: dictionaries[lang].fitSignals, risk: dictionaries[lang].riskSignals }
   : { fit: FIT_SIGNALS, risk: RISK_SIGNALS });
