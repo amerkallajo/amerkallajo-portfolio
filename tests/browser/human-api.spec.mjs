@@ -11,7 +11,7 @@ const viewports = [
 ];
 
 for (const viewport of viewports) {
-  for (const [path, lang, dir, name] of [['/', 'ar', 'rtl', /عامر قلاجو/], ['/en/', 'en', 'ltr', /Amer Kallajo/]]) {
+  for (const [path, lang, dir, name] of [['/', 'ar', 'rtl', /عامر قلاجو/], ['/en/', 'en', 'ltr', /Amer Kallajo/], ['/portfolio/de/', 'de', 'ltr', /Amer Kallajo/], ['/portfolio/en/', 'en', 'ltr', /Amer Kallajo/]]) {
     test(`${lang} home is usable at ${viewport.width}px`, async ({ page }) => {
       const errors = [];
       page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
@@ -187,7 +187,7 @@ test('orbital artwork animates and can be paused with the keyboard', async ({ pa
 });
 
 test('production serves direct localized case routes and canonical metadata', async ({ request }) => {
-  for (const prefix of ['', '/en']) {
+  for (const prefix of ['', '/en', '/portfolio/en', '/portfolio/de']) {
     for (const id of ['afandi-group', 'uae-tax', 'taxi-fuel']) {
       const route = `${prefix}/case-studies/${id}/`;
       const response = await request.get(route);
@@ -210,3 +210,30 @@ test('photo viewer is keyboard navigable and restores focus', async ({ page }) =
   await expect(dialog).toHaveCount(0);
   await expect(opener).toBeFocused();
 });
+
+for (const width of [390, 1440]) {
+  test(`three-language direct links, project and contact at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [prefix, lang, heading] of [['', 'ar', 'مجموعة الأفندي'], ['/portfolio/en', 'en', 'Afandi Group'], ['/portfolio/de', 'de', 'Afandi Group']]) {
+      const route = prefix + '/case-studies/afandi-group/';
+      await page.goto(route + '#contact');
+      await page.reload();
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('html')).toHaveAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+      await expect(page.locator('#contact a[href^="mailto:"]').first()).toBeVisible();
+      await expect(page.locator('.folio-languages a')).toHaveCount(3);
+      for (const name of ['العربية', 'English', 'Deutsch']) await expect(page.locator('.folio-languages').getByRole('link', { name, exact: true })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
+    await page.locator('.folio-languages').getByRole('link', { name: 'English' }).click();
+    await expect(page).toHaveURL(/\/portfolio\/en\/case-studies\/afandi-group\/#contact$/);
+    await page.locator('.folio-languages').getByRole('link', { name: 'العربية' }).click();
+    await expect(page).toHaveURL(/\/case-studies\/afandi-group\/#contact$/);
+    await page.locator('.folio-languages').getByRole('link', { name: 'Deutsch' }).click();
+    await expect(page).toHaveURL(/\/portfolio\/de\/case-studies\/afandi-group\/#contact$/);
+    await page.goto('/portfolio/de/#work');
+    await page.getByRole('button', { name: /Alle 37 Projekte anzeigen/ }).click();
+    await expect(page.locator('.work-card')).toHaveCount(37);
+  });
+}
