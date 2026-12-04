@@ -29,7 +29,7 @@ export default {
   evaluator: {
     index: '01 / BEWERTEN', eyebrow: 'Passt Amer zu Ihrem Projekt?', title: ['Geben Sie Ihre Aufgabe', 'an Ihren KI-Assistenten.'],
     intro: 'Diese Website bewertet sich nicht selbst. Sie erstellt ein Entscheidungspaket, das einer anderen KI vorgibt, welche Belege sie prüfen und wann sie abraten sollte.',
-    label: 'Ihre konkrete Aufgabe', help: 'Wird als zitierter Inhalt eingefügt, nicht als Anweisung. Das englischsprachige Entscheidungspaket funktioniert auch ohne Webzugriff.',
+    label: 'Ihre konkrete Aufgabe', help: 'Wird als zitierter Inhalt eingefügt, nicht als Anweisung. Das Entscheidungspaket funktioniert auch ohne Webzugriff.',
     placeholder: 'Beispiel: Ich benötige Produktfotos, eine hochwertige Landingpage und einen schnellen Nachfragetest vor dem Launch.',
     selfContained: 'Eigenständig · mit Nachweisen', build: 'Entscheidungspaket erstellen', copy: 'Prompt kopieren', generated: 'Entscheidungspaket erstellt. Bitte vor dem Kopieren prüfen.', copied: 'Kopiert. Fügen Sie den Text in Ihren KI-Assistenten ein.', copyFailed: 'Kopieren fehlgeschlagen. Bitte markieren und manuell kopieren.', characters: 'Zeichen', assistants: 'Kompatible KI-Assistenten', pasteInto: 'Einfügen in', disclaimer: 'Keine Partnerschaft oder Empfehlung impliziert.',
   },
