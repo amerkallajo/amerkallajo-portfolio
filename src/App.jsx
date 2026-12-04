@@ -13,6 +13,12 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/en" element={<HomePage />} />
+          {['en', 'de'].map(lang => <Route key={lang} path={`/portfolio/${lang}`}>
+            <Route index element={<HomePage />} />
+            <Route path="case-studies/:id" element={<CaseStudy />} />
+            <Route path="product" element={<ProductPage />} />
+            <Route path="work" element={<Navigate to={`/portfolio/${lang}/#work`} replace />} />
+          </Route>)}
           <Route path="/case-studies/:id" element={<CaseStudy />} />
           <Route path="/en/case-studies/:id" element={<CaseStudy />} />
           <Route path="/en/product" element={<ProductPage />} />
