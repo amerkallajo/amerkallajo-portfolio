@@ -20,7 +20,7 @@ function ProductPage() {
       <main className={styles.productPage} id="top">
         <div className="folio-frame">
           <Link className="folio-inline" to={`${home}#photography-title`}>
-            {lang === 'ar' ? 'العودة إلى معرض الأعمال' : 'Back to portfolio'} <Arrow direction="inline" />
+            {lang === 'ar' ? 'العودة إلى معرض الأعمال' : lang === 'de' ? 'Zurück zum Portfolio' : 'Back to portfolio'} <Arrow direction="inline" />
           </Link>
           <div className={styles.header}>
             <div>
