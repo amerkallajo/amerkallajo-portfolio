@@ -26,6 +26,8 @@ function Layout({ children }) {
     const study = cases.find(item => item.id === id)?.[lang];
     document.title = study ? `${study.title} | ${copy.brand}` : /\/product\/?$/.test(pathname) ? `${copy.photosTitle} | ${copy.brand}` : t.meta.title;
     const suffix = pathname.replace(/^\/(?:portfolio\/)?(?:en|de)(?=\/|$)/, '').replace(/^\/+|\/+$/g, '');
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = new URL(pathname.endsWith('/') ? pathname : pathname + '/', 'https://amerkallajo.github.io').href;
     for (const [code, prefix] of Object.entries({ ar: '/', en: '/portfolio/en/', de: '/portfolio/de/', 'x-default': '/' })) {
       let link = document.querySelector(`link[hreflang="${code}"]`);
       if (!link) { link = document.createElement('link'); link.rel = 'alternate'; link.hreflang = code; document.head.append(link); }
