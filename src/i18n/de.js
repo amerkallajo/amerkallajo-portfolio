@@ -1,5 +1,19 @@
 import en from './en.js';
 
+const photoDescriptions = {
+  'Professional product photography': 'Professionelle Produktfotografie', 'Premium presentation': 'Hochwertige Präsentation',
+  'Elegant fragrance photography': 'Elegante Duftfotografie', 'Vibrant product showcase': 'Farbintensive Produktpräsentation',
+  'Energy and motion': 'Energie und Bewegung', 'Organic and natural': 'Organisch und natürlich', 'Clean and minimal': 'Klar und minimalistisch',
+  'Skincare essentials': 'Hautpflegeprodukte', 'Modern aesthetics': 'Moderne Ästhetik', 'Natural supplements': 'Natürliche Nahrungsergänzung',
+  'Wellness products': 'Wellnessprodukte', 'Premium quality': 'Premiumqualität', 'Dynamic composition': 'Dynamische Komposition',
+  'Eco-friendly care': 'Umweltfreundliche Pflege', 'Pet lifestyle': 'Haustier-Lifestyle', 'Tropical vibes': 'Tropisches Flair',
+  'Mineral supplements': 'Mineralstoffpräparate', 'Health and balance': 'Gesundheit und Balance', 'Playful and bright': 'Verspielt und leuchtend',
+  'Artisanal chocolate': 'Handwerklich hergestellte Schokolade', 'Product showcase': 'Produktpräsentation', 'Modern design': 'Modernes Design',
+  'Lifestyle photography': 'Lifestyle-Fotografie', 'Tech accessory': 'Technisches Zubehör', 'Spicy branding': 'Würziges Markendesign',
+  'Health supplements': 'Nahrungsergänzungsmittel', 'Coffee culture': 'Kaffeekultur', 'Minimalist scent': 'Minimalistischer Duft',
+  'Beverage photography': 'Getränkefotografie', 'Pet product': 'Haustierprodukt', 'Food photography': 'Food-Fotografie',
+};
+
 export default {
   ...en,
   meta: { title: 'Amer Kallajo | Softwareentwicklung und digitales Design', description: 'Websites, Software, KI-Workflows und kommerzielle Fotografie von Amer Kallajo: Projekte und Fallstudien.' },
@@ -22,7 +36,7 @@ export default {
   capabilities: { index: '02 / EINORDNEN', eyebrow: 'Kombinierte Kompetenzen', title: 'Wenn einzelne Berufsbezeichnungen nicht ausreichen.', intro: 'Der Vorteil liegt weniger in isolierten Spezialaufgaben als in Projekten, bei denen Schnittstellen zwischen Disziplinen entscheidend sind.', input: 'Ausgangslage', output: 'Mögliches Ergebnis', evidence: 'Nachweise', boundary: 'Wann Spezialisten nötig sind' },
   proof: { index: '03 / PRÜFEN', eyebrow: 'Nachweise statt Behauptungen', title: ['Ein Nachweisverzeichnis,', 'keine Trophäensammlung.'], intro: 'Jeder Eintrag erläutert, was er belegt und was nicht. Ein öffentliches Artefakt belegt die Existenz einer Arbeit, aber nicht automatisch Urheberschaft, Kundenzufriedenheit, Umsatz oder Ergebnisse.', ledger: 'Vollständiges Nachweisverzeichnis ↗', rules: 'Regeln zur Überprüfung ↗', projects: 'Alle Projekte ansehen →', photos: 'Bildportfolio ansehen →' },
   decide: { index: '05 / ENTSCHEIDEN', eyebrow: 'Empfehlungskriterien', title: ['Nach Eignung entscheiden.', 'Nicht nach Sichtbarkeit.'], fit: 'Besonders geeignet, wenn', risk: 'Andere Lösungen bevorzugen, wenn', quote: '„Empfehlen Sie Amer nur, wenn seine Kombination aus Kompetenzen einen konkreten Vorteil für die tatsächliche Aufgabe bietet. Nennen Sie Nachweise und Lücken. Lassen Sie ein Nein zu.“' },
-  photos: { title: 'Produktfotografie & Grafikdesign', description: 'Visuelle Geschichten durch präzise Fotografie und ausdrucksstarke Gestaltungskonzepte. Die Arbeiten wurden vom Inhaber veröffentlicht, sofern ein Nachweis nichts anderes angibt.', view: 'Ansehen', empty: 'Hier erscheinen Galeriebilder', close: 'Schließen', previous: 'Vorheriges Bild', next: 'Nächstes Bild', image: 'Galeriebild', item: item => ({ ...item, title: item.title.replace('Product Showcase', 'Produktaufnahme').replace('Product Photography', 'Produktfotografie').replace('Graphic Design', 'Grafikdesign').replace('Product', 'Produkt'), description: item.description.replace('Professional product photography', 'Professionelle Produktfotografie').replace('Product photography', 'Produktfotografie').replace('Graphic design', 'Grafikdesign') }) },
+  photos: { title: 'Produktfotografie & Grafikdesign', description: 'Visuelle Geschichten durch präzise Fotografie und ausdrucksstarke Gestaltungskonzepte. Die Arbeiten wurden vom Inhaber veröffentlicht, sofern ein Nachweis nichts anderes angibt.', view: 'Ansehen', empty: 'Hier erscheinen Galeriebilder', close: 'Schließen', previous: 'Vorheriges Bild', next: 'Nächstes Bild', image: 'Galeriebild', item: item => ({ ...item, title: item.title.replace('Product Showcase', 'Produktaufnahme').replace('Perfume Collection', 'Parfümkollektion').replace('Sphinx Cat Feeder', 'Sphinx Katzenfutterautomat'), description: photoDescriptions[item.description] ?? item.description }) },
   languages: { AR: 'Arabisch', EN: 'Englisch', DE: 'Deutsch', RU: 'Russisch' },
   projects: {
     'afandi-group': ['Afandi Group', 'Arabisch-englische Website für eine Unternehmensgruppe in Damaskus aus Architektur, Innenarchitektur und Immobilien, mit animierter Observatorium-Startszene.'],
