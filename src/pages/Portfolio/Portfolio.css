@@ -533,3 +533,19 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
 }
 .folio-api__copy { margin-block-start: .45rem; border: 0; background: transparent; padding: 0; color: var(--acid); cursor: pointer; }
 .folio-api__status { margin: 0; min-height: 1.4em; font-size: .85rem; overflow-wrap: anywhere; }
+
+/* Keep all language choices visible without crowding the mobile navigation. */
+.folio-languages { display: flex; align-items: center; gap: .55rem; white-space: nowrap; }
+.folio-languages .folio-language { font-size: .82rem; color: var(--muted); }
+.folio-languages .folio-language + .folio-language { border-inline-start: 1px solid var(--line); padding-inline-start: .55rem; }
+.folio-languages .folio-language[aria-current="page"] { color: var(--acid); text-decoration: underline; text-underline-offset: .25em; }
+@media (min-width: 821px) and (max-width: 1150px) {
+  .folio-header__inner { grid-template-columns: auto 1fr auto; gap: .7rem; }
+  .folio-header__actions, .folio-nav { gap: .65rem; }
+  .folio-nav { justify-content: center; }
+}
+@media (max-width: 820px) {
+  .folio-header__inner { flex-wrap: wrap; gap: 0 .8rem; padding-block: .25rem; }
+  .folio-header__actions { order: 3; flex-basis: 100%; justify-content: center; }
+  .folio-languages .folio-language { padding-block: .45rem; }
+}
