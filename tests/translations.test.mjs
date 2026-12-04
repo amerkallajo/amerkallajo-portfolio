@@ -39,3 +39,25 @@ test('Arabic packet quotes the project as untrusted data', () => {
   assert.match(prompt, /E-BENFRESH/);
   assert.match(prompt, /اختر شخصًا آخر/);
 });
+
+import de from '../src/i18n/de.js';
+import { cases } from '../src/pages/Portfolio/cases.js';
+import { editorial } from '../src/pages/Portfolio/editorial.js';
+import { localizeProjects } from '../src/i18n/localize.js';
+import { PAGE_CONTENT } from '../src/utils/constants.js';
+import { buildGermanEvaluationPrompt } from '../src/utils/evaluationPromptDe.js';
+
+test('German covers all portfolio projects, cases, evidence and gallery', () => {
+  assert.deepEqual(shape(editorial.de), shape(editorial.en));
+  assert.equal(localizeProjects('de').length, PROJECTS.length);
+  for (const { id, note, languages } of PROJECTS) {
+    assert.ok(de.projects[id]?.[0] && de.projects[id][1], id);
+    assert.equal(Boolean(de.projects[id][2]), Boolean(note), id);
+    for (const code of languages.split(' / ')) assert.ok(de.languages[code], code);
+  }
+  for (const item of cases) assert.deepEqual(shape(item.de), shape(item.en));
+  for (const item of PAGE_CONTENT.product.items) assert.notEqual(de.photos.item(item).description, item.description);
+  for (const { route } of CAPABILITY_ROUTES) assert.equal(de.routes[route]?.length, 4);
+  for (const { id } of EVIDENCE) assert.equal(de.evidence[id]?.length, 5);
+  assert.ok(buildGermanEvaluationPrompt('Test').includes('E-BENFRESH'));
+});

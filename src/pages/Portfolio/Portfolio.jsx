@@ -35,13 +35,13 @@ function useEditorial() {
   return { ...language, copy: editorial[language.lang] };
 }
 
-export function Header({ alternate }) {
-  const { t, home, copy, switchHref } = useEditorial();
+export function Header() {
+  const { t, home, copy, lang, languageHref } = useEditorial();
   const { hash, pathname } = useLocation();
   const [expanded, setExpanded] = useState(false);
   const menuButton = useRef(null);
   const header = useRef(null);
-  const isHome = pathname === '/' || /^\/en\/?$/.test(pathname);
+  const isHome = /^\/(?:portfolio\/)?(?:en|de)?\/?$/.test(pathname);
   const section = (id) => isHome ? `#${id}` : `${home}#${id}`;
   const navigation = [
     ['selected-work', copy.links[0]],
@@ -72,7 +72,10 @@ export function Header({ alternate }) {
           <a className="folio-mobile-contact" href="#contact" onClick={closeMenu}>{copy.sayHello}</a>
         </nav>
         <div className="folio-header__actions">
-          <a className="folio-language" href={alternate ?? `${switchHref}${hash}`} lang={t.switchTo.lang} hrefLang={t.switchTo.lang}>{t.switchTo.label}</a>
+          <div className="folio-languages" role="group" aria-label={lang === 'ar' ? 'اللغة' : lang === 'de' ? 'Sprache' : 'Language'} dir="ltr">
+            {Object.entries({ ar: 'العربية', en: 'English', de: 'Deutsch' }).map(([code, label]) =>
+              <a className="folio-language" key={code} href={`${languageHref(code)}${hash}`} lang={code} hrefLang={code} aria-current={code === lang ? 'page' : undefined}>{label}</a>)}
+          </div>
           <a className="folio-header__contact" href="#contact">{copy.sayHello}<Arrow /></a>
         </div>
       </div>
@@ -115,11 +118,11 @@ function ProjectVisual({ item, copy, eager = false }) {
 }
 
 function useCaseStudies() {
-  const { lang, home } = useEditorial();
+  const { lang, home, t } = useEditorial();
   return cases.map(({ id, theme, sample, [lang]: text }) => {
     const project = PROJECTS.find((entry) => entry.id === id);
     return {
-      ...project, ...text, theme, sample, href: casePath(home, id),
+      ...project, ...text, languages: lang === 'de' ? project.languages.split(' / ').map(code => t.languages[code]).join(' / ') : project.languages, theme, sample, href: casePath(home, id),
       projectDomain: project.domain,
       domain: new URL(project.domain ?? project.url).hostname.replace(/^www\./, ''),
       image: `/images/studio/${id}.webp`,
@@ -334,14 +337,13 @@ export function Portfolio() {
 
 function CaseArticle({ item, next }) {
   const { copy, lang, home } = useEditorial();
-  const otherHome = lang === 'ar' ? '/en/' : '/';
   useEffect(() => {
     document.title = `${item.title} | ${copy.brand}`;
   }, [item.title, copy.brand]);
 
   return (
     <div className="folio">
-      <Header alternate={casePath(otherHome, item.id)} />
+      <Header />
       <main className="folio-case" id="top">
         <div className="folio-frame">
           <Link className="folio-inline folio-case__back" to={`${home}#selected-work`}>{copy.explore}<Arrow direction="inline" /></Link>
@@ -362,7 +364,7 @@ function CaseArticle({ item, next }) {
           <div className="folio-case__story">
             {[[copy.challenge, item.brief], [copy.approach, item.approach], [copy.outcome, item.outcome]].map(([heading, paragraph], index) => (
               <section key={heading}><h2>{heading}</h2><p>{paragraph}</p>
-                {index === 2 && item.sample && <a className="folio-inline" href={item.sample}>{lang === 'ar' ? 'جرّب نموذج التقييم' : 'Try the sample assessment'}<Arrow /></a>}
+                {index === 2 && item.sample && <a className="folio-inline" href={item.sample}>{lang === 'ar' ? 'جرّب نموذج التقييم' : lang === 'de' ? 'Beispielbewertung testen' : 'Try the sample assessment'}<Arrow /></a>}
               </section>
             ))}
           </div>

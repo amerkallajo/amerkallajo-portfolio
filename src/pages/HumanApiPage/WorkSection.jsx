@@ -16,6 +16,10 @@ const archive = {
     empty: 'No projects match your search.',
     reset: 'Clear search and filters',
   },
+  de: {
+    count: count => `${count} Projekte`, search: 'Projekte suchen', placeholder: 'Z. B. React oder Road Cost',
+    more: count => `Alle ${count} Projekte anzeigen`, fewer: 'Weniger Projekte anzeigen', empty: 'Keine passenden Projekte gefunden.', reset: 'Suche und Filter zurücksetzen',
+  },
   ar: {
     count: (count) => `${count} مشروعًا`,
     search: 'ابحث عن مشروع',

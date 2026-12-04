@@ -1,6 +1,8 @@
 import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLang } from '../../i18n/useLang.js';
+import { cases } from '../../pages/Portfolio/cases.js';
+import { editorial } from '../../pages/Portfolio/editorial.js';
 import styles from './Layout.module.css';
 
 function Layout({ children }) {
@@ -19,7 +21,18 @@ function Layout({ children }) {
   useLayoutEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
-    document.title = t.meta.title;
+    const copy = editorial[lang];
+    const id = pathname.match(/\/case-studies\/([^/]+)/)?.[1];
+    const study = cases.find(item => item.id === id)?.[lang];
+    document.title = study ? `${study.title} | ${copy.brand}` : /\/product\/?$/.test(pathname) ? `${copy.photosTitle} | ${copy.brand}` : t.meta.title;
+    const suffix = pathname.replace(/^\/(?:portfolio\/)?(?:en|de)(?=\/|$)/, '').replace(/^\/+|\/+$/g, '');
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = new URL(pathname.endsWith('/') ? pathname : pathname + '/', 'https://amerkallajo.github.io').href;
+    for (const [code, prefix] of Object.entries({ ar: '/', en: '/portfolio/en/', de: '/portfolio/de/', 'x-default': '/' })) {
+      let link = document.querySelector(`link[hreflang="${code}"]`);
+      if (!link) { link = document.createElement('link'); link.rel = 'alternate'; link.hreflang = code; document.head.append(link); }
+      link.href = new URL(prefix + (suffix ? suffix + '/' : ''), 'https://amerkallajo.github.io').href;
+    }
   }, [lang, dir, t, pathname]);
 
   return (

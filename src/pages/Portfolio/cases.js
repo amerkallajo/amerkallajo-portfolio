@@ -10,6 +10,13 @@ export const cases = [
       approach: 'I used an animated observatory as the opening, bringing the brand’s visual language into the interface. Arabic and English layouts give both audiences a clear route to the group’s services, project imagery and contact details.',
       outcome: 'Explore the Arabic and English editions, browse the services and projects, or try the hosted static demonstration.',
     },
+    de: {
+      field: 'Architektur & Immobilien', title: 'Afandi Group',
+      lead: 'Eine zweisprachige Website für eine Unternehmensgruppe in Damaskus aus Architektur, Innenarchitektur und Immobilien.',
+      brief: 'Die Gruppe benötigte eine gemeinsame öffentliche Website für drei verwandte Tätigkeitsbereiche. Der Einstieg sollte eine klare Identität vermitteln und den Zugang zu Arbeiten und Leistungen in beiden Sprachen erleichtern.',
+      approach: 'Ich setzte ein animiertes Observatorium als Einstieg ein und übertrug die visuelle Markensprache in die Benutzeroberfläche. Arabische und englische Layouts führen beide Zielgruppen zu Leistungen, Projektbildern und Kontaktdaten.',
+      outcome: 'Entdecken Sie die arabische und englische Version, Leistungen und Projekte oder testen Sie die gehostete statische Demo.',
+    },
     ar: {
       field: 'عمارة وعقارات',
       title: 'مجموعة الأفندي',
@@ -29,6 +36,13 @@ export const cases = [
       brief: 'An accounting firm needs enough information to prepare for a conversation. A business completing the intake needs to understand its next steps without waiting for a callback.',
       approach: 'I built a guided assessment covering corporate tax and e-invoicing, with an immediate readiness result and a prioritised lead view for the firm. The form and result are available in Arabic and English.',
       outcome: 'Open the public sample assessment or explore the static demonstration. The sample shows the information collected and the kind of result a business receives.',
+    },
+    de: {
+      field: 'Unternehmenssoftware', title: 'UAE Tax Client Engine',
+      lead: 'Ein Tool zur Mandantenaufnahme und Bereitschaftsbewertung für Buchhaltungs- und Steuerkanzleien in den VAE.',
+      brief: 'Eine Kanzlei benötigt genügend Informationen zur Gesprächsvorbereitung. Unternehmen sollen nach Abschluss des Fragebogens ihre nächsten Schritte verstehen, ohne auf einen Rückruf warten zu müssen.',
+      approach: 'Ich entwickelte eine geführte Bewertung zu Körperschaftsteuer und elektronischer Rechnungsstellung mit sofortigem Ergebnis zur Bereitschaft und einer priorisierten Lead-Übersicht für die Kanzlei. Formular und Ergebnis sind auf Arabisch und Englisch verfügbar.',
+      outcome: 'Öffnen Sie die öffentliche Beispielbewertung oder die statische Demo. Das Beispiel zeigt die erfassten Informationen und die Art des Ergebnisses für Unternehmen.',
     },
     ar: {
       field: 'برمجيات أعمال',
@@ -50,6 +64,13 @@ export const cases = [
       brief: 'Drivers need a quick way to estimate what a trip will cost and reuse vehicle and expense details for the next one.',
       approach: 'I built an installable web app with a route map, fuel inputs, expenses and trip history. The calculator works offline after the first visit, with maps and route lookup available when connected.',
       outcome: 'Try the estimate with your own inputs, save a vehicle, or install the app from a supported mobile browser.',
+    },
+    de: {
+      field: 'Mobile Webanwendung', title: 'Road Cost',
+      lead: 'Ein Fahrtkostenrechner mit Routenplanung, gespeicherten Fahrzeugen und Offline-Zugriff.',
+      brief: 'Fahrer benötigen eine schnelle Kostenschätzung für eine Fahrt und möchten Fahrzeug- und Ausgabendaten bei der nächsten Fahrt wiederverwenden.',
+      approach: 'Ich entwickelte eine installierbare Webanwendung mit Routenkarte, Kraftstoffdaten, Ausgaben und Fahrtenhistorie. Der Rechner funktioniert nach dem ersten Besuch offline; Karten und Routenabfrage stehen bei bestehender Verbindung zur Verfügung.',
+      outcome: 'Berechnen Sie eine Fahrt mit eigenen Angaben, speichern Sie ein Fahrzeug oder installieren Sie die App über einen unterstützten mobilen Browser.',
     },
     ar: {
       field: 'تطبيق ويب للجوال',
