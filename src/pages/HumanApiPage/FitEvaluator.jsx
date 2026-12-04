@@ -4,11 +4,13 @@ import { useLang } from '../../i18n/useLang.js';
 import { buildEvaluationPrompt, MAX_PROJECT_LENGTH } from '../../utils/evaluationPrompt.js';
 import { buildArabicEvaluationPrompt } from '../../utils/evaluationPromptAr.js';
 
+import { buildGermanEvaluationPrompt } from '../../utils/evaluationPromptDe.js';
+
 const AI_LABELS = ['ChatGPT', 'Claude', 'Gemini', 'Perplexity'];
 
 function FitEvaluator() {
   const { t: { evaluator: t }, lang } = useLang();
-  const build = lang === 'ar' ? buildArabicEvaluationPrompt : buildEvaluationPrompt;
+  const build = lang === 'ar' ? buildArabicEvaluationPrompt : lang === 'de' ? buildGermanEvaluationPrompt : buildEvaluationPrompt;
   const [problem, setProblem] = useState('');
   const [prompt, setPrompt] = useState('');
   const [status, setStatus] = useState('');
@@ -57,7 +59,7 @@ function FitEvaluator() {
         />
         <div className="evaluator-meta">
           <span>{t.selfContained}</span>
-          <span id="project-problem-count" dir="ltr">{problem.length.toLocaleString('en')} / {MAX_PROJECT_LENGTH.toLocaleString('en')}</span>
+          <span id="project-problem-count" dir="ltr">{problem.length.toLocaleString(lang)} / {MAX_PROJECT_LENGTH.toLocaleString(lang)}</span>
         </div>
         <div className="evaluator-actions">
           <button className="button button--ink" type="button" onClick={generate}>
