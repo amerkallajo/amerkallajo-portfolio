@@ -12,7 +12,7 @@ const viewports = [
 
 for (const viewport of viewports) {
   for (const [path, lang, dir, name] of [['/', 'ar', 'rtl', /عامر قلاجو/], ['/en/', 'en', 'ltr', /Amer Kallajo/], ['/portfolio/de/', 'de', 'ltr', /Amer Kallajo/], ['/portfolio/en/', 'en', 'ltr', /Amer Kallajo/]]) {
-    test(`${lang} home is usable at ${viewport.width}px`, async ({ page }) => {
+    test(`${lang} ${path} home is usable at ${viewport.width}px`, async ({ page }) => {
       const errors = [];
       page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
       page.on('pageerror', (error) => errors.push(error.message));
@@ -110,7 +110,7 @@ test('Arabic works end to end and the language switch works', async ({ page }) =
   await page.getByLabel('مشكلتك الفعلية').fill('أريد إطلاق منتج.');
   await page.getByRole('button', { name: 'أنشئ ملف القرار' }).click();
   await expect(page.locator('pre')).toContainText('درجة ملاءمة');
-  await page.getByRole('link', { name: 'English' }).first().click();
+  await page.locator('.folio-languages').getByRole('link', { name: 'English', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('heading', { name: 'Project index' })).toBeVisible();
 });
@@ -153,7 +153,7 @@ test('mobile menu, bilingual case navigation and reduced motion work', async ({ 
   await expect(page.locator('.folio-hero__copy')).toHaveCSS('animation-name', 'none');
   await expect(page.getByRole('button', { name: 'Pause motion' })).toBeHidden();
   await page.getByRole('link', { name: 'Afandi Group', exact: true }).click();
-  await expect(page).toHaveURL(/\/en\/case-studies\/afandi-group\/$/);
+  await expect(page).toHaveURL(/\/portfolio\/en\/case-studies\/afandi-group\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Afandi Group' })).toBeVisible();
   await page.getByRole('link', { name: 'العربية', exact: true }).click();
   await expect(page).toHaveURL(/\/case-studies\/afandi-group\/$/);
