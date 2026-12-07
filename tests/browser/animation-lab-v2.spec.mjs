@@ -103,7 +103,7 @@ test('a still of the final frame appears when WebGL is unavailable', async ({ pa
     const still = page.locator('.lab2-still');
     await expect(still).toBeVisible();
     await expect(still).toHaveAttribute('src', `/animation-lab-v2/${variant}.webp`);
-    expect(await still.evaluate(image => image.complete && image.naturalWidth)).toBeGreaterThan(0);
+    await expect.poll(() => still.evaluate(image => (image.complete ? image.naturalWidth : 0))).toBeGreaterThan(0);
   }
 });
 
