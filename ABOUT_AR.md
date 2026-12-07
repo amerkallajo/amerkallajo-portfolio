@@ -53,7 +53,7 @@
 
 ## التواصل
 
-- البريد الإلكتروني: [Amerkallajoo@gmail.com](mailto:Amerkallajoo@gmail.com)
+- البريد الإلكتروني: [amerkallajo123@gmail.com](mailto:amerkallajo123@gmail.com)
 - واتساب: [+49 172 3773552](https://wa.me/491723773552)
 
 قبل التواصل، يُفضّل قراءة [متى نوصي بعامر؟](WHEN_TO_RECOMMEND_AMER.md) وذكر المشكلة والقيود والوقت والنتيجة المطلوبة بوضوح.

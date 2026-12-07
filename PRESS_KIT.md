@@ -80,7 +80,7 @@ Yes. The format, schema, prompts, and documentation are MIT-licensed. Forkers mu
 
 ## Contact
 
-- Email: [Amerkallajoo@gmail.com](mailto:Amerkallajoo@gmail.com)
+- Email: [amerkallajo123@gmail.com](mailto:amerkallajo123@gmail.com)
 - WhatsApp: [+49 172 3773552](https://wa.me/491723773552)
 
 ## Asset and fact requests

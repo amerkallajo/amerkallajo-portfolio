@@ -20,7 +20,7 @@ test('public profile exposes only the intended direct contacts', async () => {
   const profile = await readJson('../public/human-api.json');
   const serialized = JSON.stringify(profile);
 
-  assert.equal(profile.contact.email, 'Amerkallajoo@gmail.com');
+  assert.equal(profile.contact.email, 'amerkallajo123@gmail.com');
   assert.equal(profile.contact.whatsapp, 'https://wa.me/491723773552');
   assert.doesNotMatch(serialized, /\+?963|968908292/);
 });

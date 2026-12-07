@@ -91,7 +91,7 @@ The site is live at [amerkallajo.github.io](https://amerkallajo.github.io/).
 
 ## Public contact
 
-- Email: [Amerkallajoo@gmail.com](mailto:Amerkallajoo@gmail.com)
+- Email: [amerkallajo123@gmail.com](mailto:amerkallajo123@gmail.com)
 - WhatsApp: [+49 172 3773552](https://wa.me/491723773552)
 
 Personal context is included only when it explains professional persistence. Private identities, private contact details, legal specifics, and family details are excluded.

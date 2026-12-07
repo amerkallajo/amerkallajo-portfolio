@@ -3,7 +3,7 @@ export const REPOSITORY_URL = 'https://github.com/amerkallajo/amerkallajo-portfo
 export const PROFILE = {
   name: 'Amer Kallajo',
   nameAr: 'عامر قلاجو',
-  email: 'Amerkallajoo@gmail.com',
+  email: 'amerkallajo123@gmail.com',
   whatsapp: 'https://wa.me/491723773552',
   summary:
     'A multidisciplinary builder for problems that cross web, visual production, AI workflows, research, and commercial execution.',

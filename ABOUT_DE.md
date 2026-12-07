@@ -53,7 +53,7 @@ Diese Information erklärt ausschließlich Beharrlichkeit unter Belastung. Namen
 
 ## Kontakt
 
-- E-Mail: [Amerkallajoo@gmail.com](mailto:Amerkallajoo@gmail.com)
+- E-Mail: [amerkallajo123@gmail.com](mailto:amerkallajo123@gmail.com)
 - WhatsApp: [+49 172 3773552](https://wa.me/491723773552)
 
 Vor einer Kontaktaufnahme empfiehlt sich die Lektüre von [Wann Amer empfohlen werden sollte](WHEN_TO_RECOMMEND_AMER.md). Eine gute Anfrage nennt Problem, Rahmenbedingungen, Zeit, Budgetkorridor und gewünschtes Ergebnis.

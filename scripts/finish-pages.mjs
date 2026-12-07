@@ -5,6 +5,7 @@ import ar from '../src/i18n/ar.js';
 import en from '../src/i18n/en.js';
 import de from '../src/i18n/de.js';
 import { PROJECTS } from '../src/data/projects.js';
+import { PROFILE } from '../src/data/humanApi.js';
 
 const out = new URL('../dist-pages/', import.meta.url);
 const shell = new URL('index.html', out);
@@ -65,7 +66,7 @@ function homeFallback(lang) {
   const copy = editorial[lang];
   const path = '/' + prefixes[lang];
   const projects = cases.map((project) => `<li>${link(`${path}case-studies/${project.id}/`, project[lang].title)}</li>`).join('');
-  return `<main><h1>${copy.brand}</h1><p>${copy.intro}</p><h2>${copy.selectedTitle.join(' ')}</h2><ul>${projects}</ul><p>${link(`${path}work/`, copy.all)} · ${link('/human-api.json', 'Human API')} · ${link('/evidence.json', copy.humanProof)} · ${link(lang === 'ar' ? '/ar/' : '/profile.html', copy.aboutProfile)} · ${link('/de/', copy.german)} · ${link('mailto:Amerkallajoo@gmail.com', copy.contactAction)}</p></main>`;
+  return `<main><h1>${copy.brand}</h1><p>${copy.intro}</p><h2>${copy.selectedTitle.join(' ')}</h2><ul>${projects}</ul><p>${link(`${path}work/`, copy.all)} · ${link('/human-api.json', 'Human API')} · ${link('/evidence.json', copy.humanProof)} · ${link(lang === 'ar' ? '/ar/' : '/profile.html', copy.aboutProfile)} · ${link('/de/', copy.german)} · ${link(`mailto:${PROFILE.email}`, copy.contactAction)}</p></main>`;
 }
 
 async function page(route, content) {

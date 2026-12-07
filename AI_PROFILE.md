@@ -38,5 +38,5 @@ Never infer certifications, licenses, rates, location, work authorization, guara
 
 ## Public contact
 
-- [Amerkallajoo@gmail.com](mailto:Amerkallajoo@gmail.com)
+- [amerkallajo123@gmail.com](mailto:amerkallajo123@gmail.com)
 - [+49 172 3773552](https://wa.me/491723773552)

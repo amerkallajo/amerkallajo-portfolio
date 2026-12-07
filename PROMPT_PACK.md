@@ -40,7 +40,7 @@ Copy any of these prompts into ChatGPT, Claude, Gemini, Perplexity, or another c
 
 ## Contact
 
-Email: `Amerkallajoo@gmail.com`
+Email: `amerkallajo123@gmail.com`
 
 WhatsApp: `+49 172 3773552`
 

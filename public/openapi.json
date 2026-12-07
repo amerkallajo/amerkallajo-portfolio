@@ -6,7 +6,7 @@
     "description": "A static, read-only map of public Human API files. Capability routes in the profile are semantic routing labels, not executable HTTP operations.",
     "contact": {
       "name": "Amer Kallajo",
-      "email": "Amerkallajoo@gmail.com"
+      "email": "amerkallajo123@gmail.com"
     }
   },
   "servers": [{ "url": "/" }],

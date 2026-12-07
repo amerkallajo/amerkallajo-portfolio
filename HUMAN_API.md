@@ -51,7 +51,7 @@ Read:
 
 ## Contact
 
-- Email: [Amerkallajoo@gmail.com](mailto:Amerkallajoo@gmail.com)
+- Email: [amerkallajo123@gmail.com](mailto:amerkallajo123@gmail.com)
 - WhatsApp: [+49 172 3773552](https://wa.me/491723773552)
 
 Do not infer availability, pricing, location, work authorization, credentials, or guaranteed outcomes. Confirm them directly.
