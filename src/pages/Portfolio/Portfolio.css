@@ -164,53 +164,21 @@ html[lang="ar"] .folio-display em { font-style: normal; font-size: .91em; letter
     linear-gradient(90deg, #54675734 1px, transparent 1px) center / 8.33% 12.5%,
     radial-gradient(ellipse at center, #263d2e 0, #17261d 54%, #111c16 100%);
 }
-.folio-instrument__grid::before, .folio-instrument__grid::after {
+.folio-instrument__grid::after {
   content: '';
   position: absolute;
-  block-size: 82%;
-  aspect-ratio: 1;
-  border: 1px solid #72897058;
-  border-radius: 50%;
-  inset: 50% auto auto 50%;
-  translate: -50% -50%;
+  inset: 12%;
+  border: 1px solid #7295853b;
+  background: linear-gradient(90deg, transparent 49.8%, #7295853b 50%, transparent 50.2%);
 }
-.folio-instrument__grid::after { block-size: 65%; border-style: dashed; }
-.folio-instrument__grid span::before, .folio-instrument__grid span::after {
-  content: '+';
-  position: absolute;
-  color: #b7c2a1;
-  font: 400 1rem/1 monospace;
-}
-.folio-instrument__grid span:first-child::before { top: 10px; left: 10px; }
-.folio-instrument__grid span:first-child::after { top: 10px; right: 10px; }
-.folio-instrument__grid span:last-child::before { bottom: 10px; left: 10px; }
-.folio-instrument__grid span:last-child::after { bottom: 10px; right: 10px; }
-.folio-instrument__canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
-.folio-instrument__still { position: absolute; inset: 12% 18%; display: grid; place-items: center; }
-.folio-instrument__canvas[data-ready] + .folio-instrument__still { display: none; }
-.folio-instrument__still i { position: absolute; inline-size: 86%; block-size: 34%; border: 3px solid #94b399; border-radius: 50%; rotate: -48deg; }
-.folio-instrument__still i:nth-child(2) { border-color: #cee3a1; rotate: 26deg; }
-.folio-instrument__still i:nth-child(3) { inline-size: 70%; border-color: #719380; rotate: 83deg; }
-.folio-instrument__still i:last-child { block-size: 18%; inline-size: auto; aspect-ratio: 1; border: 0; background: radial-gradient(circle at 34% 26%, #fffbdb, #acc871 52%, #446449); }
+.folio-instrument__canvas, .folio-instrument__still { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.folio-instrument__field:has(.folio-instrument__canvas[data-ready]) .folio-instrument__still { display: none; }
 .folio-instrument__caption {
   display: flex; gap: .45rem .8rem; align-items: center; justify-content: space-between;
   flex-wrap: wrap; min-block-size: 44px; margin-block-start: .3rem; color: var(--muted); font-size: .82rem;
 }
 .folio-instrument__caption-title { display: inline-flex; gap: .6rem; align-items: center; color: var(--light); }
 .folio-instrument__caption-title i { inline-size: .43rem; block-size: .43rem; background: var(--acid); rotate: 45deg; }
-.folio-instrument__control {
-  display: none; align-items: center; gap: .5rem; min-block-size: 44px; padding: 0 .4rem;
-  border: 0; background: none; font: inherit; color: inherit; cursor: pointer;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .folio-instrument:has(.folio-instrument__canvas[data-ready]) .folio-instrument__control { display: inline-flex; }
-}
-.folio-instrument__control:hover { color: var(--acid); }
-.folio-instrument__control-icon { inline-size: .54rem; block-size: .64rem; border-inline: 2px solid currentColor; }
-.folio-instrument__control-icon[data-paused="true"] {
-  background: currentColor; border: 0; clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-
 .folio-selected { background: var(--paper); color: var(--ink); padding-block: clamp(34px, 4vw, 65px) var(--space-section); }
 .folio-section-head { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .55fr); gap: clamp(18px, 5vw, 90px); align-items: end; margin-block: 28px clamp(36px, 5.4vw, 84px); }
 .folio-section-head > p { max-inline-size: 36ch; font-size: clamp(1rem, 1.35vw, 1.23rem); }
@@ -512,7 +480,7 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
   html[lang="ar"] .folio-hero__title { font-size: clamp(3.4rem, 13.3vw, 5.8rem); line-height: 1.02; }
   .folio-hero__foot { gap: .85rem; margin-block-start: 1.25rem; }
   .folio-hero__foot p { line-height: 1.45; }
-  .folio-proof { grid-row: 2; grid-template-columns: minmax(0, 1fr); margin-block-start: 0; }
+  .folio-proof { grid-row: 3; grid-template-columns: minmax(0, 1fr); margin-block-start: 0; }
   .folio-proof__label, .folio-proof__card { padding: .65rem .75rem; }
   .folio-proof__card { grid-template-columns: 64px minmax(0, 1fr) auto; }
   .folio-proof__card img { inline-size: 64px; block-size: 40px; }

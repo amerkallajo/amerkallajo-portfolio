@@ -9,7 +9,7 @@ import WorkSection from '../HumanApiPage/WorkSection.jsx';
 import { casePath, cases } from './cases.js';
 import { editorial } from './editorial.js';
 import { copyText } from '../../utils/copyText.js';
-import OrbitArtwork from './OrbitArtwork.jsx';
+import TerrainArtwork from './TerrainArtwork.jsx';
 import './Portfolio.css';
 
 const resources = ['/human-api.json', '/evidence.json', '/ai-profile.json', '/llms.txt', '/.well-known/human-api.json', '/openapi.json'];
@@ -105,7 +105,7 @@ function Hero() {
           </div>
         </div>
       </div>
-      <OrbitArtwork copy={copy} />
+      <TerrainArtwork copy={copy} />
       <div className="folio-proof" role="group" aria-labelledby="hero-proof-label">
         <p id="hero-proof-label" className="folio-label folio-proof__label">{copy.proofLabel}</p>
         {featuredProof.map((id, index) => {
