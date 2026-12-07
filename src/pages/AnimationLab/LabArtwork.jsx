@@ -2,7 +2,7 @@ import { drawLightwell } from './lightwell.js';
 import { drawSignalTrace, trace } from './signalTrace.js';
 import { LayeredReveal } from './LayeredReveal.jsx';
 import { variants } from './labCopy.js';
-import { phase, useReveal } from './useReveal.js';
+import { phase, useReveal } from '../../scenes/useReveal.js';
 
 function prepareCanvas(element, draw) {
   const canvas = element.querySelector('canvas');

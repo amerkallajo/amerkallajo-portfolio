@@ -104,11 +104,11 @@ test('fallback artwork appears with Canvas 2D unavailable', async ({ page }) => 
   }
 });
 
-test('the homepage loads Signal Terrain without requesting the lab', async ({ page }) => {
+test('the homepage loads Ink Bloom without requesting the lab', async ({ page }) => {
   const requests = [];
   page.on('request', request => requests.push(request.url()));
   await page.goto('/');
-  await expect(page.locator('.folio-instrument__canvas[data-ready]')).toBeVisible();
+  await expect(page.locator('.folio-instrument .scene-stage canvas[data-ready]')).toBeVisible();
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /^index,follow/);
   expect(requests.some(url => /\/assets\/AnimationLab-/.test(url))).toBe(false);
 });

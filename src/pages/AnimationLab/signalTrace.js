@@ -1,4 +1,4 @@
-import { clamp, ease, phase } from './useReveal.js';
+import { clamp, ease, phase } from '../../scenes/useReveal.js';
 
 export const trace = [
   [82, 323], [154, 323], [218, 257], [268, 257], [322, 158],

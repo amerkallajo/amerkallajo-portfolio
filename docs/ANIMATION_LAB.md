@@ -1,6 +1,6 @@
 # Animation Lab
 
-The comparison lives at [`/portfolio/animation-lab/`](https://amerkallajo.github.io/portfolio/animation-lab/) with `?variant=a`, `?variant=b`, and `?variant=c`. The English and German versions live under `/portfolio/en/animation-lab/` and `/portfolio/de/animation-lab/`. Pages emits an HTML entry with `noindex,nofollow` for each language and leaves the lab out of the sitemap. The lab route loads its own JS and CSS. It renders the production Hero with an alternate artwork slot. The default Hero artwork remains Signal Terrain.
+The comparison lives at [`/portfolio/animation-lab/`](https://amerkallajo.github.io/portfolio/animation-lab/) with `?variant=a`, `?variant=b`, and `?variant=c`. The English and German versions live under `/portfolio/en/animation-lab/` and `/portfolio/de/animation-lab/`. Pages emits an HTML entry with `noindex,nofollow` for each language and leaves the lab out of the sitemap. The lab route loads its own JS and CSS. It renders the production Hero with an alternate artwork slot. The default Hero artwork was Signal Terrain at the time; since 2026-12-07 it is Ink Bloom from [Animation Lab 2](ANIMATION_LAB_V2.md).
 
 ## References and implementation
 

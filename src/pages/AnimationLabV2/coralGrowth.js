@@ -3,7 +3,7 @@
 // https://github.com/pmneila/jsexp/blob/09dca9404667417201017501498f2833622e51d3/grayscott/index.html
 // Changes: raw WebGL instead of three.js r50, scripted staggered seeds instead of mouse brushes,
 // a fixed step budget, the "coral" feed/kill pair, and an embossed display shader in the portfolio palette.
-import { createGL } from './glKit.js';
+import { createGL } from '../../scenes/glKit.js';
 
 const WIDTH = 180;
 const HEIGHT = 120;

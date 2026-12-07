@@ -1,6 +1,8 @@
 # Animation Lab 2
 
-The second round lives at [`/portfolio/animation-lab-v2/`](https://amerkallajo.github.io/portfolio/animation-lab-v2/) with `?variant=a`, `?variant=b` and `?variant=c`. English and German versions live under `/portfolio/en/animation-lab-v2/` and `/portfolio/de/animation-lab-v2/`. Like the first lab, each language gets its own Pages entry with `noindex,nofollow`, and the lab is left out of the sitemap. It renders the production Hero with an alternate artwork slot; the homepage keeps Signal Terrain.
+The second round lives at [`/portfolio/animation-lab-v2/`](https://amerkallajo.github.io/portfolio/animation-lab-v2/) with `?variant=a`, `?variant=b` and `?variant=c`. English and German versions live under `/portfolio/en/animation-lab-v2/` and `/portfolio/de/animation-lab-v2/`. Like the first lab, each language gets its own Pages entry with `noindex,nofollow`, and the lab is left out of the sitemap. It renders the production Hero with an alternate artwork slot.
+
+**Decision (2026-12-07):** A, Ink Bloom, was chosen and now replaces Signal Terrain in the homepage Hero (`src/pages/Portfolio/InkBloomArtwork.jsx`). The shared scene code moved to `src/scenes/` (`inkBloom.js`, `glKit.js`, `SceneStage.jsx`, `useReveal.js`); the homepage still-image fallback is `public/images/hero/ink-bloom.webp`. B and C stay in the lab only.
 
 Round one (Lightwell, Signal Trace, Layered Reveal) was turned down. Round two avoids its ideas: no structure that assembles, no particle chart or route, no interface layers snapping together, and nothing circling an element.
 
@@ -14,7 +16,7 @@ Round one (Lightwell, Signal Trace, Layered Reveal) was turned down. Round two a
 
 Each scene starts from nothing when it is chosen and on screen, runs once (A 2.6 s, B 4.2 s, C 3.4 s) and holds its last frame. There is no loop and no play control. Simulation steps are tied to elapsed progress, not frame rate, so every device ends on the same frame. With `prefers-reduced-motion`, the final frame is computed and drawn straight away. Without WebGL, a still of the final frame (`public/animation-lab-v2/{a,b,c}.webp`, rendered from the scenes themselves) is shown instead.
 
-The lab page and each scene are separate chunks loaded only on the lab route; three.js (about 138 kB gzipped) is only fetched for variant C. Browser tests check that the homepage and the first lab request none of them.
+The lab page and each scene are separate chunks loaded only on the lab route; three.js (about 138 kB gzipped) is only fetched for variant C. Now that Ink Bloom is on the homepage, its scene ships in the main bundle; browser tests check that the homepage and the first lab request none of the other lab chunks (the lab page, Coral Growth, Liquid Chrome).
 
 ## Sources, versions and licences
 

@@ -1,4 +1,4 @@
-import { phase } from './useReveal.js';
+import { phase } from '../../scenes/useReveal.js';
 
 const stone = ['#759880', '#3f6454', '#537b65'];
 const dark = ['#61846e', '#294a3d', '#406353'];

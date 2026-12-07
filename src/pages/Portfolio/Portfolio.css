@@ -154,25 +154,12 @@ html[lang="ar"] .folio-display em { font-style: normal; font-size: .91em; letter
 .folio-proof__card .folio-arrow { color: var(--acid); }
 .folio-instrument { min-inline-size: 0; margin: 0; }
 .folio-instrument__field { aspect-ratio: 1.5; position: relative; isolation: isolate; overflow: clip; }
-.folio-instrument__grid {
-  position: absolute;
-  inset: 0;
-  isolation: isolate;
+.folio-instrument__field--ink {
   border: 1px solid #53635366;
-  background:
-    linear-gradient(#54675734 1px, transparent 1px) center / 8.33% 12.5%,
-    linear-gradient(90deg, #54675734 1px, transparent 1px) center / 8.33% 12.5%,
-    radial-gradient(ellipse at center, #263d2e 0, #17261d 54%, #111c16 100%);
+  background: radial-gradient(ellipse at 50% 62%, #1d3227 0%, #141c17 70%, #101612 100%);
 }
-.folio-instrument__grid::after {
-  content: '';
-  position: absolute;
-  inset: 12%;
-  border: 1px solid #7295853b;
-  background: linear-gradient(90deg, transparent 49.8%, #7295853b 50%, transparent 50.2%);
-}
-.folio-instrument__canvas, .folio-instrument__still { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
-.folio-instrument__field:has(.folio-instrument__canvas[data-ready]) .folio-instrument__still { display: none; }
+.scene-stage, .scene-stage__canvas, .folio-instrument__still { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.folio-instrument__still { object-fit: cover; }
 .folio-instrument__caption {
   display: flex; gap: .45rem .8rem; align-items: center; justify-content: space-between;
   flex-wrap: wrap; min-block-size: 44px; margin-block-start: .3rem; color: var(--muted); font-size: .82rem;

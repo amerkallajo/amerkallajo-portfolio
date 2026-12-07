@@ -161,32 +161,43 @@ test('mobile menu, bilingual case navigation and reduced motion work', async ({ 
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 });
 
-test('terrain reveals once and responds only to direct pointer movement afterward', async ({ page }) => {
+test('Ink Bloom plays once in the homepage Hero and holds its last frame', async ({ page }) => {
   await page.goto('/en/');
-  const canvas = page.locator('.folio-instrument__canvas');
-  await expect(canvas).toHaveAttribute('data-ready', 'true');
+  const stage = page.locator('.folio-instrument .scene-stage');
+  const canvas = stage.locator('canvas');
   await expect(page.locator('.folio-instrument button')).toHaveCount(0);
+  await expect(stage).toHaveAttribute('data-motion', 'playing', { timeout: 10000 });
   const frame = () => canvas.evaluate((surface) => surface.toDataURL());
-  const initial = await frame();
-  await expect.poll(frame).not.toBe(initial);
-  await expect(canvas).toHaveAttribute('data-motion', 'settled', { timeout: 5000 });
+  const early = await frame();
+  await expect(stage).toHaveAttribute('data-motion', 'settled', { timeout: 8000 });
   const settled = await frame();
-  await page.waitForTimeout(170);
+  expect(settled).not.toBe(early);
+  await page.waitForTimeout(250);
   expect(await frame()).toBe(settled);
   await canvas.hover({ position: { x: 25, y: 30 } });
-  await expect.poll(frame).not.toBe(settled);
+  await page.waitForTimeout(200);
+  expect(await frame()).toBe(settled);
 });
 
-test('terrain is still when reduced motion is enabled', async ({ page }) => {
+test('Ink Bloom shows its final frame at once with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const canvas = page.locator('.folio-instrument__canvas');
-  await expect(canvas).toHaveAttribute('data-motion', 'settled');
-  const frame = () => canvas.evaluate((surface) => surface.toDataURL());
-  const still = await frame();
-  await canvas.hover({ position: { x: 30, y: 32 } });
-  await page.waitForTimeout(200);
-  expect(await frame()).toBe(still);
+  const stage = page.locator('.folio-instrument .scene-stage');
+  await expect(stage).toHaveAttribute('data-motion', 'settled', { timeout: 5000 });
+  await expect(stage.locator('canvas')).toHaveAttribute('data-ready', '');
+});
+
+test('Ink Bloom falls back to a still of its final frame without WebGL', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function getContext(type, ...rest) {
+      return /webgl/.test(type) ? null : original.call(this, type, ...rest);
+    };
+  });
+  await page.goto('/');
+  const still = page.locator('.folio-instrument__still');
+  await expect(still).toBeVisible();
+  await expect.poll(() => still.evaluate(image => (image.complete ? image.naturalWidth : 0))).toBeGreaterThan(0);
 });
 
 test('production serves direct localized case routes and canonical metadata', async ({ request }) => {

@@ -6,7 +6,7 @@ const viewports = {
   desktop: { width: 1440, height: 900 },
   mobile: { width: 390, height: 844 },
 };
-const labChunks = /\/assets\/(?:AnimationLabV2|LabArtworkV2|inkBloom|coralGrowth|liquidChrome|glKit)-/;
+const labChunks = /\/assets\/(?:AnimationLabV2|LabArtworkV2|coralGrowth|liquidChrome)-/;
 
 const artwork = page => page.locator('.lab2-artwork');
 const stage = page => page.locator('.lab2-stage');
@@ -107,11 +107,11 @@ test('a still of the final frame appears when WebGL is unavailable', async ({ pa
   }
 });
 
-test('the homepage and the first lab load Signal Terrain or their own scenes without the new lab code', async ({ page }) => {
+test('the homepage and the first lab load Ink Bloom or their own scenes without the rest of the new lab', async ({ page }) => {
   const requests = [];
   page.on('request', request => requests.push(request.url()));
   await page.goto('/');
-  await expect(page.locator('.folio-instrument__canvas[data-ready]')).toBeVisible();
+  await expect(page.locator('.folio-instrument .scene-stage canvas[data-ready]')).toBeVisible();
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /^index,follow/);
   await page.goto('/portfolio/animation-lab/?variant=a');
   await expect(page.locator('.lab-artwork')).toBeVisible();
