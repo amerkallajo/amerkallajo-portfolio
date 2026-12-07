@@ -128,7 +128,30 @@ html[lang="ar"] .folio-display em { font-style: normal; font-size: .91em; letter
 .folio-hero__title span { display: block; }
 .folio-hero__title i { font-size: .78em; padding-inline-start: .015em; }
 .folio-hero__foot { display: grid; gap: 1.2rem; margin-block-start: clamp(24px, 2.6vw, 42px); }
-.folio-hero__foot p { font-size: clamp(1.01rem, 1.45vw, 1.32rem); color: var(--muted); max-inline-size: 35ch; }
+.folio-hero__foot p { font-size: clamp(1.01rem, 1.35vw, 1.23rem); color: var(--muted); max-inline-size: 43ch; }
+.folio-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.15rem; }
+.folio-hero__actions .folio-inline { min-block-size: 44px; }
+.folio-proof {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(7rem, .45fr) repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1px;
+  margin-block-start: calc(-1 * clamp(4px, 1.55vw, 24px));
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+.folio-proof__label, .folio-proof__card { background: var(--night); padding: .8rem 1rem; }
+.folio-proof__label { display: flex; align-items: center; color: var(--acid); }
+.folio-proof__card {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: .75rem;
+  color: var(--light); transition: background-color .24s ease;
+}
+.folio-proof__card:hover, .folio-proof__card:focus-visible { background: #26382c; }
+.folio-proof__card img { inline-size: 76px; block-size: 48px; object-fit: cover; border: 1px solid var(--line); }
+.folio-proof__card strong, .folio-proof__card small { display: block; }
+.folio-proof__card small { color: var(--muted); font-size: .79rem; }
+.folio-proof__card .folio-arrow { color: var(--acid); }
 .folio-instrument { min-inline-size: 0; margin: 0; }
 .folio-instrument__field { aspect-ratio: 1.5; position: relative; isolation: isolate; overflow: clip; }
 .folio-instrument__grid {
@@ -489,6 +512,10 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
   html[lang="ar"] .folio-hero__title { font-size: clamp(3.4rem, 13.3vw, 5.8rem); line-height: 1.02; }
   .folio-hero__foot { gap: .85rem; margin-block-start: 1.25rem; }
   .folio-hero__foot p { line-height: 1.45; }
+  .folio-proof { grid-row: 2; grid-template-columns: minmax(0, 1fr); margin-block-start: 0; }
+  .folio-proof__label, .folio-proof__card { padding: .65rem .75rem; }
+  .folio-proof__card { grid-template-columns: 64px minmax(0, 1fr) auto; }
+  .folio-proof__card img { inline-size: 64px; block-size: 40px; }
   .folio-instrument__field { aspect-ratio: 1.65; }
   .folio-instrument__caption { font-size: .78rem; }
   .folio-display { font-size: clamp(2.85rem, 12vw, 5rem); letter-spacing: -.065em; }

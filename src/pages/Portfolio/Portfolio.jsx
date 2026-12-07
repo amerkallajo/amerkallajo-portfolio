@@ -83,8 +83,12 @@ export function Header() {
   );
 }
 
+const featuredProof = ['afandi-group', 'taxi-fuel'];
+
 function Hero() {
   const { copy } = useEditorial();
+  const projects = useCaseStudies();
+  const email = `mailto:${PROFILE.email}?subject=${encodeURIComponent(copy.projectSubject)}`;
 
   return (
     <section className="folio-hero folio-frame" id="top" aria-labelledby="hero-title">
@@ -95,10 +99,26 @@ function Hero() {
         </h1>
         <div className="folio-hero__foot">
           <p>{copy.intro}</p>
-          <a href="#selected-work" className="folio-button folio-button--accent">{copy.view}<Arrow direction="inline" /></a>
+          <div className="folio-hero__actions">
+            <a href={email} className="folio-button folio-button--accent">{copy.projectInquiry}<Arrow /></a>
+            <a href="#selected-work" className="folio-inline">{copy.view}<Arrow direction="inline" /></a>
+          </div>
         </div>
       </div>
       <OrbitArtwork copy={copy} />
+      <div className="folio-proof" role="group" aria-labelledby="hero-proof-label">
+        <p id="hero-proof-label" className="folio-label folio-proof__label">{copy.proofLabel}</p>
+        {featuredProof.map((id, index) => {
+          const project = projects.find((item) => item.id === id);
+          return (
+            <Link key={id} to={project.href} className="folio-proof__card">
+              <img src={project.image} alt="" width="76" height="48" loading="lazy" decoding="async" />
+              <span><strong>{project.title}</strong><small>{copy.proofNotes[index]}</small></span>
+              <Arrow />
+            </Link>
+          );
+        })}
+      </div>
     </section>
   );
 }

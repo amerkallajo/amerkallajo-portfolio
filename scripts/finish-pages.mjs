@@ -66,7 +66,8 @@ function homeFallback(lang) {
   const copy = editorial[lang];
   const path = '/' + prefixes[lang];
   const projects = cases.map((project) => `<li>${link(`${path}case-studies/${project.id}/`, project[lang].title)}</li>`).join('');
-  return `<main><h1>${copy.brand}</h1><p>${copy.intro}</p><h2>${copy.selectedTitle.join(' ')}</h2><ul>${projects}</ul><p>${link(`${path}work/`, copy.all)} · ${link('/human-api.json', 'Human API')} · ${link('/evidence.json', copy.humanProof)} · ${link(lang === 'ar' ? '/ar/' : '/profile.html', copy.aboutProfile)} · ${link('/de/', copy.german)} · ${link(`mailto:${PROFILE.email}`, copy.contactAction)}</p></main>`;
+  const email = `mailto:${PROFILE.email}?subject=${encodeURIComponent(copy.projectSubject)}`;
+  return `<main><h1>${escape(copy.brand)}</h1><p>${escape(copy.intro)}</p><p>${link(email, copy.projectInquiry)}</p><h2>${copy.selectedTitle.join(' ')}</h2><ul>${projects}</ul><p>${link(`${path}work/`, copy.all)} · ${link('/human-api.json', 'Human API')} · ${link('/evidence.json', copy.humanProof)} · ${link(lang === 'ar' ? '/ar/' : '/profile.html', copy.aboutProfile)} · ${link('/de/', copy.german)} · ${link(`mailto:${PROFILE.email}`, copy.contactAction)}</p></main>`;
 }
 
 async function page(route, content) {
