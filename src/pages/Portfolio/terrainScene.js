@@ -48,13 +48,13 @@ export function drawTerrain(ctx, width, height, { progress = 1, horizontal = 0, 
   const pitch = .61 + (1 - progress) * -.16 + vertical * .10;
   const cosYaw = Math.cos(yaw), sinYaw = Math.sin(yaw);
   const cosPitch = Math.cos(pitch), sinPitch = Math.sin(pitch);
-  const scale = Math.min(width * .215, height * .36);
+  const scale = Math.min(width * .215, height * .35);
   function project({ x, y, z }) {
     const rotatedX = x * cosYaw - z * sinYaw;
     const rotatedZ = x * sinYaw + z * cosYaw;
     const depth = rotatedZ * cosPitch + y * sinPitch;
     const lens = 6 / (6 - depth);
-    return { x: width * .50 + rotatedX * scale * lens, y: height * .50 + (rotatedZ * sinPitch - y * cosPitch) * scale * lens, depth };
+    return { x: width * .50 + rotatedX * scale * lens, y: height * .46 + (rotatedZ * sinPitch - y * cosPitch) * scale * lens, depth };
   }
 
   const mesh = surface.map(row => row.map(project));
