@@ -3,7 +3,9 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout/Layout';
 import HomePage from './pages/HomePage/HomePage';
 import { CaseStudy } from './pages/Portfolio/Portfolio.jsx';
+import { animationLabPaths } from './pages/AnimationLab/routes.js';
 
+const AnimationLab = lazy(() => import('./pages/AnimationLab/AnimationLab.jsx'));
 const ProductPage = lazy(() => import('./pages/ProductPage/ProductPage'));
 
 function App() {
@@ -23,6 +25,7 @@ function App() {
           <Route path="/en/case-studies/:id" element={<CaseStudy />} />
           <Route path="/en/product" element={<ProductPage />} />
           <Route path="/product" element={<ProductPage />} />
+          {Object.values(animationLabPaths).map(path => <Route key={path} path={path} element={<AnimationLab />} />)}
           <Route path="/web" element={<Navigate to="/#work" replace />} />
           <Route path="/work" element={<Navigate to="/#work" replace />} />
           <Route path="/en/work" element={<Navigate to="/en/#work" replace />} />

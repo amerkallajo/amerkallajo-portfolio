@@ -3,11 +3,14 @@ import { useLocation } from 'react-router-dom';
 import { useLang } from '../../i18n/useLang.js';
 import { cases } from '../../pages/Portfolio/cases.js';
 import { editorial } from '../../pages/Portfolio/editorial.js';
+import { animationLabPaths, animationLabTitles, isAnimationLabPath } from '../../pages/AnimationLab/routes.js';
 import styles from './Layout.module.css';
 
 function Layout({ children }) {
   const { pathname, hash, key } = useLocation();
   const { lang, dir, t } = useLang();
+  const lab = isAnimationLabPath(pathname);
+  const scrollKey = lab ? pathname : key;
 
   useLayoutEffect(() => {
     if (!hash) {
@@ -16,7 +19,7 @@ function Layout({ children }) {
     }
 
     return scrollToHash(hash);
-  }, [pathname, hash, key]);
+  }, [pathname, hash, scrollKey]);
 
   useLayoutEffect(() => {
     document.documentElement.lang = lang;
@@ -24,16 +27,28 @@ function Layout({ children }) {
     const copy = editorial[lang];
     const id = pathname.match(/\/case-studies\/([^/]+)/)?.[1];
     const study = cases.find(item => item.id === id)?.[lang];
-    document.title = study ? `${study.title} | ${copy.brand}` : /\/product\/?$/.test(pathname) ? `${copy.photosTitle} | ${copy.brand}` : t.meta.title;
+    const robots = document.querySelector('meta[name=robots]');
+    if (robots && lab && robots.dataset.labRobots === undefined) {
+      robots.dataset.labRobots = robots.content;
+      robots.content = 'noindex,nofollow';
+    } else if (robots && !lab && robots.dataset.labRobots !== undefined) {
+      robots.content = robots.dataset.labRobots;
+      delete robots.dataset.labRobots;
+    }
+    const pageTitle = lab ? animationLabTitles[lang] : study?.title;
+    const productTitle = /\/product\/?$/.test(pathname) ? copy.photosTitle : null;
+    const title = pageTitle ?? productTitle;
+    document.title = title ? `${title} | ${copy.brand}` : t.meta.title;
     const suffix = pathname.replace(/^\/(?:portfolio\/)?(?:en|de)(?=\/|$)/, '').replace(/^\/+|\/+$/g, '');
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.href = new URL(pathname.endsWith('/') ? pathname : pathname + '/', 'https://amerkallajo.github.io').href;
     for (const [code, prefix] of Object.entries({ ar: '/', en: '/portfolio/en/', de: '/portfolio/de/', 'x-default': '/' })) {
       let link = document.querySelector(`link[hreflang="${code}"]`);
       if (!link) { link = document.createElement('link'); link.rel = 'alternate'; link.hreflang = code; document.head.append(link); }
-      link.href = new URL(prefix + (suffix ? suffix + '/' : ''), 'https://amerkallajo.github.io').href;
+      const alternate = lab ? animationLabPaths[code === 'x-default' ? 'ar' : code] : prefix + (suffix ? suffix + '/' : '');
+      link.href = new URL(alternate, 'https://amerkallajo.github.io').href;
     }
-  }, [lang, dir, t, pathname]);
+  }, [lang, dir, t, pathname, lab]);
 
   return (
     <div className={styles.layout}>

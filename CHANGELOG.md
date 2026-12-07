@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added an unlisted, three-language Animation Lab for comparing three hero studies.
 - Made the project-fit decision packet self-contained for AI assistants without web access.
 - Embedded capability routes, evidence classifications, fit signals, and specialist boundaries in the packet.
 - Quoted and length-limited project input so it is treated as data rather than evaluation instructions.

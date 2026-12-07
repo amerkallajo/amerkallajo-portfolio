@@ -85,7 +85,7 @@ export function Header() {
 
 const featuredProof = ['afandi-group', 'taxi-fuel'];
 
-function Hero() {
+export function Hero({ artwork, workHref = '#selected-work' }) {
   const { copy } = useEditorial();
   const projects = useCaseStudies();
   const email = `mailto:${PROFILE.email}?subject=${encodeURIComponent(copy.projectSubject)}`;
@@ -101,11 +101,11 @@ function Hero() {
           <p>{copy.intro}</p>
           <div className="folio-hero__actions">
             <a href={email} className="folio-button folio-button--accent">{copy.projectInquiry}<Arrow /></a>
-            <a href="#selected-work" className="folio-inline">{copy.view}<Arrow direction="inline" /></a>
+            <a href={workHref} className="folio-inline">{copy.view}<Arrow direction="inline" /></a>
           </div>
         </div>
       </div>
-      <TerrainArtwork copy={copy} />
+      {artwork ?? <TerrainArtwork copy={copy} />}
       <div className="folio-proof" role="group" aria-labelledby="hero-proof-label">
         <p id="hero-proof-label" className="folio-label folio-proof__label">{copy.proofLabel}</p>
         {featuredProof.map((id, index) => {

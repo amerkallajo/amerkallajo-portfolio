@@ -6,6 +6,8 @@ import en from '../src/i18n/en.js';
 import de from '../src/i18n/de.js';
 import { PROJECTS } from '../src/data/projects.js';
 import { PROFILE } from '../src/data/humanApi.js';
+import { animationLabPaths } from '../src/pages/AnimationLab/routes.js';
+import { labCopy } from '../src/pages/AnimationLab/labCopy.js';
 
 const out = new URL('../dist-pages/', import.meta.url);
 const shell = new URL('index.html', out);
@@ -24,23 +26,24 @@ function escape(text) {
   return String(text).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
-function metadata({ lang = 'ar', route = '', title, description, photo, fallback, home = false }) {
+function metadata({ lang = 'ar', route = '', title, description, photo, fallback, home = false, lab = false }) {
   const local = dictionaries[lang];
   const canonical = `${origin}/${route ? `${route}/` : ''}`;
   const direction = lang === 'ar' ? 'rtl' : 'ltr';
   const pageTitle = escape(title ?? local.meta.title);
   const pageDescription = escape(description ?? local.meta.description);
   const relative = route.replace(/^(?:portfolio\/)?(?:en|de)(?:\/|$)/, '');
-  const localized = (code) => origin + '/' + prefixes[code] + (relative ? relative + '/' : '');
+  const localized = (code) => origin + (lab ? animationLabPaths[code] : '/' + prefixes[code] + (relative ? relative + '/' : ''));
   const arUrl = localized('ar');
   const enUrl = localized('en');
   const deUrl = localized('de');
 
-  const preload = home ? [
+  const preload = (home || lab) ? [
     homeFont[lang] && `<link rel="preload" as="font" type="font/woff2" href="/assets/${homeFont[lang]}" crossorigin>`,
   ].filter(Boolean).join('\n    ') : '';
 
-  return html
+  const template = lab ? html.replace(/name="robots" content="([^"]*)"/, 'name="robots" content="noindex,nofollow" data-lab-robots="$1"') : html;
+  return template
     .replace('<meta name="theme-color"', preload ? `${preload}\n    <meta name="theme-color"` : '<meta name="theme-color"')
     .replace('<html lang="ar" dir="rtl">', `<html lang="${lang}" dir="${direction}">`)
     .replace(/<title>.*?<\/title>/, `<title>${pageTitle}</title>`)
@@ -80,6 +83,15 @@ await page('', metadata({ fallback: homeFallback('ar'), home: true }));
 await page('en', metadata({ lang: 'en', route: 'en', fallback: homeFallback('en'), home: true }));
 for (const route of ['web', 'proof', 'profile', 'capabilities', 'recommend']) await page(route, arabic);
 await page('en/work', metadata({ lang: 'en', route: 'en', fallback: homeFallback('en') }));
+
+for (const [lang, path] of Object.entries(animationLabPaths)) {
+  const { title, noScript } = labCopy[lang];
+  await page(path.slice(1, -1), metadata({
+    lang, route: path.slice(1, -1), lab: true,
+    title: `${title} | ${editorial[lang].brand}`, description: title,
+    fallback: `<main><h1>${escape(title)}</h1><p>${escape(noScript)}</p>${link('/' + prefixes[lang], editorial[lang].brand)}</main>`,
+  }));
+}
 
 const indexed = [];
 for (const lang of ['en', 'de']) {

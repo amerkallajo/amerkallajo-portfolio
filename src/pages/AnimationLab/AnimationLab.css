@@ -1,0 +1,99 @@
+.lab-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  padding-block: .62rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.lab-picker > .folio-label { color: var(--muted); }
+
+.lab-picker__variants { display: flex; gap: .35rem; }
+
+.lab-picker__variants a {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  min-block-size: 44px;
+  border: 1px solid var(--line);
+  font-family: var(--label-font);
+  line-height: 1;
+}
+
+.lab-picker__variants a:hover { border-color: var(--acid); }
+
+.lab-picker__variants a[aria-current="page"] {
+  background: var(--acid);
+  color: var(--ink);
+  border-color: var(--acid);
+  font-weight: 700;
+}
+
+/* The Arabic copy keeps an equivalent line length while the Latin font subset loads. */
+html[lang="ar"] .folio-lab .folio-hero__foot p { max-inline-size: 21.5em; }
+
+.lab-artwork { align-self: center; }
+
+.lab-field {
+  --field-tint: #1d3227;
+  background: radial-gradient(ellipse at 48% 55%, var(--field-tint), #151e18 88%);
+  border: 1px solid #53635366;
+  overflow: hidden;
+}
+
+.lab-artwork[data-variant="b"] .lab-field { --field-tint: #15362f; }
+.lab-artwork[data-variant="c"] .lab-field { --field-tint: #263d30; }
+
+.lab-surface {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.lab-field canvas[data-ready] + .lab-still { visibility: hidden; }
+
+.lab-caption {
+  display: grid;
+  align-content: start;
+  justify-content: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .15rem;
+  min-block-size: 72px;
+  padding-block-start: .45rem;
+}
+
+.lab-caption__descriptions { display: grid; }
+.lab-caption__descriptions > span { grid-area: 1 / 1; }
+.lab-caption__descriptions > [aria-hidden="true"] { visibility: hidden; }
+
+.lab-layer-guide {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--guides, 1));
+  opacity: var(--guides, 1);
+}
+
+.lab-layer-rear {
+  opacity: var(--rear, 1);
+  transform: translate(calc((1 - var(--rear, 1)) * -48px), calc((1 - var(--rear, 1)) * -29px));
+}
+
+.lab-layer-card {
+  opacity: var(--plate, 1);
+  transform: translate(calc((1 - var(--plate, 1)) * 52px), calc((1 - var(--plate, 1)) * 49px));
+}
+
+.lab-layer-ink {
+  opacity: var(--ink-reveal, 1);
+  transform: translateY(calc((1 - var(--ink-reveal, 1)) * 9px));
+}
+
+.lab-layer-window {
+  transform: translateX(calc((1 - var(--window-reveal, 1)) * -197px));
+}
+
+@media (max-width: 640px) {
+  .lab-caption { min-block-size: 88px; }
+}
