@@ -151,7 +151,7 @@ test('mobile menu, bilingual case navigation and reduced motion work', async ({ 
   await expect(menu).toBeFocused();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('.folio-hero__copy')).toHaveCSS('animation-name', 'none');
-  await expect(page.getByRole('button', { name: 'Pause motion' })).toBeHidden();
+  await expect(page.locator('.folio-instrument button')).toHaveCount(0);
   await page.getByRole('link', { name: 'Afandi Group', exact: true }).click();
   await expect(page).toHaveURL(/\/portfolio\/en\/case-studies\/afandi-group\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Afandi Group' })).toBeVisible();
@@ -161,29 +161,32 @@ test('mobile menu, bilingual case navigation and reduced motion work', async ({ 
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 });
 
-test('orbital artwork animates and can be paused with the keyboard', async ({ page }) => {
+test('terrain reveals once and responds only to direct pointer movement afterward', async ({ page }) => {
   await page.goto('/en/');
   const canvas = page.locator('.folio-instrument__canvas');
   await expect(canvas).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('.folio-instrument button')).toHaveCount(0);
   const frame = () => canvas.evaluate((surface) => surface.toDataURL());
   const initial = await frame();
   await expect.poll(frame).not.toBe(initial);
+  await expect(canvas).toHaveAttribute('data-motion', 'settled', { timeout: 5000 });
+  const settled = await frame();
+  await page.waitForTimeout(170);
+  expect(await frame()).toBe(settled);
+  await canvas.hover({ position: { x: 25, y: 30 } });
+  await expect.poll(frame).not.toBe(settled);
+});
 
-  const pause = page.getByRole('button', { name: 'Pause motion' });
-  await pause.press('Enter');
-  const resume = page.getByRole('button', { name: 'Resume motion' });
-  await expect(resume).toBeFocused();
-  const paused = await frame();
-  await page.waitForTimeout(180);
-  expect(await frame()).toBe(paused);
-
-  await resume.press('Enter');
-  await expect.poll(frame).not.toBe(paused);
+test('terrain is still when reduced motion is enabled', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(pause).toBeHidden();
-  const reduced = await frame();
-  await page.waitForTimeout(180);
-  expect(await frame()).toBe(reduced);
+  await page.goto('/');
+  const canvas = page.locator('.folio-instrument__canvas');
+  await expect(canvas).toHaveAttribute('data-motion', 'settled');
+  const frame = () => canvas.evaluate((surface) => surface.toDataURL());
+  const still = await frame();
+  await canvas.hover({ position: { x: 30, y: 32 } });
+  await page.waitForTimeout(200);
+  expect(await frame()).toBe(still);
 });
 
 test('production serves direct localized case routes and canonical metadata', async ({ request }) => {
