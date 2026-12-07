@@ -1,0 +1,11 @@
+.lab2-field {
+  background:
+    radial-gradient(ellipse at 50% 62%, #1d3227 0%, #141c17 70%, #101612 100%);
+}
+
+.lab2-artwork[data-variant="b"] .lab2-field { background: radial-gradient(ellipse at 42% 52%, #18291f, #0f1511 90%); }
+.lab2-artwork[data-variant="c"] .lab2-field { background: radial-gradient(ellipse at 50% 30%, #253b2f 0%, #141c17 62%, #0e1410 100%); }
+
+.lab2-stage { position: absolute; inset: 0; }
+
+.lab2-still { object-fit: cover; }

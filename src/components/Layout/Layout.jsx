@@ -3,13 +3,14 @@ import { useLocation } from 'react-router-dom';
 import { useLang } from '../../i18n/useLang.js';
 import { cases } from '../../pages/Portfolio/cases.js';
 import { editorial } from '../../pages/Portfolio/editorial.js';
-import { animationLabPaths, animationLabTitles, isAnimationLabPath } from '../../pages/AnimationLab/routes.js';
+import { animationLabFor } from '../../pages/AnimationLab/routes.js';
 import styles from './Layout.module.css';
 
 function Layout({ children }) {
   const { pathname, hash, key } = useLocation();
   const { lang, dir, t } = useLang();
-  const lab = isAnimationLabPath(pathname);
+  const labRoute = animationLabFor(pathname);
+  const lab = Boolean(labRoute);
   const scrollKey = lab ? pathname : key;
 
   useLayoutEffect(() => {
@@ -35,7 +36,7 @@ function Layout({ children }) {
       robots.content = robots.dataset.labRobots;
       delete robots.dataset.labRobots;
     }
-    const pageTitle = lab ? animationLabTitles[lang] : study?.title;
+    const pageTitle = lab ? labRoute.titles[lang] : study?.title;
     const productTitle = /\/product\/?$/.test(pathname) ? copy.photosTitle : null;
     const title = pageTitle ?? productTitle;
     document.title = title ? `${title} | ${copy.brand}` : t.meta.title;
@@ -45,10 +46,10 @@ function Layout({ children }) {
     for (const [code, prefix] of Object.entries({ ar: '/', en: '/portfolio/en/', de: '/portfolio/de/', 'x-default': '/' })) {
       let link = document.querySelector(`link[hreflang="${code}"]`);
       if (!link) { link = document.createElement('link'); link.rel = 'alternate'; link.hreflang = code; document.head.append(link); }
-      const alternate = lab ? animationLabPaths[code === 'x-default' ? 'ar' : code] : prefix + (suffix ? suffix + '/' : '');
+      const alternate = lab ? labRoute.paths[code === 'x-default' ? 'ar' : code] : prefix + (suffix ? suffix + '/' : '');
       link.href = new URL(alternate, 'https://amerkallajo.github.io').href;
     }
-  }, [lang, dir, t, pathname, lab]);
+  }, [lang, dir, t, pathname, lab, labRoute]);
 
   return (
     <div className={styles.layout}>

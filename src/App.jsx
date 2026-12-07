@@ -3,9 +3,10 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout/Layout';
 import HomePage from './pages/HomePage/HomePage';
 import { CaseStudy } from './pages/Portfolio/Portfolio.jsx';
-import { animationLabPaths } from './pages/AnimationLab/routes.js';
+import { animationLabPaths, animationLabV2Paths } from './pages/AnimationLab/routes.js';
 
 const AnimationLab = lazy(() => import('./pages/AnimationLab/AnimationLab.jsx'));
+const AnimationLabV2 = lazy(() => import('./pages/AnimationLabV2/AnimationLabV2.jsx'));
 const ProductPage = lazy(() => import('./pages/ProductPage/ProductPage'));
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
           <Route path="/en/product" element={<ProductPage />} />
           <Route path="/product" element={<ProductPage />} />
           {Object.values(animationLabPaths).map(path => <Route key={path} path={path} element={<AnimationLab />} />)}
+          {Object.values(animationLabV2Paths).map(path => <Route key={path} path={path} element={<AnimationLabV2 />} />)}
           <Route path="/web" element={<Navigate to="/#work" replace />} />
           <Route path="/work" element={<Navigate to="/#work" replace />} />
           <Route path="/en/work" element={<Navigate to="/en/#work" replace />} />

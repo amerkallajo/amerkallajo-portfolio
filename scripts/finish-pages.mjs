@@ -6,8 +6,9 @@ import en from '../src/i18n/en.js';
 import de from '../src/i18n/de.js';
 import { PROJECTS } from '../src/data/projects.js';
 import { PROFILE } from '../src/data/humanApi.js';
-import { animationLabPaths } from '../src/pages/AnimationLab/routes.js';
+import { animationLabPaths, animationLabV2Paths } from '../src/pages/AnimationLab/routes.js';
 import { labCopy } from '../src/pages/AnimationLab/labCopy.js';
+import { labCopyV2 } from '../src/pages/AnimationLabV2/labCopy.js';
 
 const out = new URL('../dist-pages/', import.meta.url);
 const shell = new URL('index.html', out);
@@ -33,7 +34,7 @@ function metadata({ lang = 'ar', route = '', title, description, photo, fallback
   const pageTitle = escape(title ?? local.meta.title);
   const pageDescription = escape(description ?? local.meta.description);
   const relative = route.replace(/^(?:portfolio\/)?(?:en|de)(?:\/|$)/, '');
-  const localized = (code) => origin + (lab ? animationLabPaths[code] : '/' + prefixes[code] + (relative ? relative + '/' : ''));
+  const localized = (code) => origin + (lab ? lab[code] : '/' + prefixes[code] + (relative ? relative + '/' : ''));
   const arUrl = localized('ar');
   const enUrl = localized('en');
   const deUrl = localized('de');
@@ -84,10 +85,10 @@ await page('en', metadata({ lang: 'en', route: 'en', fallback: homeFallback('en'
 for (const route of ['web', 'proof', 'profile', 'capabilities', 'recommend']) await page(route, arabic);
 await page('en/work', metadata({ lang: 'en', route: 'en', fallback: homeFallback('en') }));
 
-for (const [lang, path] of Object.entries(animationLabPaths)) {
-  const { title, noScript } = labCopy[lang];
+for (const [paths, copies] of [[animationLabPaths, labCopy], [animationLabV2Paths, labCopyV2]]) for (const [lang, path] of Object.entries(paths)) {
+  const { title, noScript } = copies[lang];
   await page(path.slice(1, -1), metadata({
-    lang, route: path.slice(1, -1), lab: true,
+    lang, route: path.slice(1, -1), lab: paths,
     title: `${title} | ${editorial[lang].brand}`, description: title,
     fallback: `<main><h1>${escape(title)}</h1><p>${escape(noScript)}</p>${link('/' + prefixes[lang], editorial[lang].brand)}</main>`,
   }));
