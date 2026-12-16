@@ -186,13 +186,17 @@ html[lang=ar] .folio-hero__title span:nth-child(2) { padding: .2em .08em .35em; 
     background: linear-gradient(90deg, transparent 26%,#ede9ff30,transparent 67%);
     animation: shine 1.25s .24s var(--ease-out) both;
   }
-  [data-entered=true][data-reveal=heading]:not(:focus-within) > :first-child { animation: heading-in .88s var(--ease-out) backwards; }
-  [data-entered=true][data-reveal=heading]:not(:focus-within) > :nth-child(2),
-  [data-entered=true][data-reveal=caption]:not(:focus-within) > * { animation: caption-in .84s .12s var(--ease-out) backwards; }
+  /* Keep links, forms and their hit areas in place throughout a reveal. */
+  [data-entered=true][data-reveal=heading] > :first-child { animation: heading-in .88s var(--ease-out) backwards; }
+  [data-entered=true][data-reveal=heading] > :nth-child(2):is(p,strong),
+  [data-entered=true][data-reveal=heading] > div:nth-child(2) > p,
+  [data-entered=true][data-reveal=caption] > :is(h2,h3,p,span,div:not(:has(a))) {
+    animation: caption-in .84s .12s var(--ease-out) backwards;
+  }
   [data-entered=true][data-reveal=caption] > :nth-child(2) { animation-delay: .19s; }
   [data-entered=true][data-reveal=caption] > :nth-child(n+3) { animation-delay: .26s; }
-  .folio-service[data-entered=true]:not(:focus-within) { animation: service-in .85s var(--ease-out) backwards; }
-  .folio-service:nth-child(even)[data-entered=true] { animation-delay: .13s; }
+  .folio-service[data-entered=true] > :is(h3,.folio-service__mark) { animation: service-in .85s var(--ease-out) backwards; }
+  .folio-service:nth-child(even)[data-entered=true] > :is(h3,.folio-service__mark) { animation-delay: .13s; }
   .folio-service[data-entered=true] .folio-service__mark path {
     stroke-dasharray: 1; animation: draw-symbol 1.35s .16s ease-out backwards;
   }
