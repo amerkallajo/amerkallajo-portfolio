@@ -1,12 +1,13 @@
 .productPage {
-  color: #11101a;
-  background: radial-gradient(ellipse 75vw 38rem at 88% 0, #e8e2ff99, transparent), #faf9ff;
+  --halo: 82%;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 52vw 38rem at var(--halo) 12rem, #7850f01f, transparent),
+    radial-gradient(ellipse 40vw 35rem at calc(100% - var(--halo)) 8rem, #36309921, transparent),
+    var(--paper);
   padding-block: clamp(24px, 3vw, 48px) var(--space-section, 6rem);
 }
-.productPage:dir(rtl) {
-  background-position: left top;
-  background-image: radial-gradient(ellipse 75vw 38rem at 12% 0, #e8e2ff99, transparent);
-}
+.productPage:dir(rtl) { --halo: 18%; }
 .back svg { rotate: 180deg; }
 .header {
   display: grid;
@@ -19,10 +20,10 @@
   font-size: clamp(2.25rem, 5.2vw, 6.2rem);
   text-wrap: balance;
 }
-.header h1 i { color: #6945e9; font-style: normal; }
+.header h1 i { color: var(--acid); font-style: normal; }
 .header p {
   margin-block-end: .3rem;
-  color: #585568;
+  color: var(--muted);
   font-size: clamp(1rem, 1.36vw, 1.3rem);
   max-inline-size: 41ch;
 }
@@ -30,26 +31,31 @@
 .toolbar {
   justify-content: space-between;
   gap: 1rem;
-  border-block-start: 1px solid #dcd9e9;
+  border-block-start: 1px solid #b6a6ff38;
   padding-block: clamp(18px, 2.2vw, 36px);
 }
-.toolbar p { font-size: .92rem; color: #585568; font-variant-numeric: tabular-nums; }
+.toolbar p { font-size: .92rem; color: var(--acid); font-variant-numeric: tabular-nums; }
 .filters { gap: .5rem; }
 .filters button {
   cursor: pointer;
   min-block-size: 44px;
   padding: .5rem 1.15rem;
-  border: 1px solid #d5d2e3;
+  border: 1px solid #b6a6ff47;
   border-radius: 999px;
-  background: transparent;
+  background: #b6a6ff08;
   color: inherit;
   font-weight: 550;
   font-size: .93rem;
-  transition: background .2s, color .2s, border-color .2s;
+  transition: background-color .24s, color .24s, border-color .24s, box-shadow .24s;
 }
-.filters button:hover { color: #5633ca; border-color: #6945e9; }
-.filters button[aria-pressed=true] { background: #11101a; border-color: #11101a; color: white; }
-.filters button:focus-visible { outline-color: #6945e9; }
+.filters button:hover { color: #d4c6ff; border-color: var(--acid); background: #b6a6ff1f; }
+.filters button[aria-pressed=true] {
+  background: var(--acid);
+  border-color: var(--acid);
+  color: var(--paper);
+  box-shadow: 0 0 24px #946aff2e;
+}
+.filters button:focus-visible { outline-color: var(--acid); }
 @media (max-width: 860px) {
   .header { grid-template-columns: 1fr; }
   .header h1 { font-size: clamp(1.9rem, 8.1vw, 4.5rem); }

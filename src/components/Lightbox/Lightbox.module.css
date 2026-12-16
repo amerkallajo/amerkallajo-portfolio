@@ -6,10 +6,10 @@
   padding: 6px;
   border: 0;
   background: transparent;
-  color: #faf9ff;
+  color: var(--ink);
 }
 .dialog::backdrop {
-  background: #0c0b16f5;
+  background: #070710f5;
   backdrop-filter: blur(8px);
 }
 .lightbox {
@@ -25,16 +25,16 @@
   inline-size: 48px;
   block-size: 48px;
   padding: 0;
-  border: 1px solid #faf9ff66;
+  border: 1px solid #c8bcff66;
   border-radius: 50%;
-  background: #faf9ff0a;
-  color: #faf9ff;
+  background: #b6a6ff12;
+  color: var(--ink);
   font: 1.4rem/1 Arial, sans-serif;
   cursor: pointer;
   transition: background .2s, color .2s;
 }
-.lightbox button:hover { color: #11101a; background: #faf9ff; }
-.lightbox button:focus-visible { outline: 2px solid #c7b9ff; outline-offset: 3px; }
+.lightbox button:hover { color: var(--paper); background: var(--acid); }
+.lightbox button:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
 .close { grid-column: 1/-1; justify-self: end; }
 .figure {
   grid-column: 2;
@@ -51,9 +51,10 @@
   max-inline-size: 100%;
   border-radius: 12px;
   object-fit: contain;
+  box-shadow: 0 0 0 1px #b6a6ff24, 0 16px 75px #6f46fc21;
 }
 .figure figcaption { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; text-align: center; }
-.figure bdi { color: #c7b9ff; font-variant-numeric: tabular-nums; }
+.figure bdi { color: var(--acid); font-variant-numeric: tabular-nums; }
 .previous { grid-column: 1; }
 .next { grid-column: 3; }
 

@@ -49,10 +49,15 @@ function ProjectLink({ href, children }) {
   );
 }
 
-function ProjectRow({ project, t, open }) {
+function ProjectRow({ project, index, t, open }) {
   const primary = project.url || project.source;
   return (
-    <li className="work-card folio-archive__row" id={`project-${project.id}`}>
+    <li
+      className="work-card folio-archive__row"
+      id={`project-${project.id}`}
+      data-reveal="row"
+      style={{ '--row-delay': `${(index % INITIAL_LIMIT) * 42}ms` }}
+    >
       <details open={open || undefined}>
         <summary>
           <span className="folio-archive__thumb" aria-hidden="true">
@@ -135,7 +140,7 @@ function WorkSection() {
 
   return (
     <section className="folio-archive folio-frame" id="work" aria-labelledby="work-title">
-      <div className="folio-archive__head">
+      <div data-reveal="heading" className="folio-archive__head">
         <div>
           <p className="folio-label">{copy.count(PROJECTS.length)}</p>
           <h2 className="folio-display" id="work-title">{t.title}</h2>
@@ -159,7 +164,9 @@ function WorkSection() {
       <p className="visually-hidden" role="status">{t.shown(visible.length)}</p>
       {visible.length ? (
         <ul ref={list} className="folio-archive__list">
-          {visible.map((project) => <ProjectRow key={project.id} project={project} t={t} open={hash === `#project-${project.id}`} />)}
+          {visible.map((project, index) => (
+            <ProjectRow key={project.id} project={project} index={index} t={t} open={hash === `#project-${project.id}`} />
+          ))}
         </ul>
       ) : (
         <div className="folio-archive__empty">
