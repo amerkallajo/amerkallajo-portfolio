@@ -12,8 +12,8 @@ const artwork = page => page.locator('.lab2-artwork');
 const stage = page => page.locator('.lab2-stage');
 const frame = page => page.locator('.lab2-stage canvas').evaluate(canvas => canvas.toDataURL());
 
-// Chromium's software renderer can spend the whole 2.6 s reveal rendering
-// the first fluid frame. Sample the start and end on a controlled clock.
+// The software renderer can finish a reveal while the test waits for layout.
+// Sample each scene at the start and end using the same controlled clock.
 async function holdClock(page) {
   const start = new Date('2026-01-01T00:00:00Z');
   await page.clock.install({ time: start });
@@ -32,7 +32,7 @@ for (const [size, viewport] of Object.entries(viewports)) {
 
     for (const variant of variants) {
       test(`variant ${variant} plays once in the production Hero and holds its last frame`, async ({ page }) => {
-        if (variant === 'a') await holdClock(page);
+        await holdClock(page);
         const response = await page.goto(`${lab}?variant=${variant}`);
         expect(response.status()).toBe(200);
         expect(await response.text()).toContain('name="robots" content="noindex,nofollow"');
@@ -46,7 +46,7 @@ for (const [size, viewport] of Object.entries(viewports)) {
         await stage(page).scrollIntoViewIfNeeded();
         await expect(stage(page)).toHaveAttribute('data-motion', 'playing', { timeout: 10000 });
         const early = await frame(page);
-        if (variant === 'a') await finishReveal(page);
+        await finishReveal(page);
         await expect(stage(page)).toHaveAttribute('data-motion', 'settled', { timeout: 10000 });
         const last = await frame(page);
         expect(last).not.toBe(early);

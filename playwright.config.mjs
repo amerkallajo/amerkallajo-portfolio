@@ -7,6 +7,8 @@ export default defineConfig({
   testDir: './tests/browser',
   timeout: 30_000,
   fullyParallel: false,
+  // Hosted runners share a software WebGL renderer across browser processes.
+  workers: process.env.CI ? 1 : undefined,
   reporter: [['list']],
   use: {
     baseURL: externalUrl || 'http://127.0.0.1:4173',
