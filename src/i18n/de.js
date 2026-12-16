@@ -73,7 +73,7 @@ export default {
     saltline: ['Saltline Online', 'Browser-Shooter, erweitert um Online-Free-for-all-Räume und teilbare Einladungen.', 'Baut auf dem ursprünglichen Einzelspielerspiel von Felix auf.'],
     'saltline-unreal': ['Saltline für Unreal', 'Portierung des Browserspiels auf Unreal Engine mit C++-Gameplay und paketiertem Windows-Build.', 'Baut auf dem ursprünglichen Spiel von Felix auf.'],
     breakwater: ['Breakwater', 'Offline-Ego-Shooter-Prototyp im Battle-Royale-Stil auf einer eigenen Inselkarte.'],
-    swarm: ['SWARM', 'Lokaler Prototyp zur Auswertung geprüfter Website-Analysen. Er erstellt englische und arabische E-Mail-Entwürfe zur Prüfung. Der Versand ist deaktiviert.'],
+    swarm: ['SWARM', 'Lokaler Prototyp zur Auswertung geprüfter Website-Analysen. Er erstellt englische und arabische E-Mail-Entwürfe zur Prüfung. Der Versand ist deaktiviert.', 'Im Test mit drei fiktiven Unternehmen entstanden drei Entwürfe. Es wurden keine Nachrichten verschickt.'],
     'trading-autopilot': ['KI-Handelsforschung', 'Paper-Trading-Forschungsplattform mit Kontroll-Dashboard, Risikolimits und dokumentierten Experimenten.', 'Ausschließlich Paper Trading.'],
     'growth-intelligence': ['Growth Intelligence Console', 'Lokale Prüfkonsole, die Website-Audits priorisiert und Outreach-Entwürfe zur menschlichen Entscheidung vorbereitet.', 'Läuft lokal, da geschäftliche Kontaktdaten enthalten sind.'],
   },

@@ -237,8 +237,9 @@ export const PROJECTS = [
   {
     id: 'swarm', title: 'SWARM', category: 'automation', year: 2026, status: 'source',
     summary: 'Local pilot that scores reviewed website audits and drafts Arabic or English emails for human review. Live sending is disabled.',
-    stack: ['TypeScript', 'MCP', 'SQLite'], languages: 'AR / EN',
-    source: repo('swarm'), image: null,
+    stack: ['TypeScript', 'PostgreSQL', 'PGlite'], languages: 'AR / EN',
+    note: 'In a test with three fictional businesses, the tool produced three drafts and contacted nobody.',
+    source: repo('swarm'), image: '/images/work/swarm.svg',
   },
   {
     id: 'trading-autopilot', title: 'AI trading research', category: 'automation', year: 2026, status: 'private',
