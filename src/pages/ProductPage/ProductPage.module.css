@@ -1,20 +1,58 @@
 .productPage {
-  padding-block: clamp(32px, 5vw, 72px) var(--space-section);
-  background: var(--paper);
-  color: var(--ink);
+  color: #11101a;
+  background: radial-gradient(ellipse 75vw 38rem at 88% 0, #e8e2ff99, transparent), #faf9ff;
+  padding-block: clamp(24px, 3vw, 48px) var(--space-section, 6rem);
 }
+.productPage:dir(rtl) {
+  background-position: left top;
+  background-image: radial-gradient(ellipse 75vw 38rem at 12% 0, #e8e2ff99, transparent);
+}
+.back svg { rotate: 180deg; }
 .header {
   display: grid;
-  grid-template-columns: minmax(0,1.35fr) minmax(0,.65fr);
-  gap: 1.25rem 3rem;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   align-items: end;
-  margin-block: clamp(42px,8vw,125px) clamp(24px,4vw,65px);
-  padding-block-end: 1.4rem;
-  border-block-end: 1px solid var(--paper-line);
+  gap: 1.25rem 3rem;
+  margin-block: clamp(32px, 4vw, 72px) clamp(30px, 4vw, 64px);
 }
-.header h1 { margin-block-start: .8rem; }
-.header p { color: var(--muted-ink); max-inline-size: 41ch; }
-.header > p { font-size: clamp(1rem, 1.6vw, 1.3rem); }
-@media (max-width: 700px) {
+.header h1 {
+  font-size: clamp(2.25rem, 5.2vw, 6.2rem);
+  text-wrap: balance;
+}
+.header h1 i { color: #6945e9; font-style: normal; }
+.header p {
+  margin-block-end: .3rem;
+  color: #585568;
+  font-size: clamp(1rem, 1.36vw, 1.3rem);
+  max-inline-size: 41ch;
+}
+.toolbar, .filters { display: flex; flex-wrap: wrap; align-items: center; }
+.toolbar {
+  justify-content: space-between;
+  gap: 1rem;
+  border-block-start: 1px solid #dcd9e9;
+  padding-block: clamp(18px, 2.2vw, 36px);
+}
+.toolbar p { font-size: .92rem; color: #585568; font-variant-numeric: tabular-nums; }
+.filters { gap: .5rem; }
+.filters button {
+  cursor: pointer;
+  min-block-size: 44px;
+  padding: .5rem 1.15rem;
+  border: 1px solid #d5d2e3;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-weight: 550;
+  font-size: .93rem;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.filters button:hover { color: #5633ca; border-color: #6945e9; }
+.filters button[aria-pressed=true] { background: #11101a; border-color: #11101a; color: white; }
+.filters button:focus-visible { outline-color: #6945e9; }
+@media (max-width: 860px) {
   .header { grid-template-columns: 1fr; }
+  .header h1 { font-size: clamp(1.9rem, 8.1vw, 4.5rem); }
+  .header p { max-inline-size: 50ch; }
+  .filters button { padding-inline: .85rem; font-size: .86rem; }
 }

@@ -29,7 +29,7 @@ html, body {
 
 body {
   line-height: 1.5;
-  background-color: var(--bg-primary);
+  background-color: #faf9ff;
   color: var(--text-primary);
   min-height: 100vh;
   min-height: 100dvh; /* Dynamic viewport height for mobile */
@@ -113,3 +113,15 @@ h6 {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
 }
+/* Keep the page shell and the static, script-free profiles readable. */
+
+noscript > main {
+  max-width: 52rem;
+  margin: auto;
+  padding: clamp(24px, 6vw, 88px);
+  font: 1.1rem/1.75 'Space Grotesk Variable', 'Alexandria Variable', sans-serif;
+  color: #11101a;
+}
+noscript :is(h1,h2) { color: inherit; margin-block: 1em .35em; font-family: inherit; }
+noscript a { color: #5836bd; }
+noscript p, noscript nav { margin-block: 1em; }

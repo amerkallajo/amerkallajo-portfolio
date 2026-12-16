@@ -40,6 +40,7 @@ function metadata({ lang = 'ar', route = '', title, description, photo, fallback
   const deUrl = localized('de');
 
   const preload = (home || lab) ? [
+    home && '<link rel="preload" as="image" href="/images/hero/form-0.webp" fetchpriority="high">',
     homeFont[lang] && `<link rel="preload" as="font" type="font/woff2" href="/assets/${homeFont[lang]}" crossorigin>`,
   ].filter(Boolean).join('\n    ') : '';
 

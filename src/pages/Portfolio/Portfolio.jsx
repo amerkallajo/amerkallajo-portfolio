@@ -9,7 +9,7 @@ import WorkSection from '../HumanApiPage/WorkSection.jsx';
 import { casePath, cases } from './cases.js';
 import { editorial } from './editorial.js';
 import { copyText } from '../../utils/copyText.js';
-import InkBloomArtwork from './InkBloomArtwork.jsx';
+import Sculpture from './Sculpture.jsx';
 import './Portfolio.css';
 
 const resources = ['/human-api.json', '/evidence.json', '/ai-profile.json', '/llms.txt', '/.well-known/human-api.json', '/openapi.json'];
@@ -22,10 +22,9 @@ export function Arrow({ direction = 'out' }) {
 
 function StudioMark() {
   return (
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <path d="M15.9 1.8v28.4M1.8 16h28.4M5.9 5.9l20.2 20.2m0-20.2L5.9 26.1" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="16" cy="16" r="9.5" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="16" cy="16" r="2.1" fill="currentColor" />
+    <svg width="64" height="36" viewBox="0 0 64 36" fill="currentColor" aria-hidden="true">
+      <path d="M0 33 14 3h8l13 30h-9l-2.7-6.7H12L9 33H0Zm14.5-13H21l-3.1-8.3L14.5 20ZM29 3h8v12L47 3h10L44.3 17.2 56 33H46L39 23l-2 2.2V33h-1L29 17Z" />
+      <circle cx="60" cy="29.5" r="3.7" fill="var(--acid)" />
     </svg>
   );
 }
@@ -51,6 +50,14 @@ export function Header() {
   ];
   const closeMenu = () => setExpanded(false);
 
+  useEffect(() => {
+    const element = header.current;
+    const update = () => element.toggleAttribute('data-scrolled', window.scrollY > 24);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
   function handleKey(event) {
     if (event.key === 'Escape' && expanded) {
       closeMenu();
@@ -63,7 +70,7 @@ export function Header() {
       if (!header.current.contains(event.relatedTarget)) closeMenu();
     }}>
       <div className="folio-frame folio-header__inner">
-        <a className="folio-brand" href={section('top')} onClick={closeMenu}><StudioMark /><span>{copy.brand}</span></a>
+        <a className="folio-brand" href={section('top')} onClick={closeMenu}><StudioMark /><span className="visually-hidden">{copy.brand}</span></a>
         <button ref={menuButton} className="folio-menu" type="button" aria-controls="folio-navigation" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
           {expanded ? copy.close : copy.menu}<span className="folio-menu-icon" aria-hidden="true" />
         </button>
@@ -74,7 +81,7 @@ export function Header() {
         <div className="folio-header__actions">
           <div className="folio-languages" role="group" aria-label={lang === 'ar' ? 'اللغة' : lang === 'de' ? 'Sprache' : 'Language'} dir="ltr">
             {Object.entries({ ar: 'العربية', en: 'English', de: 'Deutsch' }).map(([code, label]) =>
-              <a className="folio-language" key={code} href={`${languageHref(code)}${hash}`} lang={code} hrefLang={code} aria-current={code === lang ? 'page' : undefined}>{label}</a>)}
+              <a className="folio-language" key={code} href={`${languageHref(code)}${hash}`} lang={code} hrefLang={code} title={label} aria-label={label} aria-current={code === lang ? 'page' : undefined}>{code.toUpperCase()}</a>)}
           </div>
           <a className="folio-header__contact" href="#contact">{copy.sayHello}<Arrow /></a>
         </div>
@@ -83,42 +90,44 @@ export function Header() {
   );
 }
 
-const featuredProof = ['afandi-group', 'taxi-fuel'];
-
 export function Hero({ artwork, workHref = '#selected-work' }) {
   const { copy } = useEditorial();
-  const projects = useCaseStudies();
   const email = `mailto:${PROFILE.email}?subject=${encodeURIComponent(copy.projectSubject)}`;
 
   return (
     <section className="folio-hero folio-frame" id="top" aria-labelledby="hero-title">
       <div className="folio-hero__copy">
-        <p className="folio-label folio-hero__role">{copy.role}</p>
+        <p className="folio-hero__role">
+          <svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+            <path d="M13 0v26M0 13h26M3.8 3.8l18.4 18.4M22.2 3.8 3.8 22.2" />
+          </svg>{copy.role}
+        </p>
         <h1 id="hero-title" className="folio-display folio-hero__title">
-          <span>{copy.name[0]} </span><span>{copy.name[1]}<i aria-hidden="true">.</i></span>
+          <span>{copy.name[0]} </span><span>{copy.name[1]}<i aria-hidden="true" /></span>
         </h1>
         <div className="folio-hero__foot">
           <p>{copy.intro}</p>
           <div className="folio-hero__actions">
-            <a href={email} className="folio-button folio-button--accent">{copy.projectInquiry}<Arrow /></a>
-            <a href={workHref} className="folio-inline">{copy.view}<Arrow direction="inline" /></a>
+            <a href={workHref} className="folio-button folio-inline folio-button--dark">
+              {copy.view}
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
+            </a>
+            <a href={email} className="folio-button folio-button--outline">{copy.projectInquiry}<Arrow /></a>
           </div>
         </div>
       </div>
-      {artwork ?? <InkBloomArtwork copy={copy} />}
-      <div className="folio-proof" role="group" aria-labelledby="hero-proof-label">
-        <p id="hero-proof-label" className="folio-label folio-proof__label">{copy.proofLabel}</p>
-        {featuredProof.map((id, index) => {
-          const project = projects.find((item) => item.id === id);
-          return (
-            <Link key={id} to={project.href} className="folio-proof__card">
-              <img src={project.image} alt="" width="76" height="48" loading="lazy" decoding="async" />
-              <span><strong>{project.title}</strong><small>{copy.proofNotes[index]}</small></span>
-              <Arrow />
-            </Link>
-          );
-        })}
-      </div>
+      {artwork ?? <Sculpture />}
+      {!artwork && <div className="folio-social">
+        <a href="https://github.com/amerkallajo" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.78.11 3.07.74.82 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+        </a>
+        <a href="https://de.linkedin.com/in/amer-kallajo-2a040419a" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm3.2 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm-1.7 1.4h3.4V20H4.5ZM10 20V9.4h3.3v1.45c.45-.8 1.5-1.7 3.18-1.7 3.42 0 4.02 2.18 4.02 5.05V20h-3.4v-5.16c0-1.23-.04-2.81-1.75-2.81-1.75 0-1.99 1.34-1.99 2.73V20Z"/></svg>
+        </a>
+        <a href={email} aria-label={copy.contactAction}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><rect x="1.7" y="4.3" width="20.6" height="15.4" rx="3"/><path d="m2 6 10 7L22 6"/></svg>
+        </a>
+      </div>}
     </section>
   );
 }
@@ -163,15 +172,11 @@ function SelectedWork() {
           </div>
           <a href="#work" className="folio-inline">{copy.all}<Arrow direction="inline" /></a>
         </div>
-        <div className="folio-showcases">
+        <div className="folio-showcases folio-proof">
           {projects.map((item, index) => (
             <article key={item.id} className={`folio-showcase${index === 0 ? ' folio-showcase--lead' : ''}`}>
               <Link to={item.href} className="folio-showcase__link" aria-labelledby={`selected-${item.id}`}>
-                {index === 0 ? (
-                  <ProjectVisual item={item} copy={copy} />
-                ) : (
-                  <img className={`folio-showcase__thumbnail folio-plate--${item.theme}`} src={item.image} alt="" width="1200" height="750" loading="lazy" decoding="async" />
-                )}
+                <ProjectVisual item={item} copy={copy} />
                 <div className="folio-showcase__caption">
                   <p className="folio-label">{item.field}</p>
                   <h3 id={`selected-${item.id}`}>{item.title}</h3>
@@ -219,6 +224,7 @@ function Services() {
           const href = [casePath(home, cases[0].id), casePath(home, cases[1].id), gallery, casePath(home, cases[2].id)][index];
           return (
             <article key={title} className="folio-service">
+              <span className="folio-service__number" dir="ltr">0{index + 1} /</span>
               <h3>{title}</h3>
               <div><p>{description}</p><Link className="folio-inline" to={href}>{label}<Arrow direction="inline" /></Link></div>
             </article>
@@ -339,7 +345,7 @@ export function Contact() {
 
 export function Portfolio() {
   return (
-    <div className="folio">
+    <div className="folio folio-home">
       <Header />
       <main>
         <Hero />

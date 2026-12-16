@@ -17,16 +17,16 @@
   top: -100px;
   left: 50%;
   transform: translateX(-50%);
-  background: #11120f;
+  background: #11101a;
   color: #f1efe8;
   padding: 12px 20px;
-  border: 1px solid #ed5b35;
+  border: 1px solid #967cff;
   border-radius: 0;
   z-index: 9999;
   transition: top 0.3s ease;
   text-decoration: none;
   font-weight: 600;
-  box-shadow: 4px 4px 0 #ed5b35;
+  box-shadow: 4px 4px 0 #967cff;
 }
 
 .skipLink:focus {

@@ -104,7 +104,7 @@ test('fallback artwork appears with Canvas 2D unavailable', async ({ page }) => 
   }
 });
 
-test('the homepage loads Ink Bloom without requesting the lab', async ({ page }) => {
+test('the homepage loads the interactive sculpture without requesting the lab', async ({ page }) => {
   const requests = [];
   page.on('request', request => requests.push(request.url()));
   await page.goto('/');
