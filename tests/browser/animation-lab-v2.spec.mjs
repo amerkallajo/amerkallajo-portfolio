@@ -100,15 +100,18 @@ test('the switcher keeps the frame size and restarts every selection from the be
   await finishReveal(page);
   await expect(stage(page)).toHaveAttribute('data-motion', 'settled', { timeout: 10000 });
   const box = await page.locator('.lab2-field').boundingBox();
+  expect(box).not.toBeNull();
   for (const variant of ['b', 'c', 'a', 'a']) {
     await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 1000));
     await page.locator('.lab-picker a').getByText(variant.toUpperCase(), { exact: true }).click();
     await expect(page).toHaveURL(`${lab}?variant=${variant}`);
     await expect(artwork(page)).toHaveAttribute('data-variant', variant);
-    expect(await page.locator('.lab2-field').boundingBox()).toEqual(box);
     await expect(stage(page)).toHaveAttribute('data-motion', 'playing', { timeout: 10000 });
+    // Selecting the same variant remounts the field without changing the URL.
+    await expect.poll(() => page.locator('.lab2-field').boundingBox()).toEqual(box);
     await finishReveal(page);
     await expect(stage(page)).toHaveAttribute('data-motion', 'settled', { timeout: 10000 });
+    expect(await page.locator('.lab2-field').boundingBox()).toEqual(box);
     await expect(page.locator('.lab2-stage canvas')).toHaveCount(1);
   }
 });

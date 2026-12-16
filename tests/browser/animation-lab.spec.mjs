@@ -85,13 +85,16 @@ test('the switcher preserves frame dimensions and opens every selection from the
   await page.goto(`${lab}?variant=a`);
   await expect(field(page)).toHaveAttribute('data-motion', 'settled');
   const box = await field(page).boundingBox();
+  expect(box).not.toBeNull();
   for (const variant of ['b', 'c', 'a', 'a']) {
     await page.locator('.lab-picker a').getByText(variant.toUpperCase(), { exact: true }).click();
     await expect(page).toHaveURL(`${lab}?variant=${variant}`);
     await expect(artwork(page)).toHaveAttribute('data-variant', variant);
-    expect(await field(page).boundingBox()).toEqual(box);
     await expect(field(page)).toHaveAttribute('data-motion', 'playing');
+    // Selecting the same variant remounts the field without changing the URL.
+    await expect.poll(() => field(page).boundingBox()).toEqual(box);
     await expect(field(page)).toHaveAttribute('data-motion', 'settled', { timeout: 5000 });
+    expect(await field(page).boundingBox()).toEqual(box);
   }
 });
 
