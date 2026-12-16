@@ -220,3 +220,18 @@
   .folio-archive__detail { flex-direction: column; align-items: start; padding-block-start: 0; }
   .folio-archive__detail > img { inline-size: min(100%, 450px); border-radius: 12px; }
 }
+
+.folio-archive__links .project-copy {
+  display:inline-flex; align-items:center; gap:.5rem; border:0; padding:0;
+  min-height:42px; color:inherit; background:none; cursor:pointer;
+  font:inherit;
+}
+.folio-archive__links .project-copy:hover {text-decoration:underline;text-underline-offset:.24em}
+.folio-archive__links input {inline-size:100%; min-width:0; border:1px solid var(--line); padding:.5rem; color:var(--ink); background:var(--night);}
+.folio-archive__links a {min-height:42px;}
+.folio-archive__year {font:550 .82rem/1.5 'Space Grotesk Variable',sans-serif;}
+.folio-archive__detail > div {min-width:0}
+@media(max-width:740px) {
+  .folio-archive__row details[open] .folio-archive__year {display:none;}
+  .folio-archive__category {display:flex; flex-wrap:wrap; gap:.25rem;}
+}

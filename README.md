@@ -2,11 +2,13 @@
 
 [English](https://amerkallajo.github.io/portfolio/en/) · [Deutsch](https://amerkallajo.github.io/portfolio/de/) · [العربية](https://amerkallajo.github.io/) · [Discuss a project](mailto:amerkallajo123@gmail.com)
 
-I build multilingual websites and business software. I also design brand identities and product campaigns. Here are three ways to explore my work.
+I build multilingual websites and business software. I also design brand identities and product campaigns. The [project index](https://amerkallajo.github.io/portfolio/en/#work) lists the available languages for each demo.
 
-| [Afandi Group](https://amerkallajo.github.io/portfolio/en/case-studies/afandi-group/) | [Sabone](https://amerkallajo.github.io/work/sabone/) | [Riwaq Medical](https://amerkallajo.github.io/work/riwaq-medical/) |
+**[Luma Atelier](https://amerkallajo.github.io/work/luma-atelier/?lang=en)** lets you design a pendant in 3D, change the room lighting and share or print the specification. This independent concept uses sample prices. Try it in [German](https://amerkallajo.github.io/work/luma-atelier/?lang=de) or [Arabic](https://amerkallajo.github.io/work/luma-atelier/?lang=ar).
+
+| [Afandi Group](https://amerkallajo.github.io/portfolio/en/case-studies/afandi-group/) | [Sabone](https://amerkallajo.github.io/work/sabone/?lang=en) | [Riwaq Medical](https://amerkallajo.github.io/work/riwaq-medical/?lang=en) |
 | --- | --- | --- |
-| [![Courtyard gallery](public/images/work/afandi-group.webp)](https://amerkallajo.github.io/portfolio/en/case-studies/afandi-group/) | [![Soap storefront](public/images/work/sabone.webp)](https://amerkallajo.github.io/work/sabone/) | [![Clinic dashboard](public/images/work/riwaq-medical.webp)](https://amerkallajo.github.io/work/riwaq-medical/) |
+| [![Courtyard gallery](public/images/work/afandi-group.webp)](https://amerkallajo.github.io/portfolio/en/case-studies/afandi-group/) | [![Soap storefront](public/images/work/sabone.webp)](https://amerkallajo.github.io/work/sabone/?lang=en) | [![Clinic dashboard](public/images/work/riwaq-medical.webp)](https://amerkallajo.github.io/work/riwaq-medical/?lang=en) |
 | Compare the Arabic and English layouts on mobile and desktop. | Find a product, save a favourite and build a basket. | Review appointments and invoices with sample records. |
 
 [Interactive demos](https://amerkallajo.github.io/portfolio/en/#demos) · [Brand identity and campaigns](https://amerkallajo.github.io/portfolio/en/product/?collection=campaigns) · [Motion studies](docs/ANIMATION_LAB_V2.md) · [Road Cost case study](https://amerkallajo.github.io/portfolio/en/case-studies/taxi-fuel/)

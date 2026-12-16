@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CATEGORIES, PROJECTS } from '../../data/projects.js';
 import { localizeProjects } from '../../i18n/localize.js';
+import { copyText } from '../../utils/copyText.js';
 import { useLang } from '../../i18n/useLang.js';
 import './WorkSection.css';
 
@@ -10,6 +11,7 @@ const INITIAL_LIMIT = 7;
 const archive = {
   en: {
     count: (count) => `${count} projects`,
+    share: 'Copy project link', copied: 'Link copied',
     search: 'Search projects',
     placeholder: 'Try “React” or “Road Cost”',
     more: (count) => `Show all ${count} projects`,
@@ -18,11 +20,13 @@ const archive = {
     reset: 'Clear search and filters',
   },
   de: {
+    share: 'Projektlink kopieren', copied: 'Link kopiert',
     count: count => `${count} Projekte`, search: 'Projekte suchen', placeholder: 'Z. B. React oder Road Cost',
     more: count => `Alle ${count} Projekte anzeigen`, fewer: 'Weniger Projekte anzeigen', empty: 'Keine passenden Projekte gefunden.', reset: 'Suche und Filter zurücksetzen',
   },
   ar: {
     count: (count) => `${count} مشروعًا`,
+    share: 'انسخ رابط المشروع', copied: 'تم نسخ الرابط',
     search: 'ابحث عن مشروع',
     placeholder: 'ابحث باسم المشروع أو التقنية',
     more: (count) => `اعرض المشاريع كلها (${count})`,
@@ -33,9 +37,39 @@ const archive = {
 };
 const asSearchText = (value) => value.normalize('NFKC').toLowerCase().replace(/[\u064b-\u065f]/g, '');
 
-function orderProjects(projects) {
-  const categoryExamples = CATEGORIES.map(({ id }) => projects.find((project) => project.category === id)).filter(Boolean);
-  return [...new Set([...categoryExamples, ...projects])];
+function orderProjects(projects, lang) {
+  const local = projects.filter(project => project.codes.includes(lang.toUpperCase()));
+  const firstInCategory = CATEGORIES.map(({ id }) =>
+    local.find(project => project.category === id)
+  ).filter(Boolean);
+  const other = projects.filter(project => project.codes.includes('EN'));
+  return [...new Set([...firstInCategory, ...local, ...other, ...projects])];
+}
+
+function CopyProject({ id }) {
+  const { home, lang } = useLang();
+  const ui = archive[lang];
+  const [state, setState] = useState('');
+  const address = new URL(home + '#project-' + id, window.location.origin).href;
+  async function copyLink() {
+    try {
+      await copyText(address);
+      setState('copied');
+    } catch {
+      setState('select');
+    }
+  }
+  return (
+    <>
+      <button type="button" className="project-copy" onClick={copyLink} aria-live="polite">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2" />
+        </svg>
+        {state === 'copied' ? ui.copied : ui.share}
+      </button>
+      {state === 'select' && <input aria-label={ui.share} dir="ltr" readOnly value={address} onFocus={e => e.target.select()} />}
+    </>
+  );
 }
 
 function ProjectLink({ href, children }) {
@@ -67,13 +101,13 @@ function ProjectRow({ project, index, t, open }) {
           </span>
           <span className="folio-archive__name">{project.title}</span>
           <span className="folio-archive__category">{t.categories[project.category]}</span>
-          <span className="folio-archive__year">{project.year}</span>
+          <bdi className="folio-archive__year" dir="ltr">{project.codes.join(' · ')}</bdi>
           <span className="folio-archive__plus" aria-hidden="true" />
         </summary>
         <div className="folio-archive__detail">
           {project.image && <img src={project.image} alt="" loading="lazy" decoding="async" width="360" height="225" />}
           <div>
-            <p className="folio-label">{t.status[project.status]} · <bdi>{project.languages}</bdi></p>
+            <p className="folio-label">{project.year} · {t.status[project.status]} · <bdi>{project.languages}</bdi></p>
             <p>{project.summary}</p>
             {project.note && <p className="folio-archive__note">{project.note}</p>}
             <ul className="folio-archive__stack">
@@ -84,6 +118,7 @@ function ProjectRow({ project, index, t, open }) {
                 {primary && <ProjectLink href={primary}>{project.url ? t.open : t.viewCode}</ProjectLink>}
                 {project.domain && <ProjectLink href={project.domain}>{project.domainLabel ?? t.site}</ProjectLink>}
                 {project.url && project.source && <ProjectLink href={project.source}>{t.code}</ProjectLink>}
+                <CopyProject id={project.id} />
               </div>
             )}
           </div>
@@ -104,12 +139,12 @@ function WorkSection() {
   const search = useRef(null);
   const allFilter = useRef(null);
   const list = useRef(null);
-  const projects = useMemo(() => localizeProjects(lang), [lang]);
+  const projects = useMemo(() => orderProjects(localizeProjects(lang), lang), [lang]);
   const normalized = asSearchText(query.trim());
   const filtered = Boolean(normalized) || category !== 'all';
   const all = expanded || hash.startsWith('#project-');
-  const ordered = filtered ? projects.filter((project, index) => {
-    const source = PROJECTS[index];
+  const ordered = filtered ? projects.filter((project) => {
+    const source = PROJECTS.find(entry => entry.id === project.id);
     if (category !== 'all' && project.category !== category) return false;
     if (!normalized) return true;
     const fields = [
@@ -117,7 +152,7 @@ function WorkSection() {
       project.languages, t.categories[project.category], ...project.stack, ...source.stack,
     ];
     return asSearchText(fields.join(' ')).includes(normalized);
-  }) : orderProjects(projects);
+  }) : projects;
   const visible = filtered || all ? ordered : ordered.slice(0, INITIAL_LIMIT);
 
   function toggleAll() {

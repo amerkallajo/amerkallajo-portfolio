@@ -24,7 +24,7 @@ export default {
   },
   work: {
     title: 'Project index',
-    intro: 'Browse websites, products, tools and games. Some demos have limited functionality.',
+    intro: 'Search by project, industry or technology. Open a project to see its languages, tools and a link to the demo or code.',
     filter: 'Filter projects', shown: (count) => `${count} projects shown`,
     categories: { all: 'All', client: 'Business websites', product: 'Products & platforms', dashboard: 'Dashboards & tools', game: 'Games', automation: 'AI & automation' },
     status: { live: 'Live', demo: 'Live demo', private: 'Not hosted', native: 'Desktop', source: 'Open source' },

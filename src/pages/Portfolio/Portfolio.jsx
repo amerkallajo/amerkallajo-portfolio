@@ -48,7 +48,6 @@ export function Header() {
   const isHome = /^\/(?:portfolio\/)?(?:en|de)?\/?$/.test(pathname);
   const section = (id) => isHome ? `#${id}` : `${home}#${id}`;
   const navigation = [
-    ['selected-work', copy.links[0]],
     ['work', copy.links[1]],
     ['capabilities', copy.links[2]],
     ['profile', copy.links[3]],
@@ -80,8 +79,9 @@ export function Header() {
           {expanded ? copy.close : copy.menu}<span className="folio-menu-icon" aria-hidden="true" />
         </button>
         <nav className="folio-nav" id="folio-navigation" aria-label={t.header.nav} data-open={expanded}>
-          {navigation.map(([id, label]) => <a href={section(id)} key={id} onClick={closeMenu}>{label}</a>)}
+          <a href={section('selected-work')} onClick={closeMenu}>{copy.links[0]}</a>
           <SampleNav section={section} closeMenu={closeMenu} />
+          {navigation.map(([id, label]) => <a href={section(id)} key={id} onClick={closeMenu}>{label}</a>)}
           <a className="folio-mobile-contact" href="#contact" onClick={closeMenu}>{copy.sayHello}</a>
         </nav>
         <div className="folio-header__actions">
@@ -399,8 +399,8 @@ export function Portfolio() {
         <Hero />
         <StudioRibbon />
         <SelectedWork />
-        <Photography />
         <DemoShelf />
+        <Photography />
         <WorkSection />
         <Services />
         <About />

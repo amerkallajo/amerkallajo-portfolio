@@ -1,3 +1,4 @@
+import { PROJECTS } from '../../src/data/projects.js';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
@@ -105,7 +106,7 @@ test('evidence images and portfolio routes are functional', async ({ page }) => 
 test('Arabic works end to end and the language switch works', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /اعرض المشاريع كلها/ }).click();
-  await expect(page.locator('.work-card')).toHaveCount(37);
+  await expect(page.locator('.work-card')).toHaveCount(PROJECTS.length);
   await page.getByRole('link', { name: 'أنشئ ملف قرار' }).click();
   await page.getByLabel('مشكلتك الفعلية').fill('أريد إطلاق منتج.');
   await page.getByRole('button', { name: 'أنشئ ملف القرار' }).click();
@@ -272,7 +273,7 @@ for (const width of [390, 1440]) {
     await page.locator('.folio-languages').getByRole('link', { name: 'Deutsch' }).click();
     await expect(page).toHaveURL(/\/portfolio\/de\/case-studies\/afandi-group\/#contact$/);
     await page.goto('/portfolio/de/#work');
-    await page.getByRole('button', { name: /Alle 37 Projekte anzeigen/ }).click();
-    await expect(page.locator('.work-card')).toHaveCount(37);
+    await page.getByRole('button', { name: `Alle ${PROJECTS.length} Projekte anzeigen` }).click();
+    await expect(page.locator('.work-card')).toHaveCount(PROJECTS.length);
   });
 }

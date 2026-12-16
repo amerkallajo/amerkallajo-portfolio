@@ -1,15 +1,18 @@
 import { CAPABILITY_ROUTES, EVIDENCE, FIT_SIGNALS, RISK_SIGNALS } from '../data/humanApi.js';
 import { PROJECTS } from '../data/projects.js';
+import { previewLinks } from '../data/showcase.js';
 import ar from './ar.js';
 import de from './de.js';
 const dictionaries = { ar, de };
 
 export function localizeProjects(lang) {
-  if (lang === 'en') return PROJECTS;
   return PROJECTS.map((project) => {
+    const links = previewLinks(project, lang);
+    if (lang === 'en') return { ...project, ...links };
     const [title, summary, note] = dictionaries[lang].projects[project.id];
     return {
       ...project,
+      ...links,
       title,
       summary,
       note,

@@ -1,10 +1,25 @@
 import { useState } from 'react';
 import { localizeProjects } from '../../i18n/localize.js';
 import { useLang } from '../../i18n/useLang.js';
+import { features } from '../../data/showcase.js';
+import LightingStudy from './LightingStudy.jsx';
 import { PROFILE } from '../../data/humanApi.js';
 import './Showroom.css';
 
 const examples = {
+  damablitz: {
+    en: 'Explore a factory floor and watch the industrial film in English.',
+    de: 'Eine Fertigungslinie erkunden und den Industriefilm auf Deutsch ansehen.',
+    ar: 'تجوّل في مشاهد المصنع وشاهد الفيلم الصناعي بالتعليق العربي.',
+  },
+  'snowbell-cafe': {
+    en: 'Run a winter café in this browser game. Turn your phone sideways to play.',
+  },
+  'tatiana-garder': { de: 'Den Honorarcheck ausprobieren und den Weg zur Terminbuchung erkunden.' },
+  'suz-reinigung': { de: 'Den Reinigungsbedarf eines Hotels kalkulieren und den Buchungsablauf testen.' },
+  'suz-contracts': { de: 'Mit Beispieldaten einen Vertrag entwerfen und die Druckvorschau prüfen.' },
+  eyad: { de: 'Eine Verkaufsseite für ein Fitnessbuch mit einer Bestellvorschau erkunden.' },
+  campaigns: { de: 'Verpackungen, Markenauftritte und Motive für Werbekampagnen durchblättern.' },
   sabone: {
     en: 'Search for a soap, save a favourite and build a basket.',
     de: 'Eine Seife suchen, als Favorit speichern und in den Warenkorb legen.',
@@ -56,7 +71,7 @@ const labels = {
 };
 
 export function DemoShelf() {
-  const { lang } = useLang();
+  const { lang, photos } = useLang();
   const projects = localizeProjects(lang);
   const ui = labels[lang];
   return (
@@ -65,11 +80,16 @@ export function DemoShelf() {
         <h2 className="folio-display" id="demos-title">{ui.title}<i aria-hidden="true">.</i></h2>
         <p>{ui.hint}</p>
       </div>
+      <LightingStudy lang={lang} />
       <div className="demo-shelf__grid">
-        {Object.entries(examples).map(([id, note]) => {
-          const item = projects.find(project => project.id === id);
+        {features[lang].map(id => {
+          const note = examples[id];
+          const item = id === 'campaigns' ? {
+            title: 'Markendesign', url: photos + '?collection=campaigns',
+            image: '/images/portfolio/593424124_753195324470347_6404104474347063359_n.webp',
+          } : projects.find(project => project.id === id);
           return (
-            <a key={id} href={item.url} className="demo-shelf__entry" data-reveal="caption">
+            <a key={id} href={item.url} data-project={id} className="demo-shelf__entry" data-reveal="caption">
               <div><img src={item.image} alt="" width="800" height="500" loading="lazy" decoding="async" /></div>
               <h3>{item.title}<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg></h3>
               <p>{note[lang]}</p>
