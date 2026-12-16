@@ -68,7 +68,8 @@ function useStudio(index, paused) {
     function draw() {
       if (!scene.current) return;
       const { time, pitch, yaw } = position;
-      model.paint(index, pitch + .15 * Math.sin(time * .62), yaw + .24 * Math.sin(time * .43),
+      const scroll = paused ? 0 : Math.min(1, Math.max(0, window.scrollY / innerHeight));
+      model.paint(index, pitch + scroll * .6 + .15 * Math.sin(time * .62), yaw + scroll * 1.8 + .24 * Math.sin(time * .43),
         .16 * Math.sin(time * .49), .08 * Math.sin(time * 1.15));
       if (!surface.hasAttribute('data-ready')) surface.dataset.ready = '';
     }

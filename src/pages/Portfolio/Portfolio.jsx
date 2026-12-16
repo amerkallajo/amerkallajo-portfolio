@@ -10,7 +10,10 @@ import { casePath, cases } from './cases.js';
 import { editorial } from './editorial.js';
 import { copyText } from '../../utils/copyText.js';
 import Sculpture from './Sculpture.jsx';
+import LightTrails from './LightTrails.jsx';
+import { useScrollMotion } from './useScrollMotion.js';
 import './Portfolio.css';
+import './Motion.css';
 
 const resources = ['/human-api.json', '/evidence.json', '/ai-profile.json', '/llms.txt', '/.well-known/human-api.json', '/openapi.json'];
 const photos = ['bink-1', 'perfume-1', 'orka-1'];
@@ -40,6 +43,7 @@ export function Header() {
   const [expanded, setExpanded] = useState(false);
   const menuButton = useRef(null);
   const header = useRef(null);
+  useScrollMotion(header);
   const isHome = /^\/(?:portfolio\/)?(?:en|de)?\/?$/.test(pathname);
   const section = (id) => isHome ? `#${id}` : `${home}#${id}`;
   const navigation = [
@@ -91,11 +95,12 @@ export function Header() {
 }
 
 export function Hero({ artwork, workHref = '#selected-work' }) {
-  const { copy } = useEditorial();
+  const { copy, lang } = useEditorial();
   const email = `mailto:${PROFILE.email}?subject=${encodeURIComponent(copy.projectSubject)}`;
 
   return (
-    <section className="folio-hero folio-frame" id="top" aria-labelledby="hero-title">
+    <section className="folio-hero folio-frame" id="top" aria-labelledby="hero-title" data-scroll>
+      {!artwork && <LightTrails />}
       <div className="folio-hero__copy">
         <p className="folio-hero__role">
           <svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" strokeWidth="3" aria-hidden="true">
@@ -117,6 +122,10 @@ export function Hero({ artwork, workHref = '#selected-work' }) {
         </div>
       </div>
       {artwork ?? <Sculpture />}
+      {!artwork && <a className="folio-scroll" href={workHref}>
+        <span aria-hidden="true" />
+        {{ ar: 'مرّر للاستكشاف', en: 'Scroll to explore', de: 'Weiter scrollen' }[lang]}
+      </a>}
       {!artwork && <div className="folio-social">
         <a href="https://github.com/amerkallajo" aria-label="GitHub">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.78.11 3.07.74.82 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
@@ -132,10 +141,24 @@ export function Hero({ artwork, workHref = '#selected-work' }) {
   );
 }
 
+function StudioRibbon() {
+  const { lang, copy } = useEditorial();
+  const words = copy.capabilities.map(([title]) => title);
+  return (
+    <div className="folio-ribbon" data-scroll aria-hidden="true">
+      <div className="folio-ribbon__track">
+        {[0, 1, 2].map(n => words.map(word => (
+          <span key={n + word} lang={lang}>{word}<i>✳</i></span>
+        )))}
+      </div>
+    </div>
+  );
+}
+
 function ProjectVisual({ item, copy, eager = false }) {
   const title = copy.screenshot(item.title);
   return (
-    <div className={`folio-plate folio-plate--${item.theme}`}>
+    <div data-reveal="device" data-scroll className={`folio-plate folio-plate--${item.theme}`}>
       <div className="folio-plate__canvas" aria-hidden="true" />
       <div className="folio-plate__browser">
         <div className="folio-plate__toolbar" aria-hidden="true"><i /><i /><i /><span>{item.domain}</span></div>
@@ -165,7 +188,7 @@ function SelectedWork() {
   return (
     <section className="folio-selected" id="selected-work" aria-labelledby="selected-title">
       <div className="folio-frame">
-        <div className="folio-selected__head">
+        <div data-reveal="heading" className="folio-selected__head">
           <div>
             <h2 className="folio-display" id="selected-title">{copy.selectedTitle[0]} <em>{copy.selectedTitle[1]}</em></h2>
             <p>{copy.selectedIntro}</p>
@@ -177,7 +200,7 @@ function SelectedWork() {
             <article key={item.id} className={`folio-showcase${index === 0 ? ' folio-showcase--lead' : ''}`}>
               <Link to={item.href} className="folio-showcase__link" aria-labelledby={`selected-${item.id}`}>
                 <ProjectVisual item={item} copy={copy} />
-                <div className="folio-showcase__caption">
+                <div data-reveal="caption" className="folio-showcase__caption">
                   <p className="folio-label">{item.field}</p>
                   <h3 id={`selected-${item.id}`}>{item.title}</h3>
                   <p>{item.lead}</p>
@@ -197,13 +220,13 @@ function Photography() {
   return (
     <section className="folio-photography" aria-labelledby="photography-title">
       <div className="folio-frame folio-photography__inner">
-        <div className="folio-photography__copy">
+        <div data-reveal="caption" className="folio-photography__copy">
           <p className="folio-label">{copy.photosLabel}</p>
           <h2 id="photography-title" className="folio-display">{copy.photosTitle}</h2>
           <p>{copy.photosIntro}</p>
           <Link className="folio-button folio-button--outline" to={gallery}>{copy.photosLink}<Arrow direction="inline" /></Link>
         </div>
-        <Link to={gallery} className="folio-photography__plates" aria-label={copy.photosLink} tabIndex={-1} aria-hidden="true">
+        <Link to={gallery} data-scroll className="folio-photography__plates" aria-label={copy.photosLink} tabIndex={-1} aria-hidden="true">
           {photos.map((id) => <img key={id} src={`/images/portfolio/${id}.webp`} alt="" loading="lazy" decoding="async" width="420" height="580" />)}
         </Link>
       </div>
@@ -211,11 +234,26 @@ function Photography() {
   );
 }
 
+const serviceSymbols = [
+  'M4 13 24 3l20 10-20 10L4 13Zm0 10 20 10 20-10M4 33l20 10 20-10',
+  'M24 6Q26 23 43 25 26 27 24 44 22 27 5 25 22 23 24 6ZM39 3v10M34 8h10',
+  'M44 24a20 20 0 1 1-40 0 20 20 0 1 1 40 0ZM24 15h18M32 20l-9-16M32 29l9-15M24 33H6M16 28l9 16M16 19 7 34',
+  'm15 13-12 11 12 11m18-22 12 11-12 11M29 5 19 43',
+];
+
+function lightCard(event) {
+  if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+  card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+}
+
 function Services() {
   const { copy, photos: gallery, home } = useEditorial();
   return (
     <section className="folio-services folio-frame" id="capabilities" aria-labelledby="capabilities-title">
-      <div className="folio-section-head">
+      <div data-reveal="heading" className="folio-section-head">
         <h2 id="capabilities-title" className="folio-display">{copy.capabilitiesTitle[0]}<br /> <em>{copy.capabilitiesTitle[1]}</em></h2>
         <p>{copy.capabilitiesIntro}</p>
       </div>
@@ -223,8 +261,13 @@ function Services() {
         {copy.capabilities.map(([title, description, label], index) => {
           const href = [casePath(home, cases[0].id), casePath(home, cases[1].id), gallery, casePath(home, cases[2].id)][index];
           return (
-            <article key={title} className="folio-service">
-              <span className="folio-service__number" dir="ltr">0{index + 1} /</span>
+            <article key={title} onPointerMove={lightCard} data-reveal="service" className="folio-service">
+              <div className="folio-service__mark">
+                <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+                  <path pathLength="1" d={serviceSymbols[index]} />
+                </svg>
+                <span dir="ltr">0{index + 1}</span>
+              </div>
               <h3>{title}</h3>
               <div><p>{description}</p><Link className="folio-inline" to={href}>{label}<Arrow direction="inline" /></Link></div>
             </article>
@@ -241,8 +284,10 @@ function About() {
   return (
     <section className="folio-about" id="profile" aria-labelledby="profile-title">
       <div className="folio-frame folio-about__inner">
-        <img src="/images/studio/portrait.webp" alt={copy.aboutPhoto} width="640" height="640" loading="lazy" decoding="async" />
-        <div>
+        <div data-scroll data-reveal="portrait" className="folio-portrait">
+          <img src="/images/studio/portrait.webp" alt={copy.aboutPhoto} width="640" height="640" loading="lazy" decoding="async" />
+        </div>
+        <div data-reveal="caption">
           <p className="folio-label">{copy.aboutLabel}</p>
           <h2 id="profile-title" className="folio-display">{copy.aboutTitle}</h2>
           <p className="folio-about__lead">{copy.aboutIntro}</p>
@@ -273,7 +318,7 @@ function HumanApi() {
   return (
     <section className="folio-api" id="human-api" aria-labelledby="human-api-title">
       <div className="folio-frame">
-        <div className="folio-api__intro">
+        <div data-reveal="heading" className="folio-api__intro">
           <div>
             <h2 className="folio-display" id="human-api-title" dir="ltr">{copy.humanTitle}<i aria-hidden="true">.</i></h2>
           </div>
@@ -317,10 +362,11 @@ function HumanApi() {
 export function Contact() {
   const { copy, lang, home } = useEditorial();
   return (
-    <footer className="folio-footer" id="contact">
+    <footer className="folio-footer" id="contact" data-scroll>
+      <LightTrails />
       <div className="folio-frame">
         <p className="folio-label">{copy.contactLabel}</p>
-        <div className="folio-footer__main">
+        <div data-reveal="heading" className="folio-footer__main">
           <h2 className="folio-display">{copy.contactTitle[0]}<br /><em>{copy.contactTitle[1]}</em></h2>
           <div>
             <p>{copy.contactBody}</p>
@@ -349,6 +395,7 @@ export function Portfolio() {
       <Header />
       <main>
         <Hero />
+        <StudioRibbon />
         <SelectedWork />
         <Photography />
         <WorkSection />
@@ -384,17 +431,17 @@ function CaseArticle({ item, next }) {
             </div>
           </header>
           <ProjectVisual item={item} copy={copy} eager />
-          <dl className="folio-case__facts">
+          <dl data-reveal="caption" className="folio-case__facts">
             {[item.year, item.languages, item.stack.join(' / ')].map((value, index) => <div key={value}><dt className="folio-label">{copy.projectFacts[index]}</dt><dd><bdi>{value}</bdi></dd></div>)}
           </dl>
           <div className="folio-case__story">
             {[[copy.challenge, item.brief], [copy.approach, item.approach], [copy.outcome, item.outcome]].map(([heading, paragraph], index) => (
-              <section key={heading}><h2>{heading}</h2><p>{paragraph}</p>
+              <section key={heading} data-reveal="caption"><h2>{heading}</h2><p>{paragraph}</p>
                 {index === 2 && item.sample && <a className="folio-inline" href={item.sample}>{lang === 'ar' ? 'جرّب نموذج التقييم' : lang === 'de' ? 'Beispielbewertung testen' : 'Try the sample assessment'}<Arrow /></a>}
               </section>
             ))}
           </div>
-          <Link className="folio-case__next" to={next.href}>
+          <Link data-reveal="heading" className="folio-case__next" to={next.href}>
             <span className="folio-label">{copy.next}</span>
             <strong>{next.title}</strong><Arrow />
           </Link>

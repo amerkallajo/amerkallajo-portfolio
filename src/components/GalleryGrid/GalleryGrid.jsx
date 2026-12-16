@@ -22,7 +22,12 @@ function GalleryGrid({ items, onItemClick }) {
           </>
         );
         return (
-          <li key={item.id} data-format={item.format}>
+          <li
+            key={item.id}
+            data-format={item.format}
+            data-reveal="photo"
+            style={{ '--trio-delay': `${(index % 3) * 90}ms`, '--pair-delay': `${(index % 2) * 90}ms` }}
+          >
             {item.link
               ? <a className={styles.item} href={item.link} target="_blank" rel="noreferrer">{content}</a>
               : <button className={styles.item} type="button" aria-haspopup="dialog" onClick={(event) => onItemClick(index, event.currentTarget)}>{content}</button>}
