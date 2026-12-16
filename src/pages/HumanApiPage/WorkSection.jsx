@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { CATEGORIES, PROJECTS } from '../../data/projects.js';
 import { localizeProjects } from '../../i18n/localize.js';
 import { useLang } from '../../i18n/useLang.js';
+import './WorkSection.css';
 
 const INITIAL_LIMIT = 7;
 
@@ -23,7 +24,7 @@ const archive = {
   ar: {
     count: (count) => `${count} مشروعًا`,
     search: 'ابحث عن مشروع',
-    placeholder: 'جرّب البحث عن «React» أو «تكاليف الطريق»',
+    placeholder: 'ابحث باسم المشروع أو التقنية',
     more: (count) => `اعرض المشاريع كلها (${count})`,
     fewer: 'اعرض مشاريع أقل',
     empty: 'لا توجد مشاريع تطابق بحثك.',
@@ -32,9 +33,20 @@ const archive = {
 };
 const asSearchText = (value) => value.normalize('NFKC').toLowerCase().replace(/[\u064b-\u065f]/g, '');
 
-function previewProjects(projects) {
+function orderProjects(projects) {
   const categoryExamples = CATEGORIES.map(({ id }) => projects.find((project) => project.category === id)).filter(Boolean);
-  return [...new Set([...categoryExamples, ...projects])].slice(0, INITIAL_LIMIT);
+  return [...new Set([...categoryExamples, ...projects])];
+}
+
+function ProjectLink({ href, children }) {
+  return (
+    <a href={href}>
+      {children}
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 12 12 4M5 4h7v7" />
+      </svg>
+    </a>
+  );
 }
 
 function ProjectRow({ project, t, open }) {
@@ -43,6 +55,11 @@ function ProjectRow({ project, t, open }) {
     <li className="work-card folio-archive__row" id={`project-${project.id}`}>
       <details open={open || undefined}>
         <summary>
+          <span className="folio-archive__thumb" aria-hidden="true">
+            {project.image
+              ? <img src={project.image} alt="" loading="lazy" decoding="async" width="100" height="62" />
+              : <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M7 7 2 12l5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>}
+          </span>
           <span className="folio-archive__name">{project.title}</span>
           <span className="folio-archive__category">{t.categories[project.category]}</span>
           <span className="folio-archive__year">{project.year}</span>
@@ -54,12 +71,14 @@ function ProjectRow({ project, t, open }) {
             <p className="folio-label">{t.status[project.status]} · <bdi>{project.languages}</bdi></p>
             <p>{project.summary}</p>
             {project.note && <p className="folio-archive__note">{project.note}</p>}
-            <p className="folio-archive__stack"><bdi>{project.stack.join(t.separator)}</bdi></p>
+            <ul className="folio-archive__stack">
+              {project.stack.map((item) => <li key={item}><bdi>{item}</bdi></li>)}
+            </ul>
             {(primary || project.domain) && (
               <div className="folio-archive__links">
-                {primary && <a href={primary}>{project.url ? t.open : t.viewCode}</a>}
-                {project.domain && <a href={project.domain}>{project.domainLabel ?? t.site}</a>}
-                {project.url && project.source && <a href={project.source}>{t.code}</a>}
+                {primary && <ProjectLink href={primary}>{project.url ? t.open : t.viewCode}</ProjectLink>}
+                {project.domain && <ProjectLink href={project.domain}>{project.domainLabel ?? t.site}</ProjectLink>}
+                {project.url && project.source && <ProjectLink href={project.source}>{t.code}</ProjectLink>}
               </div>
             )}
           </div>
@@ -72,20 +91,41 @@ function ProjectRow({ project, t, open }) {
 function WorkSection() {
   const { t: { work: t }, lang } = useLang();
   const { hash } = useLocation();
+  const navigate = useNavigate();
   const copy = archive[lang];
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
-  const [all, setAll] = useState(hash.startsWith('#project-'));
+  const [expanded, setExpanded] = useState(false);
   const search = useRef(null);
+  const allFilter = useRef(null);
+  const list = useRef(null);
   const projects = useMemo(() => localizeProjects(lang), [lang]);
   const normalized = asSearchText(query.trim());
-  const matches = projects.filter((project, index) => {
+  const filtered = Boolean(normalized) || category !== 'all';
+  const all = expanded || hash.startsWith('#project-');
+  const ordered = filtered ? projects.filter((project, index) => {
     const source = PROJECTS[index];
-    const fields = [project.title, source.title, project.summary, source.summary, project.id, project.languages, t.categories[project.category], ...project.stack];
-    return (category === 'all' || project.category === category) && asSearchText(fields.join(' ')).includes(normalized);
-  });
-  const limited = !all && !hash.startsWith('#project-') && !normalized && category === 'all';
-  const visible = limited ? previewProjects(matches) : matches;
+    if (category !== 'all' && project.category !== category) return false;
+    if (!normalized) return true;
+    const fields = [
+      project.title, source.title, project.summary, source.summary, project.id,
+      project.languages, t.categories[project.category], ...project.stack, ...source.stack,
+    ];
+    return asSearchText(fields.join(' ')).includes(normalized);
+  }) : orderProjects(projects);
+  const visible = filtered || all ? ordered : ordered.slice(0, INITIAL_LIMIT);
+
+  function toggleAll() {
+    setExpanded(!all);
+    if (all) {
+      if (hash.startsWith('#project-')) navigate('#work', { replace: true });
+      allFilter.current.focus();
+    } else {
+      requestAnimationFrame(() => {
+        list.current?.children[INITIAL_LIMIT]?.querySelector('summary')?.focus();
+      });
+    }
+  }
 
   useEffect(() => {
     if (!hash.startsWith('#project-')) return;
@@ -95,37 +135,40 @@ function WorkSection() {
 
   return (
     <section className="folio-archive folio-frame" id="work" aria-labelledby="work-title">
-      <p className="folio-label">{copy.count(PROJECTS.length)}</p>
-      <div className="folio-section-head">
-        <h2 className="folio-display" id="work-title">{t.title}</h2>
-        <p>{t.intro}</p>
-      </div>
-      <div className="folio-archive__controls">
-        <div className="folio-archive__search">
-          <label htmlFor="project-search">{copy.search}</label>
-          <input ref={search} id="project-search" type="search" dir="auto" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.placeholder} />
+      <div className="folio-archive__head">
+        <div>
+          <p className="folio-label">{copy.count(PROJECTS.length)}</p>
+          <h2 className="folio-display" id="work-title">{t.title}</h2>
+          <p>{t.intro}</p>
         </div>
-        <div className="folio-filters" role="group" aria-label={t.filter}>
-          {CATEGORIES.map(({ id }) => (
-            <button type="button" aria-pressed={category === id} key={id} onClick={() => setCategory(id)}>
-              {t.categories[id]}
-            </button>
-          ))}
-        </div>
+        <label className="folio-archive__search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="7.5" /><path d="m16 16 5 5" />
+          </svg>
+          <span className="visually-hidden">{copy.search}</span>
+          <input ref={search} id="project-search" type="search" dir={query ? 'auto' : undefined} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.placeholder} />
+        </label>
       </div>
-      <p className="visually-hidden" role="status">{t.shown(matches.length)}</p>
+      <div className="folio-filters" role="group" aria-label={t.filter}>
+        {CATEGORIES.map(({ id }) => (
+          <button type="button" ref={id === 'all' ? allFilter : null} aria-pressed={category === id} key={id} onClick={() => setCategory(id)}>
+            {t.categories[id]}
+          </button>
+        ))}
+      </div>
+      <p className="visually-hidden" role="status">{t.shown(visible.length)}</p>
       {visible.length ? (
-        <ul className="folio-archive__list">
+        <ul ref={list} className="folio-archive__list">
           {visible.map((project) => <ProjectRow key={project.id} project={project} t={t} open={hash === `#project-${project.id}`} />)}
         </ul>
       ) : (
         <div className="folio-archive__empty">
           <p>{copy.empty}</p>
-          <button type="button" onClick={() => { setQuery(''); setCategory('all'); search.current.focus(); }}>{copy.reset}</button>
+          <button className="folio-button folio-button--outline" type="button" onClick={() => { setQuery(''); setCategory('all'); search.current.focus(); }}>{copy.reset}</button>
         </div>
       )}
-      {!normalized && category === 'all' && (
-        <button className="folio-button folio-button--outline folio-archive__more" type="button" onClick={() => setAll(!all)}>
+      {!filtered && ordered.length > INITIAL_LIMIT && (
+        <button className="folio-button folio-button--outline folio-archive__more" type="button" aria-expanded={all} onClick={toggleAll}>
           {all ? copy.fewer : copy.more(PROJECTS.length)} <span aria-hidden="true">{all ? '−' : '+'}</span>
         </button>
       )}

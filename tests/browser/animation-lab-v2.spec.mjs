@@ -12,12 +12,27 @@ const artwork = page => page.locator('.lab2-artwork');
 const stage = page => page.locator('.lab2-stage');
 const frame = page => page.locator('.lab2-stage canvas').evaluate(canvas => canvas.toDataURL());
 
+// Chromium's software renderer can spend the whole 2.6 s reveal rendering
+// the first fluid frame. Sample the start and end on a controlled clock.
+async function holdClock(page) {
+  const start = new Date('2026-01-01T00:00:00Z');
+  await page.clock.install({ time: start });
+  await page.clock.pauseAt(new Date(start.getTime() + 1000));
+}
+
+async function finishReveal(page) {
+  await page.clock.fastForward(16);
+  await page.clock.fastForward(5000);
+  await page.clock.resume();
+}
+
 for (const [size, viewport] of Object.entries(viewports)) {
   test.describe(size, () => {
     test.use({ viewport, isMobile: size === 'mobile', hasTouch: size === 'mobile' });
 
     for (const variant of variants) {
       test(`variant ${variant} plays once in the production Hero and holds its last frame`, async ({ page }) => {
+        if (variant === 'a') await holdClock(page);
         const response = await page.goto(`${lab}?variant=${variant}`);
         expect(response.status()).toBe(200);
         expect(await response.text()).toContain('name="robots" content="noindex,nofollow"');
@@ -31,6 +46,7 @@ for (const [size, viewport] of Object.entries(viewports)) {
         await stage(page).scrollIntoViewIfNeeded();
         await expect(stage(page)).toHaveAttribute('data-motion', 'playing', { timeout: 10000 });
         const early = await frame(page);
+        if (variant === 'a') await finishReveal(page);
         await expect(stage(page)).toHaveAttribute('data-motion', 'settled', { timeout: 10000 });
         const last = await frame(page);
         expect(last).not.toBe(early);
@@ -76,16 +92,22 @@ test('Arabic, English and German keep the variant, direction and return links', 
 });
 
 test('the switcher keeps the frame size and restarts every selection from the beginning', async ({ page }) => {
+  test.setTimeout(60_000);
   await page.setViewportSize({ width: 1024, height: 900 });
+  await holdClock(page);
   await page.goto(`${lab}?variant=a`);
+  await expect(stage(page)).toHaveAttribute('data-motion', 'playing', { timeout: 10000 });
+  await finishReveal(page);
   await expect(stage(page)).toHaveAttribute('data-motion', 'settled', { timeout: 10000 });
   const box = await page.locator('.lab2-field').boundingBox();
   for (const variant of ['b', 'c', 'a', 'a']) {
+    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 1000));
     await page.locator('.lab-picker a').getByText(variant.toUpperCase(), { exact: true }).click();
     await expect(page).toHaveURL(`${lab}?variant=${variant}`);
     await expect(artwork(page)).toHaveAttribute('data-variant', variant);
     expect(await page.locator('.lab2-field').boundingBox()).toEqual(box);
     await expect(stage(page)).toHaveAttribute('data-motion', 'playing', { timeout: 10000 });
+    await finishReveal(page);
     await expect(stage(page)).toHaveAttribute('data-motion', 'settled', { timeout: 10000 });
     await expect(page.locator('.lab2-stage canvas')).toHaveCount(1);
   }
@@ -107,7 +129,7 @@ test('a still of the final frame appears when WebGL is unavailable', async ({ pa
   }
 });
 
-test('the homepage and the first lab load Ink Bloom or their own scenes without the rest of the new lab', async ({ page }) => {
+test('the homepage and the first lab load their own scenes without the rest of the new lab', async ({ page }) => {
   const requests = [];
   page.on('request', request => requests.push(request.url()));
   await page.goto('/');

@@ -151,7 +151,7 @@ test('mobile menu, bilingual case navigation and reduced motion work', async ({ 
   await expect(menu).toBeFocused();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('.folio-hero__copy')).toHaveCSS('animation-name', 'none');
-  await expect(page.locator('.folio-instrument button')).toHaveCount(0);
+  await expect(page.locator('.folio-instrument')).toHaveAttribute('data-motion', 'paused');
   await page.getByRole('link', { name: 'Afandi Group', exact: true }).click();
   await expect(page).toHaveURL(/\/portfolio\/en\/case-studies\/afandi-group\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Afandi Group' })).toBeVisible();
@@ -161,33 +161,46 @@ test('mobile menu, bilingual case navigation and reduced motion work', async ({ 
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 });
 
-test('Ink Bloom plays once in the homepage Hero and holds its last frame', async ({ page }) => {
+test('the 3D hero animates, pauses, rotates by keyboard and switches sculptures', async ({ page }) => {
   await page.goto('/en/');
-  const stage = page.locator('.folio-instrument .scene-stage');
-  const canvas = stage.locator('canvas');
-  await expect(page.locator('.folio-instrument button')).toHaveCount(0);
-  await expect(stage).toHaveAttribute('data-motion', 'playing', { timeout: 10000 });
-  const frame = () => canvas.evaluate((surface) => surface.toDataURL());
-  const early = await frame();
-  await expect(stage).toHaveAttribute('data-motion', 'settled', { timeout: 8000 });
-  const settled = await frame();
-  expect(settled).not.toBe(early);
-  await page.waitForTimeout(250);
-  expect(await frame()).toBe(settled);
-  await canvas.hover({ position: { x: 25, y: 30 } });
+  const stage = page.locator('.folio-instrument');
+  const canvas = stage.locator('canvas[data-ready]');
+  await expect(canvas).toBeVisible();
+  await expect(stage).toHaveAttribute('data-motion', 'playing');
+  const early = await canvas.screenshot();
+  await expect.poll(async () => early.equals(await canvas.screenshot())).toBe(false);
+  await stage.getByRole('button', { name: 'Pause motion' }).click();
+  await expect(stage).toHaveAttribute('data-motion', 'paused');
+  const paused = await canvas.screenshot();
   await page.waitForTimeout(200);
-  expect(await frame()).toBe(settled);
+  expect(await canvas.screenshot()).toEqual(paused);
+  const box = await canvas.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * .65, box.y + box.height * .6);
+  await page.mouse.up();
+  const dragged = await canvas.screenshot();
+  expect(dragged.equals(paused)).toBe(false);
+  await canvas.press('ArrowRight');
+  expect((await canvas.screenshot()).equals(dragged)).toBe(false);
+  await stage.getByRole('button', { name: 'Next sculpture' }).click();
+  await expect(stage).toContainText('Petal');
+  await stage.getByRole('button', { name: 'Previous sculpture' }).click();
+  await expect(stage).toContainText('Liquid knot');
+  await stage.getByRole('button', { name: 'Play motion' }).click();
+  await expect(stage).toHaveAttribute('data-motion', 'playing');
 });
 
-test('Ink Bloom shows its final frame at once with reduced motion', async ({ page }) => {
+test('the Arabic hero starts paused with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const stage = page.locator('.folio-instrument .scene-stage');
-  await expect(stage).toHaveAttribute('data-motion', 'settled', { timeout: 5000 });
+  const stage = page.locator('.folio-instrument');
   await expect(stage.locator('canvas')).toHaveAttribute('data-ready', '');
+  await expect(stage).toHaveAttribute('data-motion', 'paused');
+  await expect(stage.getByRole('button', { name: 'تشغيل الحركة' })).toBeVisible();
 });
 
-test('Ink Bloom falls back to a still of its final frame without WebGL', async ({ page }) => {
+test('the sculptures are browsable without WebGL', async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function getContext(type, ...rest) {
@@ -197,6 +210,8 @@ test('Ink Bloom falls back to a still of its final frame without WebGL', async (
   await page.goto('/');
   const still = page.locator('.folio-instrument__still');
   await expect(still).toBeVisible();
+  await page.getByRole('button', { name: 'المجسّم التالي' }).click();
+  await expect(still).toHaveAttribute('src', '/images/hero/form-1.webp');
   await expect.poll(() => still.evaluate(image => (image.complete ? image.naturalWidth : 0))).toBeGreaterThan(0);
 });
 
@@ -209,6 +224,16 @@ test('production serves direct localized case routes and canonical metadata', as
       expect(await response.text()).toContain(`rel="canonical" href="https://amerkallajo.github.io${route}"`);
     }
   }
+});
+
+test('the gallery opens just the filtered set of photos', async ({ page }) => {
+  await page.goto('/portfolio/en/product/');
+  await page.getByRole('button', { name: 'Campaigns' }).click();
+  await expect(page.locator('main li button')).toHaveCount(10);
+  await page.locator('main li button').last().click();
+  await expect(page.locator('dialog figcaption')).toContainText('10 / 10');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('dialog figcaption')).toContainText('1 / 10');
 });
 
 test('photo viewer is keyboard navigable and restores focus', async ({ page }) => {

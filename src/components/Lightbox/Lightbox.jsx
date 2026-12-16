@@ -53,8 +53,8 @@ function Lightbox({ images, selectedIndex, opener, onClose }) {
           }}
           onTouchCancel={() => { swipeStart.current = null; }}
         >
-          <img src={current.image} alt={current.title || t.image} draggable="false" />
-          <figcaption aria-live="polite">{current.title} <bdi>{currentIndex + 1} / {images.length}</bdi></figcaption>
+          <img key={current.image} src={current.image} alt={current.alt || current.title || t.image} draggable="false" />
+          <figcaption aria-live="polite">{current.title} <bdi dir="ltr">{currentIndex + 1} / {images.length}</bdi></figcaption>
         </figure>
         <button className={styles.next} type="button" onClick={() => step(1)} aria-label={t.next}>{dir === 'rtl' ? '←' : '→'}</button>
       </div>
