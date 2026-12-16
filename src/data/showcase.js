@@ -1,7 +1,7 @@
 // The first six tiles lead to a usable example in the visitor's language.
 // The complete index keeps its original project IDs for shared links.
 export const features = {
-  en: ['damablitz', 'sabone', 'riwaq-medical', 'easy-food', 'freela-admin', 'snowbell-cafe'],
+  en: ['damablitz', 'sabone', 'riwaq-medical', 'easy-food', 'freela-admin', 'campaigns'],
   de: ['damablitz', 'tatiana-garder', 'suz-reinigung', 'eyad', 'suz-contracts', 'campaigns'],
   ar: ['damablitz', 'easy-food', 'riwaq-medical', 'sabone', 'juzuri', 'blue-sky'],
 };

@@ -1,0 +1,131 @@
+.snowbell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  margin-block-end: clamp(36px, 5vw, 82px);
+  color: #fff7e6;
+  background: #042535;
+  box-shadow: 0 15px 64px #093c5440;
+}
+.snowbell__scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  transform: scaleX(var(--arrow-direction, 1));
+}
+.snowbell__scene img {
+  position: absolute;
+  right: 0;
+  width: 87%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 85% 70%;
+}
+.snowbell__scene::before, .snowbell__scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.snowbell__scene::before {
+  z-index: 1;
+  background: linear-gradient(90deg, #042535 13%, #032435ed 25%, #032435d9 43%, #03243500 61%);
+}
+.snowbell__body {
+  position: relative;
+  width: 53%;
+  padding: clamp(44px, 5vw, 90px) 0;
+  padding-inline-start: clamp(32px, 4.5vw, 80px);
+  min-height: min(37vw, 665px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.snowbell__label {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: #ffda90;
+}
+.snowbell__label img { width: 42px; height: auto; }
+.snowbell h3 {
+  margin-block: .2em .26em;
+  font: normal clamp(3rem, 5.8vw, 6.55rem)/1.08 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.05em;
+  text-shadow: 0 3px 14px #062032;
+}
+html[lang=ar] .snowbell h3 {
+  font: 650 clamp(2.2rem, 4vw, 4.5rem)/1.4 var(--body-font);
+  letter-spacing: 0;
+}
+.snowbell__intro {
+  max-inline-size: min(38ch, 90%);
+  text-wrap: pretty;
+  font-size: clamp(1rem, 1.25vw, 1.35rem);
+  color: #e4f2f7;
+}
+.snowbell__links {
+  display: flex;
+  gap: .5rem 1.45rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block-start: clamp(20px, 2vw, 36px);
+}
+.snowbell__links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  font-weight: 600;
+  font-size: clamp(.94rem, 1.08vw, 1.1rem);
+}
+.snowbell__links .snowbell__play {
+  gap: .64rem;
+  padding: .8rem 1.45rem;
+  border-radius: 40px;
+  color: #2e1b09;
+  background: linear-gradient(#ffe8ae, #ffc76f);
+  box-shadow: inset 0 1px 2px #fff3da, 0 5px 25px #e78c2438;
+}
+.snowbell__play:is(:hover, :focus-visible) { background: #fff1c8; }
+.snowbell__links a + a { text-decoration: underline; text-underline-offset: .3em; }
+.snowbell__links a + a:hover { color: #ffda90; }
+.snowbell__links a:focus-visible { outline-color: white; }
+.snowbell__body small { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .snowbell__scene::after {
+    z-index: 2;
+    inset: -35% -12%;
+    background:
+      radial-gradient(circle at 9% 12%, #ffffffe6 1.3px, transparent 2px) 0 0 / 177px 161px,
+      radial-gradient(circle at 42% 60%, #ffffffa1 1px, transparent 1.8px) 0 0 / 105px 93px,
+      radial-gradient(circle at 78% 39%, #fff9 1.8px, transparent 3.2px) 0 0 / 237px 224px;
+    mask-image: linear-gradient(90deg, transparent 12%, #0003 40%, black 70%);
+    transform: translate3d(calc(var(--travel, .5) * -6%), calc(var(--travel, .5) * 38% - 19%), 0);
+  }
+  .snowbell__label img {
+    transform-origin: 50% 15%;
+    rotate: calc((var(--travel, .5) - .5) * 65deg);
+  }
+}
+@media (max-width: 1080px) {
+  .snowbell__scene::before { background: linear-gradient(90deg, #042535 13%, #032435d9 50%, #03243500 68%); }
+  .snowbell__links { gap: .3rem 1rem; }
+  .snowbell__links .snowbell__play { padding: .7rem 1rem; }
+}
+@media (max-width: 860px) {
+  .snowbell__scene { position: relative; aspect-ratio: 1.86; }
+  .snowbell__scene img { width: 100%; }
+  .snowbell__scene::before { background: linear-gradient(transparent 76%, #042535); }
+  .snowbell__body { width: 100%; min-height: 0; padding: 0 clamp(20px, 5vw, 44px) 32px; }
+  .snowbell__label { font-size: .73rem; }
+  .snowbell__label img { width: 32px; }
+  .snowbell h3 { font-size: clamp(2.2rem, 9.5vw, 3.8rem); }
+  html[lang=ar] .snowbell h3 { font-size: clamp(1.6rem, 6.9vw, 2.75rem); }
+  .snowbell__intro { max-inline-size: 55ch; }
+}
+@media (pointer: coarse), (max-width: 860px) {
+  .snowbell__body small { display: block; color: #c1d9e3; margin-block-start: .85rem; }
+}
