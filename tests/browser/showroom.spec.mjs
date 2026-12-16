@@ -12,7 +12,18 @@ for (const [prefix, lang] of [['', 'ar'], ['/portfolio/en', 'en'], ['/portfolio/
     await expect(lighting.locator('a')).toHaveAttribute('href', 'https://amerkallajo.github.io/work/luma-atelier/?lang=' + lang + '&model=globe&finish=pearl&room=night');
     await expect.poll(() => lighting.locator('img[aria-hidden=false]').evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
     if (lang === 'de') await expect(tiles.nth(1)).toHaveAttribute('href', /tatiana-garder/);
-    if (lang === 'en') await expect(tiles.last()).toHaveAttribute('href', /snowbell-cafe.*lang=en/);
+    if (lang === 'en') await expect(tiles.last()).toHaveAttribute('href', /collection=campaigns/);
+    const game = page.locator('#snowbell-cafe');
+    await game.scrollIntoViewIfNeeded();
+    await expect(game.getByRole('heading')).toHaveText(lang === 'ar' ? 'مقهى أجراس الثلج' : 'Snowbell Café');
+    await expect.poll(() => game.locator('.snowbell__scene img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    const links = game.getByRole('link');
+    await expect(links).toHaveCount(2);
+    const locales = lang === 'ar' ? ['ar', 'en'] : ['en', 'ar'];
+    for (const [index, code] of locales.entries()) {
+      await expect(links.nth(index)).toHaveAttribute('hreflang', code);
+      await expect(links.nth(index)).toHaveAttribute('href', 'https://amerkallajo.github.io/snowbell-cafe/?lang=' + code);
+    }
     for (const id of ['afandi-group', 'taxi-fuel']) {
       await page.goto(prefix + '/case-studies/' + id + '/');
       const controls = page.locator('.preview__controls');

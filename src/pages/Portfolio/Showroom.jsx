@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { localizeProjects } from '../../i18n/localize.js';
 import { useLang } from '../../i18n/useLang.js';
 import { features } from '../../data/showcase.js';
+import SnowbellCafe from './SnowbellCafe.jsx';
 import LightingStudy from './LightingStudy.jsx';
 import { PROFILE } from '../../data/humanApi.js';
 import './Showroom.css';
@@ -12,14 +13,11 @@ const examples = {
     de: 'Eine Fertigungslinie erkunden und den Industriefilm auf Deutsch ansehen.',
     ar: 'تجوّل في مشاهد المصنع وشاهد الفيلم الصناعي بالتعليق العربي.',
   },
-  'snowbell-cafe': {
-    en: 'Run a winter café in this browser game. Turn your phone sideways to play.',
-  },
   'tatiana-garder': { de: 'Den Honorarcheck ausprobieren und den Weg zur Terminbuchung erkunden.' },
   'suz-reinigung': { de: 'Den Reinigungsbedarf eines Hotels kalkulieren und den Buchungsablauf testen.' },
   'suz-contracts': { de: 'Mit Beispieldaten einen Vertrag entwerfen und die Druckvorschau prüfen.' },
   eyad: { de: 'Eine Verkaufsseite für ein Fitnessbuch mit einer Bestellvorschau erkunden.' },
-  campaigns: { de: 'Verpackungen, Markenauftritte und Motive für Werbekampagnen durchblättern.' },
+  campaigns: { en: 'Explore packaging, brand identities and campaign artwork.', de: 'Verpackungen, Markenauftritte und Motive für Werbekampagnen durchblättern.' },
   sabone: {
     en: 'Search for a soap, save a favourite and build a basket.',
     de: 'Eine Seife suchen, als Favorit speichern und in den Warenkorb legen.',
@@ -80,12 +78,13 @@ export function DemoShelf() {
         <h2 className="folio-display" id="demos-title">{ui.title}<i aria-hidden="true">.</i></h2>
         <p>{ui.hint}</p>
       </div>
+      <SnowbellCafe lang={lang} project={projects.find(p => p.id === 'snowbell-cafe')} />
       <LightingStudy lang={lang} />
       <div className="demo-shelf__grid">
         {features[lang].map(id => {
           const note = examples[id];
           const item = id === 'campaigns' ? {
-            title: 'Markendesign', url: photos + '?collection=campaigns',
+            title: lang === 'de' ? 'Markendesign' : 'Brand design', url: photos + '?collection=campaigns',
             image: '/images/portfolio/593424124_753195324470347_6404104474347063359_n.webp',
           } : projects.find(project => project.id === id);
           return (
