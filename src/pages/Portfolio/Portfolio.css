@@ -186,8 +186,7 @@ html[lang=ar] .folio-hero__foot p { line-height: 1.78; letter-spacing: 0; font-w
 .folio-showcase__link:hover .folio-showcase__action .folio-arrow { translate: 0 -3px; }
 html[lang=ar] .folio-showcase__caption h3 { letter-spacing: 0; line-height: 1.4; }
 .folio-plate { position: relative; isolation: isolate; overflow: clip; background: var(--plate-bg); inline-size: 100%; border-radius: 22px; aspect-ratio: 1.5; }
-.folio-showcase--lead .folio-plate { aspect-ratio: 1.74; }
-.folio-case .folio-plate { aspect-ratio: 2.04; }
+.folio-showcase--lead .folio-plate { aspect-ratio: 1.55; }
 .folio-plate--afandi { --plate-bg: #1c152d; --plate-light: #9354e5; --plate-stroke: #ddccff; }
 .folio-plate--tax { --plate-bg: #0a1e2d; --plate-light: #039eab; --plate-stroke: #a7ffeb; }
 .folio-plate--road { --plate-bg: #121634; --plate-light: #4e64f0; --plate-stroke: #b4c7ff; }
@@ -195,22 +194,20 @@ html[lang=ar] .folio-showcase__caption h3 { letter-spacing: 0; line-height: 1.4;
   radial-gradient(ellipse at 63% 31%, var(--plate-light), var(--plate-bg) 75%); opacity: .6; }
 .folio-plate__canvas::after { content: ''; position: absolute; inset: 12% 7%; border: 1px solid var(--plate-stroke); border-radius: 50%; opacity: .5; transform: rotate(-16deg); }
 .folio-plate__browser {
-  position: absolute; direction: ltr; left: 8%; top: 15%; width: 77%; background: #1d1b27; overflow: hidden;
+  position: absolute; direction: ltr; left: 6%; top: 9%; width: 78%; background: #1d1b27; overflow: hidden;
   border-radius: 7px; border: 1px solid #ffffff44; box-shadow: 0 15px 32px #0005, 0 3px 6px #0003;
   transition: transform .75s cubic-bezier(.17,.66,.29,1);
 }
 .folio-plate__toolbar { display: flex; align-items: center; gap: 4px; padding: 0 8px; height: clamp(13px, 2vw, 28px); color: #c4cdc5; }
 .folio-plate__toolbar i { inline-size: clamp(3px,.4vw,6px); aspect-ratio: 1; border-radius: 50%; background: #788983; }
 .folio-plate__toolbar span { margin-inline: auto; font: 400 clamp(.4rem, .74vw, .7rem)/1 ui-monospace, monospace; }
-.folio-plate__browser img { inline-size: 100%; block-size: auto; aspect-ratio: 1.60; object-fit: cover; object-position: top; }
+.folio-plate__browser img { inline-size: 100%; block-size: auto; aspect-ratio: 1.52; object-fit: cover; object-position: top; }
 .folio-plate__phone {
   position: absolute; direction: ltr; right: 6%; bottom: 8%; width: 22%; height: auto; aspect-ratio: 360 / 650;
   object-fit: cover; object-position: top; border: clamp(3px,.5vw,8px) solid #181724;
   border-radius: clamp(9px,1.35vw,24px); box-shadow: 0 12px 27px #0006;
   transition: transform .75s cubic-bezier(.17,.66,.29,1);
 }
-.folio-case .folio-plate__browser { width: 67%; left: 13%; top: 10%; }
-.folio-case .folio-plate__phone { width: 17%; right: 12%; }
 .folio-showcase__link:hover .folio-plate__browser { transform: translate(-1%, -2%); }
 .folio-showcase__link:hover .folio-plate__phone { transform: translate(3%, -4%); }
 
@@ -324,7 +321,7 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
 .folio-footer__links { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.2rem; font-size: .9rem; }
 .folio-footer__links a:hover { text-decoration: underline; }
 
-.folio-case { padding-block: clamp(34px,5vw,77px) var(--space-section); }
+.folio-case { padding-block: clamp(18px,2.4vw,36px) var(--space-section); }
 .folio-case__back { color: var(--muted); }
 .folio-case__back .folio-arrow { rotate: 180deg; }
 .folio-case__header { padding-block: clamp(36px,6vw,105px) clamp(36px,5vw,75px); display: grid; gap: 1.1rem; }
@@ -442,8 +439,6 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
   .folio-showcase__caption { gap: .4rem; }
   .folio-showcase__caption h3 { font-size: 1.7rem; }
   .folio-plate, .folio-showcase--lead .folio-plate, .folio-case .folio-plate { aspect-ratio: 1.38; border-radius: 14px; }
-  .folio-case .folio-plate__browser { width: 82%; left: 6%; top: 15%; }
-  .folio-case .folio-plate__phone { width: 24%; right: 6%; }
   .folio-photography__inner, .folio-about__inner, .folio-api__intro, .folio-footer__main { grid-template-columns: 1fr; }
   .folio-photography__plates { margin-top: .45rem; }
   .folio-photography__plates img { border-radius: 10px; }

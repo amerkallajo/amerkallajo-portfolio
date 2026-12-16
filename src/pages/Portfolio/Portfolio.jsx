@@ -14,6 +14,7 @@ import LightTrails from './LightTrails.jsx';
 import { useScrollMotion } from './useScrollMotion.js';
 import './Portfolio.css';
 import './Motion.css';
+import { CasePreview, DemoShelf, SampleNav, SimilarInquiry } from './Showroom.jsx';
 
 const resources = ['/human-api.json', '/evidence.json', '/ai-profile.json', '/llms.txt', '/.well-known/human-api.json', '/openapi.json'];
 const photos = ['bink-1', 'perfume-1', 'orka-1'];
@@ -80,6 +81,7 @@ export function Header() {
         </button>
         <nav className="folio-nav" id="folio-navigation" aria-label={t.header.nav} data-open={expanded}>
           {navigation.map(([id, label]) => <a href={section(id)} key={id} onClick={closeMenu}>{label}</a>)}
+          <SampleNav section={section} closeMenu={closeMenu} />
           <a className="folio-mobile-contact" href="#contact" onClick={closeMenu}>{copy.sayHello}</a>
         </nav>
         <div className="folio-header__actions">
@@ -155,16 +157,16 @@ function StudioRibbon() {
   );
 }
 
-function ProjectVisual({ item, copy, eager = false }) {
+function ProjectVisual({ item, copy }) {
   const title = copy.screenshot(item.title);
   return (
     <div data-reveal="device" data-scroll className={`folio-plate folio-plate--${item.theme}`}>
       <div className="folio-plate__canvas" aria-hidden="true" />
       <div className="folio-plate__browser">
         <div className="folio-plate__toolbar" aria-hidden="true"><i /><i /><i /><span>{item.domain}</span></div>
-        <img src={item.image} alt={title} width="1200" height="750" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <img src={item.image} alt={title} width="1200" height="750" loading="lazy" decoding="async" />
       </div>
-      <img className="folio-plate__phone" src={`/images/studio/${item.id}-mobile.webp`} alt="" width="360" height="650" loading="lazy" decoding="async" />
+      <img className="folio-plate__phone" src={item.image.replace('.webp', '-mobile.webp')} alt="" width="360" height="650" loading="lazy" decoding="async" />
     </div>
   );
 }
@@ -177,7 +179,7 @@ function useCaseStudies() {
       ...project, ...text, languages: lang === 'de' ? project.languages.split(' / ').map(code => t.languages[code]).join(' / ') : project.languages, theme, sample, href: casePath(home, id),
       projectDomain: project.domain,
       domain: new URL(project.domain ?? project.url).hostname.replace(/^www\./, ''),
-      image: `/images/studio/${id}.webp`,
+      image: `/images/studio/${id}${lang === 'ar' && theme !== 'tax' ? '-ar' : ''}.webp`,
     };
   });
 }
@@ -293,8 +295,8 @@ function About() {
           <p className="folio-about__lead">{copy.aboutIntro}</p>
           <p>{copy.aboutBody}</p>
           <div className="folio-about__links">
-            <a className="folio-inline" href={lang === 'ar' ? '/ar/' : '/profile.html'}>{copy.aboutProfile}<Arrow /></a>
-            <a className="folio-inline" href="/de/" lang="de" hrefLang="de">{copy.german}<Arrow /></a>
+            <a className="folio-inline" href={lang === 'ar' ? '/ar/' : lang === 'de' ? '/de/' : '/profile.html'}>{copy.aboutProfile}<Arrow /></a>
+            {lang !== 'de' && <a className="folio-inline" href="/de/" lang="de" hrefLang="de">{copy.german}<Arrow /></a>}
             <a className="folio-inline" href="#human-api">{copy.humanTitle}<Arrow direction="inline" /></a>
           </div>
         </div>
@@ -398,6 +400,7 @@ export function Portfolio() {
         <StudioRibbon />
         <SelectedWork />
         <Photography />
+        <DemoShelf />
         <WorkSection />
         <Services />
         <About />
@@ -420,17 +423,7 @@ function CaseArticle({ item, next }) {
       <main className="folio-case" id="top">
         <div className="folio-frame">
           <Link className="folio-inline folio-case__back" to={`${home}#selected-work`}>{copy.explore}<Arrow direction="inline" /></Link>
-          <header className="folio-case__header">
-            <p className="folio-label">{item.field}</p>
-            <h1 className="folio-display">{item.title}</h1>
-            <p>{item.lead}</p>
-            <div className="folio-case__links">
-              {item.projectDomain && <a className="folio-button folio-button--accent" href={item.projectDomain}>{copy.live}<Arrow /></a>}
-              <a className="folio-button folio-button--outline" href={item.url}>{item.projectDomain ? copy.demo : copy.live}<Arrow /></a>
-              {item.source && <a className="folio-inline" href={item.source}>{copy.source}<Arrow /></a>}
-            </div>
-          </header>
-          <ProjectVisual item={item} copy={copy} eager />
+          <CasePreview key={item.id} item={item} copy={copy} />
           <dl data-reveal="caption" className="folio-case__facts">
             {[item.year, item.languages, item.stack.join(' / ')].map((value, index) => <div key={value}><dt className="folio-label">{copy.projectFacts[index]}</dt><dd><bdi>{value}</bdi></dd></div>)}
           </dl>
@@ -441,6 +434,7 @@ function CaseArticle({ item, next }) {
               </section>
             ))}
           </div>
+          <SimilarInquiry title={item.title} />
           <Link data-reveal="heading" className="folio-case__next" to={next.href}>
             <span className="folio-label">{copy.next}</span>
             <strong>{next.title}</strong><Arrow />

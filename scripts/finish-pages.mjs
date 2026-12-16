@@ -4,6 +4,7 @@ import { editorial } from '../src/pages/Portfolio/editorial.js';
 import ar from '../src/i18n/ar.js';
 import en from '../src/i18n/en.js';
 import de from '../src/i18n/de.js';
+import { PAGE_CONTENT } from '../src/utils/constants.js';
 import { PROJECTS } from '../src/data/projects.js';
 import { PROFILE } from '../src/data/humanApi.js';
 import { animationLabPaths, animationLabV2Paths } from '../src/pages/AnimationLab/routes.js';
@@ -72,7 +73,7 @@ function homeFallback(lang) {
   const path = '/' + prefixes[lang];
   const projects = cases.map((project) => `<li>${link(`${path}case-studies/${project.id}/`, project[lang].title)}</li>`).join('');
   const email = `mailto:${PROFILE.email}?subject=${encodeURIComponent(copy.projectSubject)}`;
-  return `<main><h1>${escape(copy.brand)}</h1><p>${escape(copy.intro)}</p><p>${link(email, copy.projectInquiry)}</p><h2>${copy.selectedTitle.join(' ')}</h2><ul>${projects}</ul><p>${link(`${path}work/`, copy.all)} · ${link('/human-api.json', 'Human API')} · ${link('/evidence.json', copy.humanProof)} · ${link(lang === 'ar' ? '/ar/' : '/profile.html', copy.aboutProfile)} · ${link('/de/', copy.german)} · ${link(`mailto:${PROFILE.email}`, copy.contactAction)}</p></main>`;
+  return `<main><h1>${escape(copy.brand)}</h1><p>${escape(copy.intro)}</p><p>${link(email, copy.projectInquiry)}</p><h2>${copy.selectedTitle.join(' ')}</h2><ul>${projects}</ul><p>${link(`${path}work/`, copy.all)} · ${link(`${path}product/`, copy.photosTitle)} · ${link('/human-api.json', 'Human API')} · ${link('/evidence.json', copy.humanProof)} · ${link(lang === 'ar' ? '/ar/' : '/profile.html', copy.aboutProfile)} · ${link('/de/', copy.german)} · ${link(`mailto:${PROFILE.email}`, copy.contactAction)}</p></main>`;
 }
 
 async function page(route, content) {
@@ -105,22 +106,29 @@ for (const lang of ['en', 'de']) {
 for (const [lang, prefix] of [['ar', ''], ['en', 'en/'], ['en', prefixes.en], ['de', prefixes.de]]) {
   const copy = editorial[lang];
   const gallery = `${prefix}product`;
+  const samples = PAGE_CONTENT.product.items.map(({ image, id }) =>
+    `<a href="${image}"><img loading="lazy" src="${image}" alt="${escape(copy.photosTitle)} ${id}" style="width: min(100%, 340px);height:auto"></a>`
+  ).join(' ');
   await page(gallery, metadata({
     lang, route: gallery, 
     title: `${copy.photosTitle} | ${copy.brand}`, description: copy.photosIntro,
-    fallback: `<main><h1>${copy.photosTitle}</h1><p>${copy.photosIntro}</p>${link('/' + prefix, copy.explore)}</main>`,
+    fallback: `<main><h1>${copy.photosTitle}</h1><p>${copy.photosIntro}</p><p>${link('/' + prefix, copy.explore)}</p>${samples}</main>`,
   }));
   indexed.push(origin + '/' + gallery + '/');
   for (const project of cases) {
     const item = project[lang];
     const { domain, url, source } = PROJECTS.find(({ id }) => id === project.id);
     const route = `${prefix}case-studies/${project.id}`;
-    const links = [[domain ?? url, copy.live], [domain ? url : null, copy.demo], [source, copy.source]];
-    const fallback = `<main><h1>${escape(item.title)}</h1><p>${escape(item.lead)}</p>${[[copy.challenge, item.brief], [copy.approach, item.approach], [copy.outcome, item.outcome]].map(([heading, paragraph]) => `<h2>${heading}</h2><p>${escape(paragraph)}</p>`).join('')}<p>${links.filter(([href]) => href).map(([href, label]) => link(href, label)).join(' · ')}</p></main>`;
+    const bilingual = project.theme !== 'tax';
+    const language = lang === 'ar' ? 'ar' : 'en';
+    const primary = bilingual ? url + '?lang=' + language : url;
+    const photo = `/images/studio/${project.id}${bilingual && language === 'ar' ? '-ar' : ''}.webp`;
+    const links = [[primary, domain ? copy.demo : copy.live], [domain, copy.live], [source, copy.source], ['/' + prefix, copy.explore]];
+    const fallback = `<main><h1>${escape(item.title)}</h1><p>${escape(item.lead)}</p><a href="${escape(primary)}"><img src="${photo}" alt="${escape(copy.screenshot(item.title))}" style="width:min(100%, 780px);height:auto"></a>${[[copy.challenge, item.brief], [copy.approach, item.approach], [copy.outcome, item.outcome]].map(([heading, paragraph]) => `<h2>${heading}</h2><p>${escape(paragraph)}</p>`).join('')}<p>${links.filter(([href]) => href).map(([href, label]) => link(href, label)).join(' · ')}</p></main>`;
     await page(route, metadata({
       lang, route, 
       title: `${item.title} | ${copy.brand}`, description: item.lead,
-      photo: `/images/studio/${project.id}.webp`, fallback,
+      photo, fallback,
     }));
     indexed.push(`${origin}/${route}/`);
   }

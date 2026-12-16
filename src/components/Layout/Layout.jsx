@@ -11,7 +11,8 @@ function Layout({ children }) {
   const { lang, dir, t } = useLang();
   const labRoute = animationLabFor(pathname);
   const lab = Boolean(labRoute);
-  const scrollKey = lab ? pathname : key;
+  // In-page controls change query parameters without moving the visitor.
+  const scrollKey = lab || /\/product\/?$/.test(pathname) ? pathname : key;
 
   useLayoutEffect(() => {
     if (!hash) {

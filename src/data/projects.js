@@ -23,7 +23,7 @@ export const PROJECTS = [
   // Business websites
   {
     id: 'afandi-group', title: 'Afandi Group', category: 'client', year: 2026, status: 'live',
-    summary: 'Arabic and English site for a Damascus architecture, interiors and real-estate group, with an animated observatory hero.',
+    summary: 'Bilingual website for a Damascus architecture and real estate group. The demo presents four projects in an arched gallery.',
     stack: ['React', 'TypeScript', 'Vite'], languages: 'AR / EN',
     url: demo('afandi-group'), domain: 'https://alafandi.pro/', image: image('afandi-group'),
   },
@@ -66,7 +66,7 @@ export const PROJECTS = [
   {
     id: 'easy-food', title: 'Easy Food', category: 'client', year: 2026, status: 'live',
     summary: 'Healthy takeaway concept in Damascus: brand identity, kitchen plans and an interactive 3D kitchen.',
-    stack: ['HTML', 'CSS', '3D'], languages: 'AR',
+    stack: ['HTML', 'CSS', '3D'], languages: 'AR / EN',
     url: 'https://amerkallajo.github.io/easy-food/', source: repo('easy-food'), image: image('easy-food'),
   },
   {
@@ -184,7 +184,7 @@ export const PROJECTS = [
   {
     id: 'freela-admin', title: 'Freela admin', category: 'dashboard', year: 2025, status: 'demo',
     summary: 'Admin panel for the Freela marketplace: users, bookings, payments, disputes and reports. Sample data.',
-    stack: ['Next.js', 'TypeScript', 'Recharts'], languages: 'AR',
+    stack: ['Next.js', 'TypeScript', 'Recharts'], languages: 'AR / EN',
     url: demo('freela-admin'), image: image('freela-admin'),
   },
   {
@@ -235,9 +235,9 @@ export const PROJECTS = [
 
   // AI and automation
   {
-    id: 'swarm', title: 'SWARM', category: 'automation', year: 2026, status: 'live',
-    summary: 'Outreach system that audits websites, scores leads and drafts email, with approval required before sending.',
-    stack: ['TypeScript', 'MCP', 'SQLite'], languages: 'AR / DE / EN',
+    id: 'swarm', title: 'SWARM', category: 'automation', year: 2026, status: 'source',
+    summary: 'Local pilot that scores reviewed website audits and drafts Arabic or English emails for human review. Live sending is disabled.',
+    stack: ['TypeScript', 'MCP', 'SQLite'], languages: 'AR / EN',
     source: repo('swarm'), image: null,
   },
   {

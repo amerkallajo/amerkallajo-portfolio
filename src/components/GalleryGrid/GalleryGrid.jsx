@@ -1,12 +1,12 @@
 import { useLang } from '../../i18n/useLang.js';
 import styles from './GalleryGrid.module.css';
 
-function GalleryGrid({ items, onItemClick }) {
+function GalleryGrid({ items, compact, onItemClick }) {
   const { t } = useLang();
 
   if (!items.length) return <p>{t.photos.empty}</p>;
   return (
-    <ul className={styles.grid}>
+    <ul className={styles.grid} data-compact={compact}>
       {items.map((item, index) => {
         const content = (
           <>

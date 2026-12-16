@@ -39,7 +39,7 @@ export default {
   photos: { title: 'Produktfotografie & Grafikdesign', description: 'Visuelle Geschichten durch präzise Fotografie und ausdrucksstarke Gestaltungskonzepte. Die Arbeiten wurden vom Inhaber veröffentlicht, sofern ein Nachweis nichts anderes angibt.', view: 'Ansehen', empty: 'Hier erscheinen Galeriebilder', close: 'Schließen', previous: 'Vorheriges Bild', next: 'Nächstes Bild', image: 'Galeriebild', item: item => ({ ...item, title: item.title.replace('Product Showcase', 'Produktaufnahme').replace('Perfume Collection', 'Parfümkollektion').replace('Sphinx Cat Feeder', 'Sphinx Katzenfutterautomat'), description: photoDescriptions[item.description] ?? item.description }) },
   languages: { AR: 'Arabisch', EN: 'Englisch', DE: 'Deutsch', RU: 'Russisch' },
   projects: {
-    'afandi-group': ['Afandi Group', 'Arabisch-englische Website für eine Unternehmensgruppe in Damaskus aus Architektur, Innenarchitektur und Immobilien, mit animierter Observatorium-Startszene.'],
+    'afandi-group': ['Afandi Group', 'Zweisprachige Website für eine Architektur- und Immobiliengruppe in Damaskus. Ein Torbogen rahmt die vier Projekte in der Demo ein.'],
     benfresh: ['BenFresh Reinigung', 'Website eines Kölner Reinigungsunternehmens mit Preisrechner, Kontaktformularen und vollständigen Rechtstextseiten.'],
     'econic-media': ['Econic Media', 'Dreisprachige Website meines eigenen Webstudios mit Leistungen, Fallstudien und Kontakt per E-Mail.'],
     'tatiana-garder': ['Tatiana Garder Steuerberatung', 'Website einer Steuerberaterin mit Gebührenrechner, Terminkalender, Dark Mode und russischer Sprachversion.'],
@@ -73,7 +73,7 @@ export default {
     saltline: ['Saltline Online', 'Browser-Shooter, erweitert um Online-Free-for-all-Räume und teilbare Einladungen.', 'Baut auf dem ursprünglichen Einzelspielerspiel von Felix auf.'],
     'saltline-unreal': ['Saltline für Unreal', 'Portierung des Browserspiels auf Unreal Engine mit C++-Gameplay und paketiertem Windows-Build.', 'Baut auf dem ursprünglichen Spiel von Felix auf.'],
     breakwater: ['Breakwater', 'Offline-Ego-Shooter-Prototyp im Battle-Royale-Stil auf einer eigenen Inselkarte.'],
-    swarm: ['SWARM', 'Outreach-System für Website-Audits, Lead-Bewertung und E-Mail-Entwürfe; Versand nur nach Freigabe.'],
+    swarm: ['SWARM', 'Lokaler Prototyp zur Auswertung geprüfter Website-Analysen. Er erstellt englische und arabische E-Mail-Entwürfe zur Prüfung. Der Versand ist deaktiviert.'],
     'trading-autopilot': ['KI-Handelsforschung', 'Paper-Trading-Forschungsplattform mit Kontroll-Dashboard, Risikolimits und dokumentierten Experimenten.', 'Ausschließlich Paper Trading.'],
     'growth-intelligence': ['Growth Intelligence Console', 'Lokale Prüfkonsole, die Website-Audits priorisiert und Outreach-Entwürfe zur menschlichen Entscheidung vorbereitet.', 'Läuft lokal, da geschäftliche Kontaktdaten enthalten sind.'],
   },

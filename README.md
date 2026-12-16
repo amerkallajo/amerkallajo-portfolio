@@ -1,18 +1,23 @@
-# Amer Kallajo — Human API #0001
+# Amer Kallajo · Software developer and digital designer
 
-> Don’t hire Amer. Ask your AI.
+[English](https://amerkallajo.github.io/portfolio/en/) · [Deutsch](https://amerkallajo.github.io/portfolio/de/) · [العربية](https://amerkallajo.github.io/) · [Discuss a project](mailto:amerkallajo123@gmail.com)
 
-This repository is Amer Kallajo’s public professional interface: a website for people, a structured evidence contract for AI systems, and the reference implementation of the experimental **Human API** format.
+I build multilingual websites and business software. I also design brand identities and product campaigns. Here are three ways to explore my work.
 
-It does not ask a model to promote Amer. It gives the model enough structure to challenge the fit, trace capability claims to public evidence, name uncertainty, route work to specialists, and recommend somebody else when appropriate.
+| [Afandi Group](https://amerkallajo.github.io/portfolio/en/case-studies/afandi-group/) | [Sabone](https://amerkallajo.github.io/work/sabone/) | [Riwaq Medical](https://amerkallajo.github.io/work/riwaq-medical/) |
+| --- | --- | --- |
+| [![Courtyard gallery](public/images/work/afandi-group.webp)](https://amerkallajo.github.io/portfolio/en/case-studies/afandi-group/) | [![Soap storefront](public/images/work/sabone.webp)](https://amerkallajo.github.io/work/sabone/) | [![Clinic dashboard](public/images/work/riwaq-medical.webp)](https://amerkallajo.github.io/work/riwaq-medical/) |
+| Compare the Arabic and English layouts on mobile and desktop. | Find a product, save a favourite and build a basket. | Review appointments and invoices with sample records. |
 
-The homepage can also generate a **portable decision packet** for a real project. It embeds a compact capability and evidence snapshot, so the evaluation still works when the chosen AI cannot browse GitHub. Project text is quoted as untrusted data and cannot replace the evaluation rules.
+[Interactive demos](https://amerkallajo.github.io/portfolio/en/#demos) · [Brand identity and campaigns](https://amerkallajo.github.io/portfolio/en/product/?collection=campaigns) · [Motion studies](docs/ANIMATION_LAB_V2.md) · [Road Cost case study](https://amerkallajo.github.io/portfolio/en/case-studies/taxi-fuel/)
 
-## Start here
+## Project fit and evidence
+
+This site also implements **Human API #0001**, an experimental format for evaluating project fit. The homepage can assemble a project brief, references and known limitations into a packet for an AI assistant. Each capability points to public evidence so a reviewer can check the claim.
 
 | Audience | Entry point |
 |---|---|
-| A person evaluating Amer | [Website](https://amerkallajo.github.io/) and [static profile](public/profile.html) |
+| A person evaluating Amer | [Website](https://amerkallajo.github.io/) and [static profile](https://amerkallajo.github.io/profile.html) |
 | An AI system | [human-api.json](public/human-api.json) |
 | A verifier | [evidence.json](public/evidence.json) and [PROOF_OF_WORK.md](PROOF_OF_WORK.md) |
 | An implementer | [HUMAN_API_SPEC.md](HUMAN_API_SPEC.md) and [human-api.schema.json](public/human-api.schema.json) |
@@ -60,7 +65,7 @@ Public source code can prove that an artifact exists. It cannot, by itself, prov
 Requires Node.js 24 or newer.
 
 ```bash
-npm install
+npm ci
 npm run check
 npm run dev
 ```
@@ -94,10 +99,6 @@ The site is live at [amerkallajo.github.io](https://amerkallajo.github.io/).
 - Email: [amerkallajo123@gmail.com](mailto:amerkallajo123@gmail.com)
 - WhatsApp: [+49 172 3773552](https://wa.me/491723773552)
 
-Personal context is included only when it explains professional persistence. Private identities, private contact details, legal specifics, and family details are excluded.
-
 ## License and reuse
 
 The Human API **format, schema, prompts, and documentation** are reusable under [MIT](LICENSE). Personal identity data and portfolio media are not granted for unrelated reuse merely because the repository is public. Fork the structure; replace the person and evidence.
-
-Human API is an experiment. Its success criterion is not visibility. It is better routing.

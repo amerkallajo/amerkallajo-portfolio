@@ -72,3 +72,11 @@
   .grid { grid-template-columns: 1fr; }
   .grid > li:nth-child(n) { --delay: 0ms; }
 }
+
+/* A compact contact sheet keeps the original composition visible. */
+.grid[data-compact=true] { grid-template-columns:repeat(auto-fill,minmax(min(150px,40vw),1fr)); gap:clamp(10px,1.4vw,25px); }
+.grid[data-compact=true] > li:nth-child(n) { grid-column:span 1; --ratio: 4 / 5; }
+.grid[data-compact=true] .frame { border-radius:9px; background:#1b1929; }
+.grid[data-compact=true] img { object-fit:contain; }
+.grid[data-compact=true] .caption { padding-block-start:.46rem; font-size:.84rem; line-height:1.4; font-weight:550; }
+.grid[data-compact=true] .caption svg { width:14px; }

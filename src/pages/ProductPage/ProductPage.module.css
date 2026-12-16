@@ -62,3 +62,14 @@
   .header p { max-inline-size: 50ch; }
   .filters button { padding-inline: .85rem; font-size: .86rem; }
 }
+.header a { color: var(--acid); }
+.view, .view > div { display:flex; align-items:center; }
+.view { gap:1rem; }
+.view > div { padding:3px; border-radius:12px; background:#27243a; }
+.view button { display:grid; place-items:center; width:42px; height:40px; border-radius:9px; border:none; color:#c4bed8; background:transparent; cursor:pointer; }
+.view button[aria-pressed=true] { color:#141225; background:#c9b9ff; }
+@media(max-width:860px) {
+  .header { margin-block:1.45rem 1rem; gap:.75rem; }
+  .toolbar { gap:.7rem; }
+  .view { justify-content:space-between; width:100%; }
+}

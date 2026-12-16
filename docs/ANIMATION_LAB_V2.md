@@ -1,22 +1,19 @@
-# Animation Lab 2
+# Motion studies for the web
 
-The second round lives at [`/portfolio/animation-lab-v2/`](https://amerkallajo.github.io/portfolio/animation-lab-v2/) with `?variant=a`, `?variant=b` and `?variant=c`. English and German versions live under `/portfolio/en/animation-lab-v2/` and `/portfolio/de/animation-lab-v2/`. Like the first lab, each language gets its own Pages entry with `noindex,nofollow`, and the lab is left out of the sitemap. It renders the production Hero with an alternate artwork slot.
+[Open the lab in English](https://amerkallajo.github.io/portfolio/en/animation-lab-v2/) · [Deutsch](https://amerkallajo.github.io/portfolio/de/animation-lab-v2/) · [العربية](https://amerkallajo.github.io/portfolio/animation-lab-v2/)
 
-**Decision (2026-12-07):** A, Ink Bloom, was chosen and now replaces Signal Terrain in the homepage Hero (`src/pages/Portfolio/InkBloomArtwork.jsx`). The shared scene code moved to `src/scenes/` (`inkBloom.js`, `glKit.js`, `SceneStage.jsx`, `useReveal.js`); the homepage still-image fallback is `public/images/hero/ink-bloom.webp`. B and C stay in the lab only.
+Three experiments explore how a website can open with movement and settle into a still composition. Select a frame to see the motion in the portfolio layout.
 
-Round one (Lightwell, Signal Trace, Layered Reveal) was turned down. Round two avoids its ideas: no structure that assembles, no particle chart or route, no interface layers snapping together, and nothing circling an element.
-
-## The three studies
-
-| Variant | Moment | Final frame |
+| [Ink Bloom](https://amerkallajo.github.io/portfolio/en/animation-lab-v2/?variant=a) | [Coral Growth](https://amerkallajo.github.io/portfolio/en/animation-lab-v2/?variant=b) | [Liquid Chrome](https://amerkallajo.github.io/portfolio/en/animation-lab-v2/?variant=c) |
 | --- | --- | --- |
-| A · Ink Bloom | Two jets of ink, acid and moss, collide mid-frame; vorticity curls them; damping slows the flow to a stop. | A glossy marble of acid and moss ink with a pale wisp at the base. |
-| B · Coral Growth | Gray-Scott reaction-diffusion grows rings from staggered seeds; the rings branch, meet and lock into a labyrinth. | An embossed acid reef that fills the frame and fades at the edges. |
-| C · Liquid Chrome | Three drops of acid-tinted liquid metal fall into a pool, each throwing up a crown of beads; a jet rises and pinches off droplets. | The pool, the jet and a droplet frozen at the top of its leap. |
+| [![Two ink streams curl into a marble](../public/animation-lab-v2/a.webp)](https://amerkallajo.github.io/portfolio/en/animation-lab-v2/?variant=a) | [![A branching reef pattern](../public/animation-lab-v2/b.webp)](https://amerkallajo.github.io/portfolio/en/animation-lab-v2/?variant=b) | [![A droplet rises above a metallic pool](../public/animation-lab-v2/c.webp)](https://amerkallajo.github.io/portfolio/en/animation-lab-v2/?variant=c) |
+| Two jets meet, curl around each other and slow to a stop in 2.6 seconds. | Rings grow from scattered seeds and meet in a maze of ridges over 4.2 seconds. | Three drops fall into a pool. A final bead hangs above the splash at 3.4 seconds. |
 
-Each scene starts from nothing when it is chosen and on screen, runs once (A 2.6 s, B 4.2 s, C 3.4 s) and holds its last frame. There is no loop and no play control. Simulation steps are tied to elapsed progress, not frame rate, so every device ends on the same frame. With `prefers-reduced-motion`, the final frame is computed and drawn straight away. Without WebGL, a still of the final frame (`public/animation-lab-v2/{a,b,c}.webp`, rendered from the scenes themselves) is shown instead.
+## How the scenes behave
 
-The lab page and each scene are separate chunks loaded only on the lab route; three.js (about 138 kB gzipped) is only fetched for variant C. Now that Ink Bloom is on the homepage, its scene ships in the main bundle; browser tests check that the homepage and the first lab request none of the other lab chunks (the lab page, Coral Growth, Liquid Chrome).
+Each scene starts when selected and visible, plays once and holds its final frame. The simulation advances with elapsed time so a slower screen still reaches the intended composition. Reduced motion takes the viewer directly to that frame. If WebGL is unavailable, the browser shows a still rendered from the scene.
+
+The [current homepage](https://amerkallajo.github.io/portfolio/en/) uses an interactive sculpture. Drag across the form or use the arrow keys to rotate it. The [React component](../src/pages/Portfolio/Sculpture.jsx) handles interaction and the [renderer](../src/scenes/chrome.js) draws the shape and its reflections.
 
 ## Sources, versions and licences
 
