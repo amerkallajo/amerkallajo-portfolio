@@ -101,7 +101,7 @@ export function Hero({ artwork, workHref = '#selected-work' }) {
   const email = `mailto:${PROFILE.email}?subject=${encodeURIComponent(copy.projectSubject)}`;
 
   return (
-    <section className="folio-hero folio-frame" id="top" aria-labelledby="hero-title" data-scroll>
+    <section className="folio-hero folio-frame" id="top" aria-labelledby="hero-title">
       {!artwork && <LightTrails />}
       <div className="folio-hero__copy">
         <p className="folio-hero__role">
@@ -147,11 +147,13 @@ function StudioRibbon() {
   const { lang, copy } = useEditorial();
   const words = copy.capabilities.map(([title]) => title);
   return (
-    <div className="folio-ribbon" data-scroll aria-hidden="true">
-      <div className="folio-ribbon__track">
-        {[0, 1, 2].map(n => words.map(word => (
-          <span key={n + word} lang={lang}>{word}<i>✳</i></span>
-        )))}
+    <div className="folio-ribbon" aria-hidden="true">
+      <div className="folio-ribbon__track" lang={lang}>
+        {[0, 1].map(n => (
+          <div className="folio-ribbon__group" key={n}>
+            {words.map(word => <span key={word}>{word}<i>✳</i></span>)}
+          </div>
+        ))}
       </div>
     </div>
   );

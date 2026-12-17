@@ -38,9 +38,7 @@ function trackMotion(root) {
     // positions, independent of how many projects are expanded.
     for (const panel of panels) {
       const box = panel.getBoundingClientRect();
-      const position = panel.id === 'top'
-        ? window.scrollY / box.height
-        : (height - box.top) / (height + box.height);
+      const position = (height - box.top) / (height + box.height);
       values.push([panel, Math.max(0, Math.min(1, position)).toFixed(4)]);
     }
     header.style.setProperty('--reading', progress);

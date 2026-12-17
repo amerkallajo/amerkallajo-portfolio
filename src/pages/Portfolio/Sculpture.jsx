@@ -62,14 +62,13 @@ function useStudio(index, paused) {
       }
       pose.current = { pitch: 0, yaw: 0, time: 0, index };
     }
-    let frame, last, pointer, visible = true;
+    let frame, last, pointer, dragging, visible = true;
     const position = pose.current;
 
     function draw() {
       if (!scene.current) return;
       const { time, pitch, yaw } = position;
-      const scroll = paused ? 0 : Math.min(1, Math.max(0, window.scrollY / innerHeight));
-      model.paint(index, pitch + scroll * .6 + .15 * Math.sin(time * .62), yaw + scroll * 1.8 + .24 * Math.sin(time * .43),
+      model.paint(index, pitch + .15 * Math.sin(time * .62), yaw + .24 * Math.sin(time * .43),
         .16 * Math.sin(time * .49), .08 * Math.sin(time * 1.15));
       if (!surface.hasAttribute('data-ready')) surface.dataset.ready = '';
     }
@@ -95,11 +94,23 @@ function useStudio(index, paused) {
       if (!event.isPrimary || event.button !== 0) return;
       surface.setPointerCapture(event.pointerId);
       pointer = event;
+      dragging = event.pointerType !== 'touch';
     }
     function move(event) {
       if (!pointer || !surface.hasPointerCapture(event.pointerId) || !event.isPrimary) return;
-      position.pitch += (event.clientY - pointer.clientY) * .009;
-      position.yaw += (event.clientX - pointer.clientX) * .009;
+      const dx = event.clientX - pointer.clientX;
+      const dy = event.clientY - pointer.clientY;
+      // Let vertical swipes scroll the page without nudging the sculpture.
+      if (!dragging) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+        if (Math.abs(dy) >= Math.abs(dx)) {
+          pointer = null;
+          return;
+        }
+        dragging = true;
+      }
+      position.pitch += dy * .009;
+      position.yaw += dx * .009;
       pointer = event;
       draw();
     }

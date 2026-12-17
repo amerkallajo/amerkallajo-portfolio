@@ -45,6 +45,7 @@ html[lang=ar] .folio-hero__title span:nth-child(2) { padding: .2em .08em .35em; 
 }
 .scene-orbit { box-shadow: 0 0 9px #7060ff50, inset 0 0 10px #8f4bff30; }
 .scene-orbit::after { background: var(--cyan); box-shadow: 0 0 12px #63dfff,0 0 24px #00d9ff; }
+.scene-satellites { position: absolute; inset: 0; }
 .scene-satellites i { filter: drop-shadow(0 0 14px #9350ff88); }
 .scene-tip { text-shadow: 0 1px 5px #090912; }
 .scene-controls button { background-color: #181629a8; }
@@ -63,6 +64,9 @@ html[lang=ar] .folio-hero__title span:nth-child(2) { padding: .2em .08em .35em; 
 .folio-ribbon__track {
   display: flex; white-space: nowrap; gap: 0; width: max-content;
   font-weight: 550; font-size: clamp(1.35rem,2.4vw,3rem); line-height: 1.32;
+}
+.folio-ribbon__group {
+  display: flex; flex: none; min-inline-size: 100vw; justify-content: space-around;
 }
 .folio-ribbon__track span { display: flex; align-items: center; }
 .folio-ribbon__track i {
@@ -118,6 +122,16 @@ html[lang=ar] .folio-hero__title span:nth-child(2) { padding: .2em .08em .35em; 
   .folio-hero__title span:nth-child(2), .folio-display em { color: CanvasText; }
 }
 
+/* Shift one complete copy in the reading direction for a seamless loop. */
+@keyframes ribbon-run {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(calc(-50% * var(--arrow-direction,1)),0,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio-ribbon__track { display: block; width: auto; white-space: normal; text-align: center; }
+  .folio-ribbon__group { min-inline-size: 0; flex-wrap: wrap; gap: .5em 1.5em; justify-content: center; padding-inline: 1rem; }
+  .folio-ribbon__group + .folio-ribbon__group, .folio-ribbon__track i { display: none; }
+}
 @keyframes scroll-dot {
   0%,15% { opacity: 0; transform: translateY(0); }
   30% { opacity: 1; }
@@ -158,19 +172,7 @@ html[lang=ar] .folio-hero__title span:nth-child(2) { padding: .2em .08em .35em; 
   }
   [dir=rtl] .folio-header::after { transform-origin: right; }
   .folio-scroll span::before { animation: scroll-dot 1.6s ease-out 3; }
-  .folio-hero .folio-trails {
-    transform: translateY(calc(var(--travel,0) * 24%)) scaleX(var(--arrow-direction,1)) rotate(calc(var(--travel,0) * -19deg));
-  }
-  .folio-home .scene-orbit { transform: rotate(calc(-27deg + var(--travel,0) * 140deg)); }
-  .folio-home .scene-satellites { position: absolute; inset: 0; transform: rotate(calc(var(--travel,0) * -95deg)); }
-  .folio-home .scene-stage canvas, .folio-home .folio-instrument__still {
-    scale: calc(1 - var(--travel,0) * .28);
-    translate: 0 calc(var(--travel,0) * 12%);
-  }
-  .folio-ribbon__track {
-    transform: translate3d(calc(var(--travel,0) * -65vw * var(--arrow-direction,1)),0,0);
-  }
-  .folio-ribbon__track i { rotate: calc(var(--travel,0) * 250deg); }
+  .folio-ribbon__track { animation: ribbon-run 24s linear infinite; }
   .folio-plate {
     --lean: clamp(-1, (.42 - var(--travel,.5)) * 2.5, 1);
     transform: perspective(1300px) rotateX(calc(var(--lean) * 17deg));

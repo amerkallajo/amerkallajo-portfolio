@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const [path, width] of [['/portfolio/en/', 1440], ['/', 390]]) {
-  test(`scroll moves the art and reveals the projects and photos at ${width}px`, async ({ page }) => {
+  test(`scroll leaves the hero alone and reveals the projects and photos at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(path);
     const plate = page.locator('.folio-plate').first();
@@ -19,7 +19,11 @@ for (const [path, width] of [['/portfolio/en/', 1440], ['/', 390]]) {
     const orbit = page.locator('.scene-orbit');
     const before = await orbit.evaluate(el => getComputedStyle(el).transform);
     await page.evaluate(() => window.scrollTo({ top: 320, behavior: 'instant' }));
-    await expect(orbit).not.toHaveCSS('transform', before);
+    await expect.poll(() => page.locator('.folio-header').evaluate(el =>
+      Number(el.style.getPropertyValue('--reading')))).toBeGreaterThan(0);
+    await expect(orbit).toHaveCSS('transform', before);
+    await expect(page.locator('.folio-instrument__still')).toHaveCSS('scale', 'none');
+    await expect(page.locator('.folio-hero[data-scroll], .folio-ribbon[data-scroll]')).toHaveCount(0);
 
     await plate.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect(plate).toHaveAttribute('data-entered', 'true');
@@ -42,5 +46,35 @@ for (const [path, width] of [['/portfolio/en/', 1440], ['/', 390]]) {
     await expect(phone).toHaveCSS('translate', 'none');
     await expect.poll(spread).toBeGreaterThan(.6);
     await expect(orbit).toHaveCSS('transform', before);
+  });
+}
+
+for (const [path, width] of [['/portfolio/en/', 390], ['/portfolio/de/', 1440], ['/', 390]]) {
+  test(`services loop independently of scroll on ${path} at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(path);
+    const track = page.locator('.folio-ribbon__track');
+    await track.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.evaluate(() => document.fonts.ready);
+    const offset = () => track.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m41);
+    const start = await offset();
+    await expect.poll(async () => Math.abs(await offset() - start)).toBeGreaterThan(5);
+
+    // At half a cycle the track must have moved half of one copy, in either direction.
+    const distance = await track.evaluate(el => {
+      const [animation] = el.getAnimations();
+      animation.pause();
+      animation.currentTime = animation.effect.getTiming().duration / 2;
+      return el.lastElementChild.getBoundingClientRect().left - el.firstElementChild.getBoundingClientRect().left;
+    });
+    expect(Math.abs(distance)).toBeGreaterThanOrEqual(width);
+    await expect.poll(offset).toBeCloseTo(-distance / 2, 1);
+    await page.evaluate(() => window.scrollBy({ top: 180, behavior: 'instant' }));
+    await expect.poll(offset).toBeCloseTo(-distance / 2, 1);
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(track).toHaveCSS('animation-name', 'none');
+    await expect(track.locator('.folio-ribbon__group:visible')).toHaveCount(1);
+    expect(await track.evaluate(el => el.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }
