@@ -27,7 +27,7 @@ export default {
     title: 'Project index',
     intro: 'Search by project, industry or technology. Open a project to see its languages, tools and a link to the demo or code.',
     filter: 'Filter projects', shown: (count) => `${count} projects shown`,
-    categories: { all: 'All', client: 'Business websites', design: 'Brand identity', product: 'Products & platforms', dashboard: 'Dashboards & tools', game: 'Games', automation: 'AI & automation' },
+    categories: { all: 'All', client: 'Business websites', design: 'Brand identity', product: 'Products & platforms', dashboard: 'Dashboards & tools', game: 'Games' },
     status: { live: 'Live', demo: 'Live demo', private: 'Not hosted', native: 'Desktop', source: 'Open source' },
     open: 'Open project', viewCode: 'View code', site: 'Public site', code: 'Code',
     photos: 'Product photography and graphic design', photosLink: (count) => `See ${count} images →`,

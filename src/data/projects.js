@@ -11,7 +11,6 @@ export const CATEGORIES = [
   { id: 'product' },
   { id: 'dashboard' },
   { id: 'game' },
-  { id: 'automation' },
 ];
 
 export const PROJECTS = [
@@ -88,12 +87,6 @@ export const PROJECTS = [
     url: demo('rillo'), source: repo('work/tree/main/rillo'), image: image('rillo-pack'),
   },
   {
-    id: 'luma-atelier', title: 'Luma Atelier', category: 'product', year: 2026, status: 'demo',
-    summary: 'An independent lighting concept. Rotate a pendant in 3D, change its size and finish, tune the light and share a priced specification.',
-    stack: ['WebGL', 'JavaScript', 'CSS'], languages: 'EN / DE / AR',
-    url: demo('luma-atelier'), source: repo('work/tree/main/luma-atelier'), image: image('luma-atelier'),
-  },
-  {
     id: 'riwaq-medical', title: 'Riwaq Medical', category: 'product', year: 2026, status: 'demo',
     summary: 'Clinic software for coordinating appointments, patient records, invoices and inventory using sample data.',
     stack: ['React', 'TypeScript', 'Vite'], languages: 'AR / EN',
@@ -147,12 +140,5 @@ export const PROJECTS = [
     stack: ['JavaScript', 'WebGL', 'WebSocket'], languages: 'EN',
     note: 'Builds on the original single-player game by Felix.',
     url: 'https://amerkallajo.github.io/saltline/', source: repo('saltline'), image: image('saltline'),
-  },
-  {
-    id: 'swarm', title: 'SWARM', category: 'automation', year: 2026, status: 'source',
-    summary: 'Local pilot that scores reviewed website audits and drafts Arabic or English emails for human review. Live sending is disabled.',
-    stack: ['TypeScript', 'PostgreSQL', 'PGlite'], languages: 'AR / EN',
-    note: 'In a test with three fictional businesses, the tool produced three drafts and contacted nobody.',
-    source: repo('swarm'), image: '/images/work/swarm.svg',
   },
 ];

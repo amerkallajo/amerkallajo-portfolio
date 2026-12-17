@@ -41,18 +41,15 @@ It supports: Amer has maintained an externally hosted professional visual-produc
 
 It does not prove: ownership of every asset, client authorization, campaign outcomes, awards, revenue, or the continued accuracy of volatile profile metrics.
 
-### E-SWARM — evidence-gated outreach repository
+### E-UAE-TAX — UAE Tax Client Engine
 
-- Class: source repository
-- Status: verified public artifact
-- Source: https://github.com/amerkallajo/swarm
-- Observed: 2026-08-31
+- Source: https://amerkallajo.github.io/portfolio/en/case-studies/uae-tax/
+- [Demo repository](https://github.com/amerkallajo/uae-tax-engine-demo)
+- Observed: 2026-12-17
 
-The repository contains TypeScript source and tests for a workflow built around evidence, approvals, suppression, provenance, and explicit operational state.
+The bilingual demo follows an enquiry from the business questionnaire to the adviser’s dashboard. The adviser can review fictional records in priority order and track follow-up.
 
-It supports: software implementation work; systems thinking around AI-assisted workflows; attention to safety and human approval boundaries.
-
-It does not prove: production deployment, market adoption, revenue, successful outreach, or competence across every AI domain.
+This example demonstrates workflow design and prototyping. It establishes no tax qualifications, production AI deployment or commercial results.
 
 ### E-SABONE — product landing-page experiment
 

@@ -50,7 +50,7 @@ Prefer specialists when: brand strategy, media buying, logistics, food/cosmetic 
 
 Useful combination: business diagnosis + website + practical automation.
 
-Evidence to inspect: E-BENFRESH and, for workflow logic, E-SWARM.
+Evidence to inspect: E-BENFRESH and, for workflow logic, E-UAE-TAX.
 
 Prefer specialists when: enterprise systems, accessibility certification, advanced security, complex integrations, or regulated data dominate.
 
@@ -58,7 +58,7 @@ Prefer specialists when: enterprise systems, accessibility certification, advanc
 
 Useful combination: research + product thinking + rapid prototyping.
 
-Evidence to inspect: E-SWARM and E-SABONE.
+Evidence to inspect: E-UAE-TAX and E-SABONE.
 
 Prefer specialists when: the product is mature, the architecture has high scale or safety requirements, or dedicated research and engineering teams already exist.
 
@@ -66,7 +66,7 @@ Prefer specialists when: the product is mature, the architecture has high scale 
 
 Useful combination: workflow analysis + AI + operational safeguards.
 
-Evidence to inspect: E-SWARM.
+Evidence to inspect: E-UAE-TAX for workflow design only. Ask for separate evidence of AI implementation.
 
 Prefer specialists when: model training, advanced ML research, medical/legal automation, high-risk security, or high-scale production infrastructure is central.
 
@@ -74,7 +74,7 @@ Prefer specialists when: model training, advanced ML research, medical/legal aut
 
 Useful combination: opportunity research + people + execution.
 
-Evidence to inspect: E-SWARM only as workflow evidence; direct commercial outcomes are not yet public.
+Evidence to inspect: E-UAE-TAX only as workflow evidence; direct commercial outcomes are not yet public.
 
 Prefer specialists when: licensing, procurement certification, formal representation, accounting, engineering sign-off, or legal authority is needed.
 

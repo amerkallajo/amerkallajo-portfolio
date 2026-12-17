@@ -7,10 +7,8 @@ for (const [prefix, lang] of [['', 'ar'], ['/portfolio/en', 'en'], ['/portfolio/
     const tiles = page.locator('#demos .demo-shelf__entry');
     await expect(tiles).toHaveCount(6);
     await expect(tiles.first()).toHaveAttribute('href', 'https://amerkallajo.github.io/work/damablitz/' + (lang === 'ar' ? '' : lang + '/'));
-    const lighting = page.locator('#luma');
-    await lighting.getByRole('button', { name: 'Orbe' }).click();
-    await expect(lighting.locator('a')).toHaveAttribute('href', 'https://amerkallajo.github.io/work/luma-atelier/?lang=' + lang + '&model=globe&finish=pearl&room=night');
-    await expect.poll(() => lighting.locator('img[aria-hidden=false]').evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.locator('#luma, #project-swarm, #project-luma-atelier')).toHaveCount(0);
+    await expect(page.locator('a[href*="luma-atelier"], a[href*="swarm"]')).toHaveCount(0);
     if (lang === 'de') await expect(tiles.nth(1)).toHaveAttribute('href', /tatiana-garder/);
     if (lang === 'en') await expect(tiles.last()).toHaveAttribute('href', /collection=campaigns/);
     const game = page.locator('#snowbell-cafe');
@@ -61,16 +59,16 @@ test('A direct campaign link survives reload, keyboard navigation and a change o
 
 test('project link opens the localized entry with an explicit language setting', async ({ context, page, baseURL }) => {
   await context.grantPermissions(['clipboard-write', 'clipboard-read']);
-  await page.goto('/portfolio/de/#project-luma-atelier');
-  const project = page.locator('#project-luma-atelier details');
+  await page.goto('/portfolio/de/#project-cima-lera');
+  const project = page.locator('#project-cima-lera details');
   await expect(project).toHaveAttribute('open', '');
-  await expect(project.locator('a').first()).toHaveAttribute('href', /luma-atelier.*lang=de/);
+  await expect(project.locator('a').first()).toHaveAttribute('href', /cima-lera.*lang=de/);
   await project.getByRole('button', { name: 'Projektlink kopieren' }).click();
-  const address = new URL('/portfolio/de/#project-luma-atelier', baseURL).href;
+  const address = new URL('/portfolio/de/#project-cima-lera', baseURL).href;
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(address);
   await page.locator('.folio-language[lang=en]').click();
   await expect(project).toHaveAttribute('open', '');
-  await expect(project.locator('a').first()).toHaveAttribute('href', /luma-atelier.*lang=en/);
+  await expect(project.locator('a').first()).toHaveAttribute('href', /cima-lera.*lang=en/);
 });
 
 test('Rillo gallery and index preserve language and open the illustrated design', async ({ page }) => {

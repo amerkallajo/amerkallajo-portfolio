@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { PROJECTS } from '../src/data/projects.js';
+import { CATEGORIES, PROJECTS } from '../src/data/projects.js';
 import { localizeProjects } from '../src/i18n/localize.js';
 import { features } from '../src/data/showcase.js';
 
@@ -39,5 +39,17 @@ test('each project has a distinct preview in each portfolio language', () => {
     const localized = versions.map(items => items.find(entry => entry.id === id));
     assert.equal(new Set(localized.map(p => p.image)).size, 3, id);
     assert.equal(new Set(localized.map(p => p.url)).size, 3, id);
+  }
+});
+
+test('the public selection starts with the garden and all filters contain projects', () => {
+  for (const lang of ['ar', 'en', 'de']) {
+    const projects = localizeProjects(lang);
+    assert.equal(projects[0].id, 'victory-garden');
+    assert.ok(projects.some(item => item.id === 'snowbell-cafe'));
+    assert.ok(!projects.some(item => ['luma-atelier', 'swarm'].includes(item.id)));
+    for (const { id } of CATEGORIES) {
+      if (id !== 'all') assert.ok(projects.some(item => item.category === id), id);
+    }
   }
 });

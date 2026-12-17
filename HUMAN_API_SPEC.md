@@ -98,7 +98,7 @@ A capability is not a job title and not an HTTP service. Its `route` is a semant
   "combination": ["research", "product-thinking", "rapid-prototyping"],
   "input": "A founder has a messy idea but no validation path.",
   "output": "Assumptions, cheapest credible test, prototype scope, and stop criteria.",
-  "evidence": ["E-SWARM", "E-SABONE"],
+  "evidence": ["E-UAE-TAX", "E-SABONE"],
   "boundary": "Mature products may need a dedicated product and engineering organization."
 }
 ```

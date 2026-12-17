@@ -1,6 +1,6 @@
 {
   "ledger_version": "0.1.0",
-  "profile_revision": "2026-08-31",
+  "profile_revision": "2026-12-17",
   "evidence": [
     {
       "id": "E-BENFRESH",
@@ -23,14 +23,14 @@
       "does_not_prove": ["Client outcomes", "Ownership of every displayed asset", "Current follower count after the observation date"]
     },
     {
-      "id": "E-SWARM",
-      "title": "SWARM public repository",
-      "class": "source_repository",
-      "status": "verified_public_artifact",
-      "url": "https://github.com/amerkallajo/swarm",
-      "observed_at": "2026-08-31",
-      "supports": ["Public TypeScript code documents evidence-gated, approval-gated outreach workflow design and tests."],
-      "does_not_prove": ["Production deployment", "Revenue", "Market adoption", "Universal AI expertise"]
+      "id": "E-UAE-TAX",
+      "title": "UAE Tax Client Engine",
+      "class": "owner_published_artifact",
+      "status": "self_published",
+      "url": "https://amerkallajo.github.io/portfolio/en/case-studies/uae-tax/",
+      "observed_at": "2026-12-17",
+      "supports": ["A bilingual form and dashboard demonstrate enquiry intake, prioritisation and follow-up with fictional records."],
+      "does_not_prove": ["Tax expertise", "Use of AI in production", "Commercial outcomes"]
     },
     {
       "id": "E-SABONE",

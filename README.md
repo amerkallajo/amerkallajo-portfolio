@@ -4,11 +4,13 @@
 
 I build multilingual websites and business software. I also design brand identities and product campaigns. The [project index](https://amerkallajo.github.io/portfolio/en/#work) lists the available languages for each demo.
 
+**[Victory Garden](https://amerkallajo.github.io/portfolio/en/case-studies/victory-garden/)** is a 3D tour of a park in Damascus. Walk through the arches or explore the fountain at night. [German](https://amerkallajo.github.io/work/victory-garden/de.html?view=night) · [Arabic](https://amerkallajo.github.io/work/victory-garden/ar.html?view=night)
+
+**[Snowbell Café](https://amerkallajo.github.io/portfolio/en/#snowbell-cafe)** is a browser game about running a café over twelve snowy nights. [German](https://amerkallajo.github.io/portfolio/de/#snowbell-cafe) · [Arabic](https://amerkallajo.github.io/#snowbell-cafe)
+
 **[Cima Lèra](https://amerkallajo.github.io/portfolio/en/case-studies/cima-lera/)** is an independent hospitality project. On the [hotel website](https://amerkallajo.github.io/work/cima-lera/?lang=en) guests can compare illustrated suite layouts, choose a walk, and save, share or export an itemised stay plan. Hotel inventory and rates are illustrative. No reservations or payments are processed. [Deutsch](https://amerkallajo.github.io/work/cima-lera/?lang=de) · [العربية](https://amerkallajo.github.io/work/cima-lera/?lang=ar)
 
 **[Rillo](https://amerkallajo.github.io/portfolio/en/product/?collection=campaigns#rillo)** is an independent citrus soda concept. Compare the packaging, poster and brand kit, switch flavours or download the vector wordmark. [German](https://amerkallajo.github.io/portfolio/de/product/?collection=campaigns#rillo) · [Arabic](https://amerkallajo.github.io/product/?collection=campaigns#rillo)
-
-**[Luma Atelier](https://amerkallajo.github.io/work/luma-atelier/?lang=en)** lets you design a pendant in 3D, change the room lighting and share or print the specification. This independent concept uses sample prices. Try it in [German](https://amerkallajo.github.io/work/luma-atelier/?lang=de) or [Arabic](https://amerkallajo.github.io/work/luma-atelier/?lang=ar).
 
 | [Afandi Group](https://amerkallajo.github.io/portfolio/en/case-studies/afandi-group/) | [Sabone](https://amerkallajo.github.io/work/sabone/?lang=en) | [Riwaq Medical](https://amerkallajo.github.io/work/riwaq-medical/?lang=en) |
 | --- | --- | --- |

@@ -3,7 +3,6 @@ import { localizeProjects } from '../../i18n/localize.js';
 import { useLang } from '../../i18n/useLang.js';
 import { features } from '../../data/showcase.js';
 import SnowbellCafe from './SnowbellCafe.jsx';
-import LightingStudy from './LightingStudy.jsx';
 import { PROFILE } from '../../data/humanApi.js';
 import './Showroom.css';
 
@@ -85,7 +84,6 @@ export function DemoShelf() {
         </p>
       </div>
       <SnowbellCafe lang={lang} project={projects.find(p => p.id === 'snowbell-cafe')} />
-      <LightingStudy lang={lang} />
       <div className="demo-shelf__grid">
         {features[lang].map(id => {
           const note = examples[id];

@@ -1,7 +1,7 @@
 {
   "$schema": "/human-api.schema.json",
   "spec_version": "0.1.0",
-  "profile_revision": "2026-08-31",
+  "profile_revision": "2026-12-17",
   "id": "human-api:0001",
   "status": "experimental",
   "identity": {
@@ -30,7 +30,7 @@
       "combination": ["business-diagnosis", "web", "practical-automation"],
       "input": "A small business with digital friction, weak positioning, or a manual customer journey.",
       "output": "A prioritized modernization plan and a shippable first improvement.",
-      "evidence": ["E-BENFRESH", "E-SWARM"],
+      "evidence": ["E-BENFRESH", "E-UAE-TAX"],
       "boundary": "Not a substitute for enterprise architecture, regulated advice, or a large specialist delivery team."
     },
     {
@@ -39,7 +39,7 @@
       "combination": ["research", "product-thinking", "rapid-prototyping"],
       "input": "A founder has a messy idea but no clean specification or validation path.",
       "output": "Assumptions, cheapest credible test, prototype scope, and explicit stop criteria.",
-      "evidence": ["E-SWARM", "E-SABONE"],
+      "evidence": ["E-UAE-TAX", "E-SABONE"],
       "boundary": "A strong fit for discovery and first proof; mature products may need a dedicated product and engineering organization."
     },
     {
@@ -48,7 +48,7 @@
       "combination": ["workflow-analysis", "ai", "operational-safeguards"],
       "input": "A repetitive research, lead, content, or coordination workflow.",
       "output": "A bounded workflow showing what to automate, what to keep human, and how to fail safely.",
-      "evidence": ["E-SWARM"],
+      "evidence": ["E-UAE-TAX"],
       "boundary": "No claim of universal AI expertise; high-risk systems require security, legal, and domain specialists."
     },
     {
@@ -57,7 +57,7 @@
       "combination": ["opportunity-research", "people", "execution"],
       "input": "A fragmented commercial opportunity with suppliers, buyers, requirements, or missing partners.",
       "output": "A fact-checked opportunity map, eligibility questions, roles, and next actions.",
-      "evidence": ["E-SWARM"],
+      "evidence": ["E-UAE-TAX"],
       "boundary": "Coordination is not legal, financial, engineering, or procurement certification."
     }
   ],

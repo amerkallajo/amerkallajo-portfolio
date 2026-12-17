@@ -35,7 +35,12 @@ export function localizeEvidence(lang) {
   if (lang === 'en') return EVIDENCE;
   return EVIDENCE.map((item) => {
     const [type, status, title, description, alt] = dictionaries[lang].evidence[item.id];
-    return { ...item, type, status, title, description, alt };
+    const translated = { ...item, type, status, title, description, alt };
+    if (item.id === 'E-UAE-TAX') {
+      translated.href = item.href.replace('/portfolio/en/', lang === 'ar' ? '/' : '/portfolio/de/');
+      translated.image = item.image.replace('.webp', '-' + lang + '.webp');
+    }
+    return translated;
   });
 }
 

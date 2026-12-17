@@ -23,7 +23,7 @@ export const CAPABILITY_ROUTES = [
     combination: 'Business diagnosis + website + practical automation',
     input: 'A small business with digital friction, weak positioning, or a manual customer journey.',
     output: 'A prioritized modernization plan and a shippable first improvement.',
-    evidence: ['E-BENFRESH', 'E-SWARM'],
+    evidence: ['E-BENFRESH', 'E-UAE-TAX'],
     boundary: 'Not a substitute for enterprise architecture, regulated advice, or a large specialist delivery team.',
   },
   {
@@ -31,7 +31,7 @@ export const CAPABILITY_ROUTES = [
     combination: 'Research + product thinking + rapid prototyping',
     input: 'A founder has a messy idea but no clean specification or validation path.',
     output: 'Assumptions, cheapest credible test, prototype scope, and explicit stop criteria.',
-    evidence: ['E-SWARM', 'E-SABONE'],
+    evidence: ['E-UAE-TAX', 'E-SABONE'],
     boundary: 'A strong fit for discovery and first proof; mature products may need a dedicated product and engineering organization.',
   },
   {
@@ -39,7 +39,7 @@ export const CAPABILITY_ROUTES = [
     combination: 'Workflow analysis + AI + operational safeguards',
     input: 'A repetitive research, lead, content, or coordination workflow.',
     output: 'A bounded workflow showing what to automate, what to keep human, and how to fail safely.',
-    evidence: ['E-SWARM'],
+    evidence: ['E-UAE-TAX'],
     boundary: 'No claim of universal AI expertise; high-risk systems require security, legal, and domain specialists.',
   },
   {
@@ -47,7 +47,7 @@ export const CAPABILITY_ROUTES = [
     combination: 'Opportunity research + people + execution',
     input: 'A fragmented commercial opportunity with suppliers, buyers, requirements, or missing partners.',
     output: 'A fact-checked opportunity map, eligibility questions, roles, and next actions.',
-    evidence: ['E-SWARM'],
+    evidence: ['E-UAE-TAX'],
     boundary: 'Coordination is not legal, financial, engineering, or procurement certification.',
   },
 ];
@@ -76,15 +76,15 @@ export const EVIDENCE = [
     alt: 'Selected commercial photography work from Amer Kallajo’s public portfolio',
   },
   {
-    id: 'E-SWARM',
-    type: 'PUBLIC REPOSITORY',
-    status: 'code and tests inspectable',
-    title: 'SWARM: evidence-gated outreach system',
+    id: 'E-UAE-TAX',
+    type: 'INTERACTIVE DEMO',
+    status: 'fictional records',
+    title: 'Client intake for accounting firms',
     description:
-      'A TypeScript repository with tested state transitions, provenance, suppression, approvals, security controls, and explicit claims about what is not yet operational.',
-    href: 'https://github.com/amerkallajo/swarm',
-    image: '/human-api-badge.svg',
-    alt: 'Human API card reading proof before adjectives',
+      'A business fills in a questionnaire. An adviser can then review enquiries by priority and follow up on individual cases. The demo uses fictional records.',
+    href: 'https://amerkallajo.github.io/portfolio/en/case-studies/uae-tax/',
+    image: '/images/studio/uae-tax.webp',
+    alt: 'Client enquiries in an accounting firm dashboard',
   },
   {
     id: 'E-SABONE',

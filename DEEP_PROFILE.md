@@ -63,7 +63,7 @@ This is not evidence of a measured cognitive score. It is an inference from repe
 
 ### Systems thinking
 
-The strongest public software evidence, SWARM, emphasizes states, gates, provenance, approvals, suppression, and failure boundaries. That suggests comfort with actor/incentive/dependency thinking rather than isolated feature building.
+The UAE Tax Client Engine connects a business questionnaire to an adviser dashboard. The demo shows how one set of answers informs the next person’s work.
 
 The limitation is external validity: one source repository does not establish mature systems engineering across domains or at scale.
 
@@ -91,7 +91,7 @@ The professional relevance is bounded: it suggests persistence under disruption.
 |---|---|---|
 | Visual production + product presentation | Cherrydeck external profile; portfolio artifacts | moderate |
 | Small-business web delivery | live BenFresh attribution; public site portfolio | moderate |
-| Evidence-gated AI workflow design | SWARM source and tests | moderate for prototype/workflow work; low for scaled production |
+| Business workflow design | UAE Tax Client Engine demo | moderate for prototyping, limited for scaled production |
 | Rapid interface prototyping | Sabone and other public repositories | moderate |
 | Commercial opportunity coordination | documented operating interest and workflow patterns | low until outcomes or references are public |
 | Regulated, enterprise, or deep specialist delivery | no sufficient public evidence | unsupported |
