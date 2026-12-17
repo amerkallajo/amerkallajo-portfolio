@@ -32,6 +32,7 @@ for (const [prefix, lang] of [['', 'ar'], ['/portfolio/en', 'en'], ['/portfolio/
       await expect(page.locator('.preview img')).toHaveAttribute('src', base + '-mobile.webp');
       await expect.poll(() => page.locator('.preview img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
       const target = id === 'victory-garden' ? '/victory-garden/' + lang + '.html?view=night'
+        : id === 'cima-lera' ? 'https://amerkallajo.github.io/work/cima-lera/?lang=' + lang
         : lang === 'de' ? '/portfolio/de/preview/' + id + '/' : '?lang=' + lang;
       const link = await page.locator('.preview a').getAttribute('href');
       expect(link.endsWith(target)).toBeTruthy();
@@ -136,7 +137,8 @@ test('Cima Lèra keeps the selected language across the project index, demo and 
     await expect(feature).toHaveAttribute('href', prefix + '/case-studies/cima-lera/');
     await feature.click();
     await expect(page.locator('.preview a')).toHaveAttribute('href', url);
-    await expect(page.locator('.case-inquiry')).toHaveAttribute('href', /Cima%20L%C3%A8ra$/);
+    const subject = { en: 'Discuss a similar project — Cima Lèra', de: 'Ähnliches Projekt anfragen — Cima Lèra', ar: 'ناقش مشروعًا مشابهًا — تشيما ليرا' };
+    await expect(page.locator('.case-inquiry')).toHaveAttribute('href', 'mailto:amerkallajo123@gmail.com?subject=' + encodeURIComponent(subject[lang]));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
 });
