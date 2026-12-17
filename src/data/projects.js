@@ -7,6 +7,7 @@ const image = (slug) => `/images/work/${slug}.webp`;
 export const CATEGORIES = [
   { id: 'all' },
   { id: 'client' },
+  { id: 'design' },
   { id: 'product' },
   { id: 'dashboard' },
   { id: 'game' },
@@ -67,6 +68,12 @@ export const PROJECTS = [
     summary: 'Product site and conversation demo for following up real-estate enquiries over chat.',
     stack: ['React', 'TypeScript', 'Vite'], languages: 'AR',
     url: demo('raseen-flow'), image: image('raseen-flow'),
+  },
+  {
+    id: 'rillo', title: 'Rillo citrus soda', category: 'design', year: 2026, status: 'demo',
+    summary: 'An independent beverage identity concept. Compare three flavours across packaging, launch posters and colour palettes. Save the artwork as a PNG or the wordmark as an SVG.',
+    stack: ['SVG', 'Canvas', 'JavaScript'], languages: 'EN / DE / AR',
+    url: demo('rillo'), source: repo('work/tree/main/rillo'), image: image('rillo-pack'),
   },
   {
     id: 'luma-atelier', title: 'Luma Atelier', category: 'product', year: 2026, status: 'demo',

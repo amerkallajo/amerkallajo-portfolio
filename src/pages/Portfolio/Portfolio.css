@@ -461,3 +461,6 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
   .scene-title i { width: 18px; }
   html[lang=ar] .folio-hero__actions .folio-button { font-size: .76rem; padding-inline: .5rem; }
 }
+
+.folio-photography__copy .rillo-link { max-inline-size: 100%; white-space: normal; }
+.rillo-link img { flex: none; border-radius: 9px; }

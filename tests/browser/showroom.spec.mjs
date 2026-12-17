@@ -69,3 +69,22 @@ test('project link opens the localized entry with an explicit language setting',
   await expect(project).toHaveAttribute('open', '');
   await expect(project.locator('a').first()).toHaveAttribute('href', /luma-atelier.*lang=en/);
 });
+
+test('Rillo gallery and index preserve language and open the illustrated design', async ({ page }) => {
+  for (const [prefix, lang, width] of [['', 'ar', 390], ['/portfolio/de', 'de', 320], ['/portfolio/en', 'en', 1440]]) {
+    await page.setViewportSize({ width, height: 844 });
+    const destination = 'https://amerkallajo.github.io/work/rillo/?lang=' + lang;
+    await page.goto(prefix + '/#project-rillo');
+    await expect(page.locator('#project-rillo details')).toHaveAttribute('open', '');
+    await expect(page.locator('#project-rillo a').first()).toHaveAttribute('href', destination);
+    await expect(page.locator('.rillo-link')).toHaveAttribute('href', destination);
+    await page.goto(prefix + '/product/?collection=campaigns#rillo');
+    const strip = page.locator('#rillo');
+    await expect(strip).toBeInViewport({ ratio: 0.9 });
+    await expect(strip.locator('a')).toHaveCount(3);
+    await expect(strip.locator('a').nth(1)).toHaveAttribute('href', destination + '&fruit=lime&view=poster');
+    await expect(strip.locator('img').nth(1)).toHaveAttribute('src', '/images/work/rillo-poster-' + lang + '.webp');
+    await expect.poll(() => strip.locator('img').evaluateAll(images => images.every(img => img.naturalWidth))).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});

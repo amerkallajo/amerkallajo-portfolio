@@ -22,7 +22,7 @@ export default {
   work: {
     title: 'Projektübersicht', intro: 'Nach Branche, Projektname oder Technologie suchen. Zu jedem Projekt finden Sie die verfügbaren Sprachen und einen direkten Link.',
     filter: 'Projekte filtern', shown: count => `${count} Projekte angezeigt`,
-    categories: { all: 'Alle', client: 'Unternehmenswebsites', product: 'Produkte & Plattformen', dashboard: 'Dashboards & Tools', game: 'Spiele', automation: 'KI & Automatisierung' },
+    categories: { all: 'Alle', client: 'Unternehmenswebsites', design: 'Markendesign', product: 'Produkte & Plattformen', dashboard: 'Dashboards & Tools', game: 'Spiele', automation: 'KI & Automatisierung' },
     status: { live: 'Live', demo: 'Live-Demo', private: 'Nicht gehostet', native: 'Desktop', source: 'Open Source' },
     open: 'Projekt öffnen', viewCode: 'Quellcode ansehen', site: 'Öffentliche Website', code: 'Quellcode', photos: 'Produktfotografie und Grafikdesign', photosLink: count => `${count} Bilder ansehen →`, arrow: '↗', separator: ', ',
   },
@@ -39,6 +39,7 @@ export default {
   photos: { title: 'Produktfotografie & Grafikdesign', description: 'Visuelle Geschichten durch präzise Fotografie und ausdrucksstarke Gestaltungskonzepte. Die Arbeiten wurden vom Inhaber veröffentlicht, sofern ein Nachweis nichts anderes angibt.', view: 'Ansehen', empty: 'Hier erscheinen Galeriebilder', close: 'Schließen', previous: 'Vorheriges Bild', next: 'Nächstes Bild', image: 'Galeriebild', item: item => ({ ...item, title: item.title.replace('Product Showcase', 'Produktaufnahme').replace('Perfume Collection', 'Parfümkollektion').replace('Sphinx Cat Feeder', 'Sphinx Katzenfutterautomat'), description: photoDescriptions[item.description] ?? item.description }) },
   languages: { AR: 'Arabisch', EN: 'Englisch', DE: 'Deutsch', RU: 'Russisch' },
   projects: {
+    rillo: ['Rillo Zitruslimonade', 'Freies Markenkonzept für drei Limonadensorten. Verpackungen, Plakate und Farbpaletten vergleichen, Motive als PNG und die Wortmarke als SVG speichern.'],
     'luma-atelier': ['Luma Atelier', 'Konzept für einen Leuchtenkonfigurator. Die Pendelleuchte in 3D drehen, Maße, Oberfläche und Licht einstellen und ein Datenblatt mit Preis teilen.'],
     'snowbell-cafe': ['Snowbell Café', 'Browserspiel in einem verschneiten Dorf. Über zwölf Abende Gäste bewirten, neun Gerichte zubereiten und das Café ausbauen. Auf dem Smartphone im Querformat spielen.'],
     'afandi-group': ['Afandi Group', 'Zweisprachige Website für eine Architektur- und Immobiliengruppe in Damaskus. Ein Torbogen rahmt die vier Projekte in der Demo ein.'],

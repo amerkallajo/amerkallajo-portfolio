@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import Rillo from './Rillo.jsx';
 import GalleryGrid from '../../components/GalleryGrid/GalleryGrid';
 import Lightbox from '../../components/Lightbox/Lightbox';
 import { useLang } from '../../i18n/useLang.js';
@@ -105,6 +106,7 @@ function ProductPage() {
               </div>
             </div>
           </div>
+          {!compact && ['all', 'food', 'campaigns'].includes(filter) && <Rillo />}
           <GalleryGrid items={items} compact={compact} onItemClick={(index, opener) => {
             setOpener(opener);
             syncAddress(filter, items[index].id);

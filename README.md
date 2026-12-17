@@ -4,6 +4,8 @@
 
 I build multilingual websites and business software. I also design brand identities and product campaigns. The [project index](https://amerkallajo.github.io/portfolio/en/#work) lists the available languages for each demo.
 
+**[Rillo](https://amerkallajo.github.io/portfolio/en/product/?collection=campaigns#rillo)** is an independent citrus soda concept. Compare the packaging, poster and brand kit, switch flavours or download the vector wordmark. [German](https://amerkallajo.github.io/portfolio/de/product/?collection=campaigns#rillo) · [Arabic](https://amerkallajo.github.io/product/?collection=campaigns#rillo)
+
 **[Luma Atelier](https://amerkallajo.github.io/work/luma-atelier/?lang=en)** lets you design a pendant in 3D, change the room lighting and share or print the specification. This independent concept uses sample prices. Try it in [German](https://amerkallajo.github.io/work/luma-atelier/?lang=de) or [Arabic](https://amerkallajo.github.io/work/luma-atelier/?lang=ar).
 
 | [Afandi Group](https://amerkallajo.github.io/portfolio/en/case-studies/afandi-group/) | [Sabone](https://amerkallajo.github.io/work/sabone/?lang=en) | [Riwaq Medical](https://amerkallajo.github.io/work/riwaq-medical/?lang=en) |

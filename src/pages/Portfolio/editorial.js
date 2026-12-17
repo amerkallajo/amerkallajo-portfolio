@@ -22,7 +22,7 @@ export const editorial = {
     photosLabel: 'Image-making',
     photosTitle: 'Product imagery',
     photosIntro: 'Product photography, packaging mockups and campaign artwork for food, beauty and consumer brands.',
-    photosLink: 'Explore the gallery',
+    brandLink: 'Explore the Rillo identity', photosLink: 'Explore the gallery',
     capabilitiesTitle: ['What I can', 'build with you'],
     capabilitiesIntro: 'Bring me a product to launch, a workflow to improve, or an idea you need to test.',
     capabilities: [
@@ -69,7 +69,7 @@ export const editorial = {
     links: ['Arbeiten', 'Projekte', 'Leistungen', 'Über mich'], menu: 'Menü', close: 'Schließen',
     selectedTitle: ['Ausgewählte', 'Arbeiten'], selectedIntro: 'Erfahren Sie mehr über die Aufgabe, vergleichen Sie Ansichten und testen Sie die Projekte.',
     caseStudy: 'Fallstudie ansehen', demo: 'Demo öffnen', live: 'Live-Website besuchen', source: 'Quellcode ansehen', all: 'Alle Projekte',
-    photosLabel: 'Visuelle Produktion', photosTitle: 'Produktbilder', photosIntro: 'Produktfotografie, Verpackungsentwürfe und Kampagnenmotive für Lebensmittel, Kosmetik und Konsumgüter.', photosLink: 'Galerie ansehen',
+    photosLabel: 'Visuelle Produktion', photosTitle: 'Produktbilder', photosIntro: 'Produktfotografie, Verpackungsentwürfe und Kampagnenmotive für Lebensmittel, Kosmetik und Konsumgüter.', brandLink: 'Rillo entdecken', photosLink: 'Galerie ansehen',
     capabilitiesTitle: ['Was wir gemeinsam', 'entwickeln können'], capabilitiesIntro: 'Ob Produktlaunch, Workflow-Optimierung oder eine Idee, die Sie testen möchten – sprechen wir darüber.',
     capabilities: [
       ['Websites & digitale Produkte', 'Konzeption und Entwicklung öffentlicher Websites, interner Dashboards und interaktiver Prototypen. Responsive Layouts, Mehrsprachigkeit und nutzerorientierte Funktionen werden von Anfang an berücksichtigt.', 'Afandi Group ansehen'],
@@ -109,7 +109,7 @@ export const editorial = {
     photosLabel: 'إنتاج بصري',
     photosTitle: 'تصوير المنتجات',
     photosIntro: 'تصوير منتجات ونماذج تغليف وتصاميم حملات إعلانية لعلامات تجارية في مجالات الأغذية والعناية والمنتجات اليومية.',
-    photosLink: 'تصفّح معرض الصور',
+    brandLink: 'استكشف هوية ريلّو', photosLink: 'تصفّح معرض الصور',
     capabilitiesTitle: ['ما يمكننا', 'بناؤه معًا'],
     capabilitiesIntro: 'لنتحدث عن منتج تريد إطلاقه، أو سير عمل تريد تحسينه، أو فكرة تريد اختبارها.',
     capabilities: [

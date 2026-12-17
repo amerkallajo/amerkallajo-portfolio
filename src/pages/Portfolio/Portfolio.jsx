@@ -218,7 +218,7 @@ function SelectedWork() {
 }
 
 function Photography() {
-  const { copy, photos: gallery } = useEditorial();
+  const { copy, photos: gallery, lang } = useEditorial();
   return (
     <section className="folio-photography" aria-labelledby="photography-title">
       <div className="folio-frame folio-photography__inner">
@@ -227,6 +227,10 @@ function Photography() {
           <h2 id="photography-title" className="folio-display">{copy.photosTitle}</h2>
           <p>{copy.photosIntro}</p>
           <Link className="folio-button folio-button--outline" to={gallery}>{copy.photosLink}<Arrow direction="inline" /></Link>
+          <a className="folio-inline rillo-link" href={'https://amerkallajo.github.io/work/rillo/?lang=' + lang}>
+            <img src="/images/work/rillo-pack.webp" width="50" height="50" loading="lazy" alt="" />
+            {copy.brandLink} <Arrow />
+          </a>
         </div>
         <Link to={gallery} data-scroll className="folio-photography__plates" aria-label={copy.photosLink} tabIndex={-1} aria-hidden="true">
           {photos.map((id) => <img key={id} src={`/images/portfolio/${id}.webp`} alt="" loading="lazy" decoding="async" width="420" height="580" />)}

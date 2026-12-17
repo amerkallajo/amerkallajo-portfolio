@@ -7,7 +7,7 @@ export const features = {
 };
 
 const queryLanguage = new Set([
-  'luma-atelier', 'afandi-group', 'snowbell-cafe', 'easy-food',
+  'rillo', 'luma-atelier', 'afandi-group', 'snowbell-cafe', 'easy-food',
   'riwaq-medical', 'sabone', 'freela-admin', 'taxi-fuel',
 ]);
 const arabicPreview = new Set([
