@@ -1,0 +1,46 @@
+@font-face { font-family: Cairo; src: url(education-cairo.woff2); font-weight: 700 900; font-display: swap }
+@font-face { font-family: Cairo; src: url(education-cairo-medium.woff2); font-weight: 400 600; font-display: swap }
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure { margin: 0 }
+body { color: var(--ink); background: var(--paper); font: 500 1.08rem/1.53 Cairo, Arial, sans-serif }
+a, button { display: inline-flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; font: inherit; cursor: pointer; min-height: 44px }
+button { border: 0; background: none; padding: 0 }
+button, .cta, .logo { font-weight: 700 }
+a:hover, button:hover { text-decoration: underline; text-underline-offset: .22em }
+:focus-visible { outline: 3px solid #228be6; outline-offset: 4px }
+header, .hero { display: flex; align-items: center; justify-content: space-between }
+header { gap: 1rem; min-height: 78px; padding: 12px 6vw; font-size: 1rem }
+nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.65rem }
+.cta { padding: .8rem 1.45rem; color: var(--paper); background: var(--ink); border-radius: var(--radius, 8px); font-size: 1rem; gap: 1rem }
+.cta:hover { text-decoration: none; filter: brightness(1.13) }
+h1, h2 { font-size: clamp(2.4rem,4.6vw,5.4rem); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere }
+h2 { font-size: clamp(1.85rem,3vw,3rem) }
+h1 + p, h2 + p { margin-top: 1.3rem; max-width: 46ch; text-wrap: pretty }
+.actions { margin-top: 1.75rem }
+.caption { color: var(--gold); margin-bottom: 1rem; font-size: .94rem; font-weight: 700; text-transform: uppercase; letter-spacing: .095em }
+.logo { display: flex; flex-direction: column; font-size: 1.42rem; line-height: 1.14; letter-spacing: -.03em }
+.logo small { letter-spacing: .13em; text-transform: uppercase; font-size: .63rem; margin-top: .25rem }
+.block { padding: clamp(3rem,7vw,7.5rem) 6vw }
+.block h2 { margin-bottom: 1.4rem }
+details { border-bottom: 1px solid; padding: .55rem 0 }
+summary { cursor: pointer; padding: .5rem 0; font-weight: 700 }
+details p { padding-bottom: .8rem }
+[hidden] { display: none !important }
+@media (max-width: 960px) {
+  nav { display: none }
+}
+@media (max-width: 780px) {
+  .hero { flex-direction: column; gap: 2rem }
+  .hero h1 { font-size: clamp(2.4rem,9vw,4rem) }
+  body { font-size: 1rem }
+  .cta { padding: .73rem 1.1rem }
+  header { gap: .5rem }
+  header .cta { font-size: .9rem; padding: .6rem .9rem }
+  .logo { font-size: 1.26rem }
+  .logo small { font-size: .57rem }
+  .actions { gap: .75rem 1.25rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .cta { transition: filter .2s }
+}

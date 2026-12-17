@@ -1,0 +1,46 @@
+body {
+  --bg: #071326;
+  --text: #fcf8ee;
+  --focus: #f7bd4b;
+  --line: #ffffff4a;
+  --accent: linear-gradient(110deg, #d5ae4b, #ffedb4 60%, #edc866);
+  --ink: #051122;
+  background: radial-gradient(ellipse at 48% 42%, #25303a, transparent 37%), linear-gradient(#08142a, #040f1c);
+  min-height: 100vh;
+  padding-inline: 4%;
+}
+header { border-bottom: 1px solid #ffffff26; min-height: 76px }
+.brand { font-size: 1.15rem }
+small { color: #efcf83; display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .15em; font-weight: 650 }
+.brand small { font-size: .56rem; margin-top: .5em }
+.primary { border-radius: 7px; box-shadow: 0 .45rem 1.8rem #debc6440 }
+main { width: min(97%, 1390px); margin: auto; min-height: calc(100svh - 76px); display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 4%; padding: 5vh 0 7vh }
+h1 { font: 400 min(7.7vw, 7.6rem)/1 Georgia, serif; letter-spacing: -.06em; margin: .22em 0; text-shadow: 0 2px 32px #ffbf6238 }
+h1::after { content: ''; display: block; height: 1px; background: linear-gradient(90deg, #dbb55f, transparent); width: 50%; margin-block: .4em .25em }
+p { max-width: 41ch; line-height: 1.75; color: #dce1e8; font-size: clamp(1rem, 1.35vw, 1.28rem); margin-block: 1.6rem }
+.actions [data-next] { border-radius: 7px; border: 1px solid var(--line) }
+.actions [data-next]:hover, .bar button:hover { background: #ffffff17 }
+.gallery { width: min(100%, 74vh); justify-self: center }
+.arch { display: block; position: relative; width: 100%; aspect-ratio: .95; overflow: hidden; border-radius: 52% 52% 0 0; border: 1px solid #d6b86a88; padding: 1.5% }
+.arch img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover }
+.arch span { position: absolute; inset: auto 1.5% 1.5%; text-align: start; padding: 18% 7% 9%; font-size: clamp(1.12rem, 1.7vw, 1.6rem); font-weight: 650; background: linear-gradient(transparent, #031020ef) }
+.arch span::after { content: "→"; float: right; transform: rotate(-45deg); font-weight: 400 }
+.gallery .bar { position: relative; width: fit-content; margin: -22px auto 0; padding: 0 12px; background: var(--bg); color: #f5d894; font: 14px/1.5 monospace; letter-spacing: .1em }
+.gallery .bar button { border-radius: 50%; width: 44px; height: 44px; border: 1px solid #d6b86a66; font-size: 20px }
+dialog img { display: block; width: 100%; max-height: 41vh; object-fit: cover; border-radius: 6px }
+dialog p { max-width: none; font-size: 1rem }
+@media (max-width: 850px) {
+  main { display: flex; flex-direction: column; gap: 1.5rem; text-align: center; width: 100%; padding-top: 1.45rem }
+  .gallery { width: min(100%, 480px) }
+  h1 { font-size: min(11vw, 4.5rem) }
+  h1::after { margin: .46em auto; background: linear-gradient(90deg, transparent, #dbb55f, transparent) }
+  .arch { aspect-ratio: 1.23 }
+  p { margin: .85rem auto 1.15rem; line-height: 1.55; font-size: .96rem }
+  .actions { justify-content: center; gap: .6rem }
+  header { min-height: 68px }
+  .brand { gap: .35rem; font-size: 1rem }
+  .brand img { width: 36px; height: 36px }
+  .brand small { font-size: .46rem }
+  .actions button, .primary { padding: .6rem .8rem; font-size: .8rem }
+}
+@media (max-width: 355px) { .brand small { display:none } .actions button, .primary { padding-inline:.55rem } }

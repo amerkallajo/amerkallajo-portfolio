@@ -23,6 +23,7 @@ export default {
     stamp: 'A HUMAN IS NOT A JOB TITLE',
   },
   work: {
+    original: 'Original', preview: 'Open preview',
     title: 'Project index',
     intro: 'Search by project, industry or technology. Open a project to see its languages, tools and a link to the demo or code.',
     filter: 'Filter projects', shown: (count) => `${count} projects shown`,

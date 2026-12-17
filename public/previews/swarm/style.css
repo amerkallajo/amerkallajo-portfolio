@@ -1,0 +1,63 @@
+@font-face { font-family: Cairo; src: url(../education-cairo.woff2); font-display: swap }
+* { box-sizing: border-box }
+body { margin: 0; background: radial-gradient(ellipse at 82% 10%,#134942,transparent 52%),#061e1e; color: #f4fff8; font: 16px/1.5 system-ui,sans-serif; --lime: #d3fa87; --mint: #95ecd9; --edge: #2a524e; --muted: #bad1c9 }
+body:lang(ar) { font-family: Cairo,sans-serif }
+main { width: min(1120px,90%); margin: auto; padding-block-end: 4rem }
+header,header strong,header span,.row { display: flex; align-items: center; gap: .65rem }
+header,.row { justify-content: space-between }
+header { height: 78px; border-bottom: 1px solid var(--edge) }
+header strong { font: 900 22px system-ui; letter-spacing: .07em }
+header i { width: 23px; height: 19px; border-inline: 9px solid var(--lime); transform: skew(-29deg); margin: 4px }
+header span { color: var(--mint); font-size: .88rem }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(24px,4vw,48px) 32px }
+.waves { position: absolute; z-index: -1; inset-inline-end: -4%; top: 0; width: 49%; height: 100%; color: var(--lime); opacity: .62; mask-image: linear-gradient(90deg, transparent,#000 40%) }
+:dir(rtl) .waves { transform: scaleX(-1) }
+b { color: var(--mint); font-size: .8rem; text-transform: uppercase; letter-spacing: .11em }
+h1,h2,p { margin: 0 }
+h1 { font-size: clamp(2.4rem,5.2vw,4.7rem); letter-spacing: -.055em; line-height: 1.14; margin-block: 4px 12px }
+h2 { font-size: clamp(1.25rem,2.1vw,1.7rem); letter-spacing: -.035em }
+:lang(ar):is(h1,h2,b) { letter-spacing: normal; line-height: 1.45 }
+p { color: var(--muted); font-size: clamp(.95rem,1.4vw,1.12rem) }
+.hero p { width: 55% }
+.results,form { border-radius: 22px; background: #0f302fdb; border: 1px solid var(--edge); overflow: hidden }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; background: transparent }
+button:focus-visible,input:focus-visible { outline: 3px solid white; outline-offset: -4px }
+.stages { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--edge) }
+.stages button { position: relative; background: #0b2728; padding: 18px 8%; text-align: start; font-size: clamp(.91rem,1.55vw,1.18rem); transition: background .2s }
+.stages button:hover { background: #194039 }
+.stages button[aria-pressed=true] { color: #10332a; background: var(--lime) }
+.stages strong { display: block; font-size: clamp(3rem,5vw,4.6rem); font-family: system-ui; color: var(--lime); line-height: 1.2 }
+.stages button[aria-pressed=true] strong { color: inherit }
+.stages svg { position: absolute; top: 20px; inset-inline-end: 8%; opacity: .55 }
+.stages button[aria-pressed=true] svg { transform: rotate(180deg); opacity: 1 }
+#note { padding: 20px 3%; font-size: .97rem; color: #def6ed; min-height: 88px; display: flex; align-items: center }
+form { display: grid; grid-template-columns: 1fr 1.15fr; margin-top: 20px; padding: 2.5% 3%; gap: 6%; background: #0b2728 }
+button[type=reset] { color: var(--mint); padding: 10px 0; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px }
+input { accent-color: var(--lime); width: 100%; cursor: pointer; min-height: 24px; margin: 0 }
+label { margin-top: .75rem; font-size: .93rem }
+output,.summary strong { font-weight: 750; color: var(--lime) }
+.summary { display:grid; grid-template-columns: 33% 1fr; gap: 6%; align-items: center }
+.gauge { display: grid; place-content: center; aspect-ratio: 1; background: radial-gradient(closest-side,#0b2728 85%,transparent 86%),conic-gradient(var(--lime) var(--score),#25534a 0); border-radius: 50%; text-align: center }
+.gauge strong { font: 750 clamp(2rem,4vw,3rem)/1.2 system-ui }
+.summary .row { padding: 7px 0; border-bottom: 1px solid var(--edge); font-size: .92rem }
+small { color: var(--muted); display: block; margin-top: .5rem; font-size: .84rem }
+.gauge small { margin: 0 }
+@media(max-width:850px) {
+  form { grid-template-columns: 1fr; gap: 24px; padding: 5% }
+  .hero p { width: 70% }
+  .waves { inset-inline-end: -18%; opacity: .45 }
+}
+@media(max-width:580px) {
+  header { height: 66px }
+  header strong { font-size: 17px }
+  header span { font-size: .75rem; gap: 4px }
+  .hero p { width: 100% }
+  .waves { top: -56px; width: 54% }
+  .stages button { padding: 14px 10%; font-size: .82rem; display: flex; flex-direction: column; overflow-wrap: anywhere }
+  .stages strong { font-size: 2.5rem }
+  .stages svg { width: 17px }
+  #note { padding: 16px; min-height: 130px; font-size: .91rem }
+  .summary { gap: 5% }
+  .summary .row { font-size: .85rem }
+  .gauge strong { font-size: 1.7rem }
+}

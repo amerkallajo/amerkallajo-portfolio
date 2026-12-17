@@ -107,7 +107,7 @@ function ProjectRow({ project, index, t, open }) {
         <div className="folio-archive__detail">
           {project.image && <img src={project.image} alt="" loading="lazy" decoding="async" width="360" height="225" />}
           <div>
-            <p className="folio-label">{project.year} · {t.status[project.status]} · <bdi>{project.languages}</bdi></p>
+            <p className="folio-label">{project.year} · {t.status[project.status]} · {project.preview && t.original} <bdi>{project.languages}</bdi></p>
             <p>{project.summary}</p>
             {project.note && <p className="folio-archive__note">{project.note}</p>}
             <ul className="folio-archive__stack">
@@ -115,7 +115,7 @@ function ProjectRow({ project, index, t, open }) {
             </ul>
             {(primary || project.domain) && (
               <div className="folio-archive__links">
-                {primary && <ProjectLink href={primary}>{project.url ? t.open : t.viewCode}</ProjectLink>}
+                {primary && <ProjectLink href={primary}>{project.preview ? t.preview : project.url ? t.open : t.viewCode}</ProjectLink>}
                 {project.domain && <ProjectLink href={project.domain}>{project.domainLabel ?? t.site}</ProjectLink>}
                 {project.url && project.source && <ProjectLink href={project.source}>{t.code}</ProjectLink>}
                 <CopyProject id={project.id} />

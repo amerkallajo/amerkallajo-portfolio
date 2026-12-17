@@ -1,0 +1,35 @@
+body {color-scheme:dark; color:#f8fbff;min-height:100vh; background:radial-gradient(ellipse at 68% 30%,#1e3d59,transparent 58%),linear-gradient(130deg,#111b31,#1c2639 42%,#0b1120)}
+.bar {border:1px solid #ffffff24; background:#14151bde; padding:0 20px 0 30px;border-radius:56px;box-shadow:0 10px 24px #0003;margin:20px auto}
+.bar strong {font-size:clamp(1.05rem,2vw,1.5rem)}
+.action,.choices [aria-pressed=true] {background:linear-gradient(120deg,#1d6be6,#2051b7);border-color:#65a6ff9e;box-shadow:0 4px 20px #3889ee40}
+main {padding:clamp(28px,4vw,70px) 0}
+main>p,h1{text-align:center}
+.tag {color:#8fc5ff}
+h1 {margin:.3em 0;letter-spacing:-.05em}
+h1:lang(ar) {letter-spacing:0}
+em {font-style:normal;color:#62aaff}
+.lead {font-size:clamp(1rem,1.7vw,1.32rem);color:#ccd7e5}
+#estimate {display:grid;grid-template-columns:1.5fr 1fr;max-width:1070px;margin:42px auto 0;background:#111a2bd4;border:1px solid #ffffff2b;border-radius:24px;overflow:hidden;box-shadow:0 28px 80px #0612216b}
+.controls,aside {padding:clamp(20px,3vw,46px)}
+.choices,.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-bottom:28px}
+.choices button {border-radius:12px;border:1px solid #ffffff36;padding:.9em .5em;font-weight:600;line-height:1.35}
+.choices button:hover {border-color:#62aaff}
+input[type=range] {accent-color:#66adff;margin-bottom:26px}
+.field {background:#162139;border-color:#3a4b67}
+p.pair {margin-top:7px;color:#c5d7ee;font-size:.95rem}
+#amount,#discount {color:#6be4bd}
+aside {position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px}
+aside img,aside::after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+aside::after {content:"";background:linear-gradient(transparent 8%,#08142bce 50%,#08142b)}
+output {font-size:clamp(2rem,4vw,3rem);font-weight:bold;line-height:1.4;margin-bottom:10px}
+small {color:#d8e6ff}
+@media(max-width:850px) {
+  #estimate {grid-template-columns:1fr;margin-top:24px}
+  .bar {padding:0 10px 0 15px}
+  aside {min-height:235px}
+  aside::after {background:linear-gradient(#08142b4a,#08142bd4 45%,#08142b)}
+}
+@media(max-width:510px) {
+  .fields {grid-template-columns:1fr}
+  .choices button {font-size:.9rem}
+}

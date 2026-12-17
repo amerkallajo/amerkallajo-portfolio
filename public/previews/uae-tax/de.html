@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Körperschaftsteuer in den VAE · Mandantenaufnahme</title>
+  <link rel="stylesheet" href="../studies.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <aside class="bar">
+    <span><strong>Demo</strong> Beispieldaten bleiben im Browser.</span>
+    <button id="reset">Zurücksetzen</button>
+  </aside>
+  <header>
+    <div class="brand"><img src="icon.svg" width="32" height="32" alt="">Körperschaftsteuer VAE<br>Mandantenaufnahme</div>
+    <button class="primary" data-start>Prüfung starten</button>
+  </header>
+  <main>
+    <section>
+      <h1>Von der Anfrage zum vorbereiteten Erstgespräch.</h1>
+      <p>Ein kurzer Fragebogen zur Körperschaftsteuer in den VAE zeigt Ihrer Kanzlei, welche Unterlagen vorliegen und wo noch Klärungsbedarf besteht.</p>
+      <button class="primary" data-start>Beispielfall prüfen →</button>
+      <a href="#akte">Zur Fallübersicht ↓</a>
+      <small>Keine Behördenseite. Die Demo ersetzt keine steuerliche Beratung.</small>
+    </section>
+    <article id="akte" aria-label="Fallübersicht" tabindex="-1" aria-live="polite">
+      <div class="bar"><span>Musterakte</span><span>CTE / 0248</span></div>
+      <div class="request"><small>Anfrage</small><q>Wir brauchen Hilfe bei der Körperschaftsteuer.</q></div>
+      <div class="rule">Ersteinschätzung</div>
+      <div class="bar status">
+        <div><small>Bearbeitungsbedarf</small><strong id="priority"></strong></div>
+        <div><b id="score"></b> / 100</div>
+      </div>
+      <dl>
+        <div><dt>Unternehmen</dt><dd>Al Noor Trading LLC</dd></div>
+        <div><dt>Steuerkonto</dt><dd id="account"></dd></div>
+        <div><dt>Umsatz</dt><dd>4,8 Mio. AED</dd></div>
+        <div><dt>Bilanzstichtag</dt><dd>31. Dezember</dd></div>
+        <div><dt>Buchhaltung</dt><dd id="books"></dd></div>
+        <div><dt>Zeitrahmen</dt><dd id="timing"></dd></div>
+      </dl>
+      <button class="bar" data-start><small>Nächster Schritt</small><span id="action"></span><span class="arrow" aria-hidden="true"></span></button>
+    </article>
+  </main>
+  <dialog aria-labelledby="questions">
+    <div class="bar"><h2 id="questions">Beispielfall prüfen</h2><button class="close" aria-label="Schließen">×</button></div>
+    <form method="dialog" id="assessment">
+      <label>Ist das Unternehmen steuerlich registriert?
+        <select name="account">
+          <option value="0">Registriert</option>
+          <option value="15">In Bearbeitung</option>
+          <option value="20">Noch offen</option>
+        </select>
+      </label>
+      <label>Wie weit ist die Buchhaltung?
+        <select name="books">
+          <option value="0">Vollständig</option>
+          <option value="22" selected>Zu prüfen</option>
+          <option value="30">Lückenhaft</option>
+        </select>
+      </label>
+      <label>Wann wird Unterstützung benötigt?
+        <select name="timing">
+          <option value="50">In 7 Tagen</option>
+          <option value="40" selected>In 30 Tagen</option>
+          <option value="5">Später</option>
+        </select>
+      </label>
+      <p>Die Beispielwertung gewichtet Zeitdruck und offene Aufgaben. Sie dient nur der Terminplanung.</p>
+      <button class="primary">Fallübersicht aktualisieren →</button>
+    </form>
+  </dialog>
+</body>
+</html>

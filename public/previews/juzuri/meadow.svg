@@ -1,0 +1,22 @@
+<svg viewBox="0 0 1440 172" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <g id="branch">
+      <path d="M30 116C44 76 41 50 9 10" stroke="#65a481" stroke-width="3"/>
+      <path d="M27 39C5 32 0 26 1 3c18 4 27 11 26 36M38 61C34 44 45 26 58 22c3 17-5 33-20 39M38 86Q7 82 5 58q24 2 33 28M35 105q7-33 38-38-4 30-38 38" fill="#62a784"/>
+    </g>
+    <g id="daisy">
+      <path d="M0 16v43m0-10-8-9" stroke="#408970" stroke-width="3"/>
+      <path d="M0-9c4-19 20-11 9 3 19-4 19 14 0 10 13 14-4 23-9 5-4 18-21 9-9-5-19 4-19-14 0-10-11-14 5-22 9-3" fill="#fffbed"/>
+      <circle r="6" fill="#ffab31"/>
+    </g>
+  </defs>
+  <path d="M0 127Q160 38 354 79C700 153 989 28 1201 61q211 22 239 34v77H0Z" fill="#dbeabc"/>
+  <path d="M0 55C154 34 496 170 850 125s421-27 590-92v139H0Z" fill="#a2d5a5"/>
+  <use href="#branch" x="30" y="12"/><use href="#branch" transform="translate(1399 14) scale(-1 1)"/>
+  <use href="#daisy" transform="translate(146 76) rotate(15) scale(.8)"/>
+  <use href="#daisy" transform="translate(1265 96) rotate(-17) scale(.84)"/>
+  <use href="#daisy" transform="translate(1306 114) scale(.55)"/>
+  <use href="#daisy" transform="translate(329 106) scale(.51)"/>
+  <path d="M0 102Q185 86 320 123C750 172 936 127 1198 140q160-13 242-51v83H0" fill="#71b792"/>
+  <path d="M221 86q-9-13-16-16m16 16q-1-15 7-22m884 52q-9-13-16-16m16 16q-1-15 7-22" stroke="#65a481" stroke-width="4" stroke-linecap="round"/>
+</svg>

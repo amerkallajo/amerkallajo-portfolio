@@ -1,0 +1,45 @@
+:root { --ink: #fffaf3; --paper: #0b0d0e; --gold: #cfac6b; --green: #83dcbf; --radius: 6px }
+header { border-bottom: 1px solid #fff2 }
+.logo { color: var(--gold); align-items: flex-start }
+.logo small { color: #eee9dc; letter-spacing: .3em }
+.cta { background: var(--gold); color: #0b0d0e }
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100svh - 78px) }
+.intro { padding: clamp(2.5rem,5vw,7.5rem) 2vw clamp(2.5rem,5vw,7.5rem) 7vw }
+.intro h1 { font-size: clamp(2rem,4.6vw,5.4rem); line-height: 1.15; text-wrap: pretty; hyphens: auto }
+:lang(de) .intro h1 { font-size: clamp(2rem,4.1vw,5rem) }
+.intro p { font-size: clamp(1.05rem,1.42vw,1.5rem); color: #c9c9c5; line-height: 1.7; max-width: 41ch }
+.intro .actions a + a { border-bottom: 1px solid var(--gold); font-weight: 700 }
+.residence { position: relative; align-self: stretch; background: linear-gradient(90deg, #0b0d0e 0%, transparent 28%), url(hero-residence-1536.webp) center center/cover }
+.snippet { display: grid; gap: .85rem; position: absolute; top: 43%; left: 3%; transform: translateY(-50%); background: #101413f5; color: #eee; padding: 1.2rem; border: 1px solid #cfac6b77; border-radius: 12px; box-shadow: 0 22px 55px #0007; font-size: .95rem; max-width: min(300px,85%) }
+.snippet svg { width: 20px; color: var(--gold); vertical-align: middle; margin-right: .4rem }
+.snippet span { background: #183c34; padding: .8rem; border-radius: .4rem }
+.snippet small { border-top: 1px solid #fff2; padding-top: .7rem; color: var(--green) }
+.snippet:hover { border-color: var(--gold); text-decoration: none }
+.block { border-top: 1px solid #fff2 }
+.block p { max-width: 65ch }
+.block h3 { font-size: 1.4rem; color: var(--gold) }
+.block p:not(.caption), .block small, nav { color: #d3d4d1 }
+#package { background: #141615 }
+#package h3 { margin-top: 1.3rem }
+.workspace { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.2rem; margin-top: 2rem }
+article { background: #141919; border: 1px solid #fff2; border-radius: 12px; padding: clamp(1rem,3vw,2rem); min-width: 0 }
+ol { list-style: none; padding: 0; height: 245px; overflow-y: auto; margin: .75rem 0 }
+li { padding: .6rem 1rem; border-radius: 8px; width: fit-content; max-width: 85%; margin-bottom: .8rem; background: #2a2e2f }
+li:nth-child(even) { margin-left: auto; background: #183c34 }
+progress { accent-color: var(--green); width: 100%; height: 12px }
+dl { margin-top: .35rem }
+dl div { display: flex; justify-content: space-between; gap: .5em; border-bottom: 1px solid #fff2; padding: .65rem 0; flex-wrap: wrap }
+dt { color: #aaa }
+dd { margin: 0; font-weight: 700 }
+.profile p[role="status"] { color: var(--green) }
+details { border-color: #fff2 }
+@media (max-width: 780px) {
+  .hero { display: flex; gap: 0 }
+  .intro { padding: 2rem 6vw }
+  .intro h1, :lang(de) .intro h1 { font-size: clamp(2.2rem,9vw,3.8rem) }
+  .residence { flex: 1; min-height: 345px; background-image: linear-gradient(180deg,#0b0d0e,transparent 22%),url(hero-residence-1536.webp) }
+  .snippet { position: relative; width: min(73%,295px); transform: none; margin-block: 4rem 1rem; top: 0; left: 6vw; padding: 1rem; font-size: .87rem }
+  .workspace { grid-template-columns: 1fr }
+  article .actions { margin-top: .9rem }
+  ol { height: 180px }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Al-Rafah-Mädchenschule</title>
+  <link rel="stylesheet" href="../education.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">Al-Rafah<small>Mädchenschule</small></a>
+  <nav>
+    <a href="#school">Über uns</a>
+    <a href="#campus">Räumlichkeiten</a>
+    <a href="#faq">Häufige Fragen</a>
+  </nav>
+  <button class="cta" data-apply>Anmeldung</button>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="intro">
+      <p class="caption">Ost-Dummar · Damaskus</p>
+      <h1>Al-Rafah <span>Islamische Sekundarschule für Mädchen</span></h1>
+      <p>Entdecken Sie den neuen Campus und erfahren Sie, wie Sie Ihre Tochter für die Klassen 7, 8 oder 10 anmelden können.</p>
+      <div class="actions">
+        <button class="cta" data-apply>Anmeldeformular <span aria-hidden="true">→</span></button>
+        <a class="cta outline" href="#school">Über uns</a>
+      </div>
+    </div>
+    <figure id="campus">
+      <img src="school-hall-960.webp" alt="">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 8 14-6 14 6-14 6ZM8 11v6q8 6 16 0v-6m6-3v9"/></svg>
+        Al-Rafah
+      </div>
+      <figcaption><span aria-live="polite">Aufenthaltshalle</span><button aria-label="Nächstes Foto">→</button></figcaption>
+    </figure>
+  </section>
+  <section class="block" id="school">
+    <p class="caption">Unser Ansatz</p>
+    <h2>Wissen und Persönlichkeit</h2>
+    <p>Al-Rafah verbindet islamische Werte mit modernem Unterricht. Helle Klassenräume mit digitalen Tafeln bieten Platz für Gruppenarbeit. Die Lehrkräfte stehen während des gesamten Schuljahres in engem Kontakt mit den Familien.</p>
+  </section>
+  <section class="block" id="faq">
+    <h2>Fragen zur Anmeldung</h2>
+    <details><summary>Für welche Klassen ist eine Anmeldung möglich?</summary><p>Für die Klassen 7 und 8 sowie den naturwissenschaftlichen und den geisteswissenschaftlichen Zweig der Klasse 10.</p></details>
+    <details><summary>Wann können Familien vorbeikommen?</summary><p>Montags und dienstags von 9 bis 12 Uhr in Ost-Dummar, Damaskus.</p></details>
+    <details><summary>Garantiert die Anmeldung einen Platz?</summary><p>Nein. Die Schule prüft jede Anmeldung und nimmt anschließend Kontakt mit der Familie auf.</p></details>
+  </section>
+</main>
+<dialog aria-labelledby="apply-title">
+  <button class="close" aria-label="Schließen">×</button>
+  <p class="caption">Beispielanmeldung</p>
+  <h2 id="apply-title">Angaben zur Schülerin</h2>
+  <p>Testen Sie das Formular mit Beispieldaten. Es werden keine Daten an die Schule gesendet.</p>
+  <form>
+    <div>
+      <label>Schülerin<select><option>Rana Ali</option><option>Maryam Hassan</option></select></label>
+      <label>Klasse<select><option>7</option><option>8</option><option>10 · Naturwissenschaften</option><option>10 · Geisteswissenschaften</option></select></label>
+    </div>
+    <div hidden>
+      <label>Kontaktperson<select><option>Mutter</option><option>Vater</option></select></label>
+      <label>Kontaktweg<select><option>Telefon</option><option>WhatsApp</option></select></label>
+    </div>
+    <div hidden><p></p><p></p></div>
+    <footer class="actions"><button type="button" hidden>Zurück</button><button class="cta" type="submit">Weiter</button></footer>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,38 @@
+:root { --ink: #57152f; --paper: #fff9f0; --gold: #8e6323; --radius: 15px 5px }
+body { background: linear-gradient(113deg, #fcf1ec 44%, #fff9f0 44%) top/100% 110vh no-repeat, var(--paper) }
+header .logo { font-family: Georgia,serif }
+.logo::before { content: '— ✦ —'; color: var(--gold); font-size: .7rem; margin-bottom: 3px }
+header .cta { padding-block: .6rem }
+.hero { max-width: 1600px; margin: auto; padding: 2rem 7vw 4rem; gap: 8% }
+.intro { width: 47% }
+.intro .caption::before { content: ''; display: inline-block; vertical-align: middle; width: 2.5rem; border-top: 1px solid; margin-right: .75rem }
+h1, h2 { font-family: Georgia, serif }
+.intro h1 { font-size: clamp(2.65rem,5vw,5.6rem) }
+h1 span { display: block; font-size: .68em; font-weight: 400; margin-top: .2em }
+h1 + p { color: #574652; max-width: 41ch }
+.cta { box-shadow: 0 9px 22px #57152f1c }
+.outline { background: transparent; color: var(--ink); border: 1px solid; box-shadow: none }
+figure { width: 45%; position: relative; border-radius: 40% 40% 20px 20px/32% 32% 20px 20px; box-shadow: 0 24px 58px #51223e24 }
+figure > img { display: block; width: 100%; aspect-ratio: .83; object-fit: cover; border-radius: inherit }
+figure::after { content: ''; position: absolute; inset: 52% 0 0; background: linear-gradient(transparent, #390a20b8); border-radius: 0 0 20px 20px }
+.seal { position: absolute; top: 14%; left: -9%; width: clamp(85px,9vw,130px); aspect-ratio: 1; background: var(--paper); border: 1px solid #b98636; outline: 1px dashed #dcc6a1; outline-offset: -8px; border-radius: 50%; display: grid; place-content: center; justify-items: center; font: bold clamp(1rem,1.3vw,1.4rem) Georgia,serif; box-shadow: 0 10px 24px #57152f22 }
+.seal svg { color: var(--gold); width: 1.55em; margin-bottom: .4rem }
+figcaption { position: absolute; inset: auto 6% 6%; color: white; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+figcaption span { font-size: 1.18rem; font-weight: 700 }
+figcaption button { min-width: 46px; border-radius: 50%; border: 1px solid; font-size: 1.45rem }
+#school { background: #f8ede5 }
+#school p { max-width: 66ch }
+dialog { background: var(--paper); width: min(94vw,540px); color: inherit; border: 0; padding: 2rem; border-radius: 24px 6px }
+dialog::backdrop { background: #240e1bc4 }
+.close { position: absolute; top: .8rem; right: .8rem; min-width: 44px; font-size: 1.5rem }
+dialog h2 { font-size: 1.8rem; margin-right: 1.5rem }
+dialog p, form { margin-top: 1rem }
+label { display: block; margin-top: 1rem; font-weight: 700 }
+select { width: 100%; font: inherit; font-weight: 500; background: white; color: var(--ink); border: 1px solid #bfa098; padding: .7rem; border-radius: 6px }
+@media (max-width: 780px) {
+  .hero { padding: 2rem 6vw; gap: 2.2rem }
+  .intro, figure { width: 100% }
+  .intro h1 { font-size: clamp(2.1rem,10vw,3.8rem) }
+  .seal { left: 0 }
+  figure > img { aspect-ratio: 1.2 }
+}

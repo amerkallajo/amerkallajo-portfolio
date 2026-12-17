@@ -1,0 +1,65 @@
+* {box-sizing:border-box}
+body {font:500 17px/1.5 Arial,sans-serif;background:#fff8ea;color:#142e23;margin:0;--lime:#e2f855;--green:#146a48}
+a {color:inherit;text-decoration:none}
+button {border:0;color:inherit;background:none;padding:0;cursor:pointer;font:inherit}
+a:focus-visible,button:focus-visible {outline:3px solid #fc8035;outline-offset:3px}
+h1,h2,h3,p {margin:0}
+img {width:100%;display:block}
+header,.hero,#menue,#kueche {padding-inline:max(4vw,(100vw - 1520px)/2)}
+header,nav,.actions,.switch,.tabs {display:flex;align-items:center}
+header {justify-content:space-between;padding-block:10px}
+.brand {width:150px;overflow:hidden}
+.brand img {width:138%;margin:-8% 0 -7% -12%}
+nav {gap:3vw;font-weight:600}
+nav a:hover {color:var(--green);text-decoration:underline}
+section {padding-block:clamp(46px,5.2vw,98px)}
+.hero,#kueche {display:grid;grid-template-columns:41% 54%;align-items:center;justify-content:space-between;background:var(--green);color:#fff8ea;gap:5%}
+.label {text-transform:uppercase;font-size:clamp(.69rem,.92vw,1.05rem);font-weight:bold;letter-spacing:.12em;display:flex;align-items:center;gap:14px}
+.label:before {content:'';display:block;width:25px;height:17px;border-inline:5px solid currentColor;box-sizing:border-box;transform:skew(-22deg);color:var(--lime);background:linear-gradient(90deg,transparent 33%,currentColor 33% 66%,transparent 66%)}
+h1,h2 {font-size:clamp(45px,6.1vw,105px);line-height:1.04;letter-spacing:-.069em;margin-block:.45em .28em}
+em {font-style:normal;color:var(--lime)}
+.hero p:not(.label),#kueche p:not(.label) {font-size:clamp(17px,1.45vw,23px);max-width:45ch}
+.actions,.switch {gap:12px;flex-wrap:wrap;margin-top:32px}
+.actions a,.switch button {display:flex;align-items:center;justify-content:center;gap:.8em;border:1px solid #fff9;border-radius:48px;min-height:48px;font-weight:bold;font-size:clamp(.93rem,1.2vw,1.2rem);padding:.8em 1.35em}
+.actions a:first-child,.actions a:hover {background:var(--lime);border-color:var(--lime);color:#112717}
+.actions a:first-child:hover {background:white}
+.enlarge {position:relative;display:block;cursor:zoom-in;width:100%;border-radius:22px;overflow:hidden}
+.enlarge img {aspect-ratio:1.4;object-fit:cover}
+.enlarge span,dialog button {display:grid;place-items:center;position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff8ea;color:#122;font-size:24px}
+.tabs {gap:3%;margin-top:20px}
+.tabs button {flex:1;min-height:50px;text-align:left;border-top:1px solid #fff8;font-size:clamp(.89rem,1.2vw,1.21rem);font-weight:bold}
+.tabs button[aria-pressed=true],.tabs button:hover {color:var(--lime);border-top-color:var(--lime)}
+.tabs small {font-size:.77em;margin-right:1em}
+#menue .label:before {color:var(--green)}
+h2 {font-size:clamp(38px,4.2vw,72px);letter-spacing:-.055em}
+.switch button {border-color:var(--green)}
+.switch button[aria-pressed=true] {color:white;background:var(--green)}
+#dishes {display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:34px}
+#dishes img {aspect-ratio:1.3;object-fit:cover;border-radius:18px}
+h3 {font-size:28px;letter-spacing:-.04em;margin-block:16px 3px}
+#kueche {grid-template-columns:54% 41%}
+#kueche small {display:block;margin-top:26px}
+dialog {width:min(94vw,1400px);background:none;border:none;padding:0}
+dialog img {max-height:88vh;object-fit:contain}
+dialog button {top:14px}
+dialog::backdrop {background:#061a11df}
+@media(max-width:850px) {
+  .hero,#kueche,#dishes {grid-template-columns:1fr;gap:34px}
+  .hero,#menue,#kueche {padding-block:42px}
+  h1 {font-size:clamp(46px,12.6vw,80px)}
+  .brand {width:95px}
+  nav {font-size:14px}
+  .tabs {margin-top:10px}
+  .tabs small {display:none}
+  .actions {gap:8px;margin-top:24px}
+  .actions a {padding-inline:1em}
+  #kueche>.gallery {order:1}
+}
+@media(max-width:410px) {
+  nav {font-size:13px}
+  .actions a {font-size:14px}
+  .brand {width:79px}
+  .label {letter-spacing:.09em}
+}
+.enlarge {aspect-ratio:1.405}
+.enlarge img[src="brandboard-1536.webp"] {position:absolute;width:194%;top:-2.35%;left:-82%;aspect-ratio:auto}

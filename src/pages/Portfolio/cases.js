@@ -1,5 +1,35 @@
 export const cases = [
   {
+    id: 'victory-garden', theme: 'garden',
+    en: {
+      field: 'Interactive 3D tour · Damascus',
+      title: 'Victory Garden',
+      action: 'Explore the garden',
+      lead: 'Walk from the fountain to the golden arches and watch the park light up at dusk. I built this 3D tour of Damascus’s Victory Garden using real drone footage.',
+      brief: 'From above, the whole garden fits in a single frame. I wanted people to be able to step inside that view and find their way between the fountain, the gardens and the courts.',
+      approach: 'I used the aerial footage to lay out an approximate 3D model. A guided route connects the landmarks, and a walking view brings the camera down to the paths. The original film lets visitors compare the concept with the real site.',
+      outcome: 'Start at the fountain, choose a landmark or walk at your own pace. Switch between daylight and the illuminated paths at night. Unfinished areas are design concepts and the booking form is a simulation.',
+    },
+    ar: {
+      field: 'جولة ثلاثية الأبعاد · دمشق',
+      title: 'حديقة النصر',
+      action: 'تجوّل في الحديقة',
+      lead: 'انطلق من النافورة إلى ممرّ الأقواس وشاهد الحديقة وهي تضيء ليلًا. بنيت هذه الجولة في حديقة النصر بدمشق بالاستناد إلى لقطات جوّية حقيقية.',
+      brief: 'تُظهر اللقطة الجوّية الحديقة بأكملها في مشهد واحد. أردت أن يتمكّن الزائر من دخول هذا المشهد واكتشاف الطريق بين النافورة والحدائق والملاعب.',
+      approach: 'اعتمدت على التصوير الجوّي لبناء مجسّم تقريبي للحديقة. ربطت المعالم بمسار إرشادي وأضفت وضع المشي لرؤيتها من مستوى الممرّات. يمكن مقارنة التصوّر بالمكان الحقيقي عبر فيلم الحديقة.',
+      outcome: 'ابدأ عند النافورة، واختر معلمًا أو تجوّل بحرّية، ثم بدّل بين ضوء النهار وإنارة الممرّات ليلًا. المناطق غير المكتملة تصوّرات تصميمية، والحجز تجريبي.',
+    },
+    de: {
+      field: 'Interaktiver 3D-Rundgang · Damaskus',
+      title: 'Victory Garden',
+      action: 'Garten erkunden',
+      lead: 'Spazieren Sie vom Brunnen zu den goldenen Bögen und erleben Sie den Park bei Nacht. Für diesen 3D-Rundgang durch Damaskus habe ich echte Drohnenaufnahmen genutzt.',
+      brief: 'Aus der Luft passt der ganze Garten in ein Bild. Ich wollte den Besuchern ermöglichen, in diese Ansicht einzutauchen und selbst den Weg zwischen Brunnen, Gärten und Sportplätzen zu finden.',
+      approach: 'Anhand der Luftaufnahmen habe ich ein vereinfachtes 3D-Modell erstellt. Eine Führung verbindet die Stationen. Im Spaziermodus bewegt sich die Kamera auf Augenhöhe. Der Originalfilm ermöglicht den Vergleich mit dem realen Park.',
+      outcome: 'Starten Sie am Brunnen, wählen Sie eine Station oder gehen Sie in Ihrem eigenen Tempo. Wechseln Sie zur Nachtansicht, um die beleuchteten Wege zu sehen. Unfertige Bereiche sind Entwürfe und die Buchung ist simuliert.',
+    },
+  },
+  {
     id: 'afandi-group',
     theme: 'afandi',
     en: {
@@ -15,7 +45,7 @@ export const cases = [
       lead: 'Für eine Unternehmensgruppe in Damaskus habe ich einen zweisprachigen Webauftritt für Architektur, Innenarchitektur und Immobilien entwickelt.',
       brief: 'Die Gruppe benötigte eine gemeinsame öffentliche Website für drei verwandte Tätigkeitsbereiche. Der Einstieg sollte eine klare Identität vermitteln und den Zugang zu Arbeiten und Leistungen in beiden Sprachen erleichtern.',
       approach: 'Das goldene Signet gab die Form für die Animation vor. Ein Torbogen rahmt in der Demo vier ausgewählte Projekte ein. Beim Sprachwechsel folgen Galerie, Text und Navigation der jeweiligen Leserichtung.',
-      outcome: 'Blättern Sie in der Demo vom Innenhof zur Villa und öffnen Sie die Detailseite. Wechseln Sie dort zwischen Englisch und Arabisch. Die Kundenwebsite zeigt die ursprüngliche Animation über die volle Breite.',
+      outcome: 'Blättern Sie in der Demo vom Innenhof zur Villa und öffnen Sie die Detailseite. Vergleichen Sie dort die Entwürfe der vier Projekte. Die Kundenwebsite zeigt die ursprüngliche Animation über die volle Breite.',
     },
     ar: {
       field: 'عمارة وعقارات',
@@ -42,7 +72,7 @@ export const cases = [
       lead: 'Ein Tool zur Mandantenaufnahme und Bereitschaftsbewertung für Buchhaltungs- und Steuerkanzleien in den VAE.',
       brief: 'Eine Kanzlei benötigt genügend Informationen zur Gesprächsvorbereitung. Unternehmen sollen nach Abschluss des Fragebogens ihre nächsten Schritte verstehen, ohne auf einen Rückruf warten zu müssen.',
       approach: 'Ich entwickelte eine geführte Bewertung zu Körperschaftsteuer und elektronischer Rechnungsstellung mit sofortigem Ergebnis zur Bereitschaft und einer priorisierten Lead-Übersicht für die Kanzlei. Formular und Ergebnis sind auf Arabisch und Englisch verfügbar.',
-      outcome: 'Öffnen Sie die öffentliche Beispielbewertung oder die statische Demo. Das Beispiel zeigt die erfassten Informationen und die Art des Ergebnisses für Unternehmen.',
+      outcome: 'Prüfen Sie einen Beispielfall. Ändern Sie die Angaben zum Unternehmen und beobachten Sie, wie sich die Priorität der Anfrage ändert.',
     },
     ar: {
       field: 'برمجيات أعمال',
@@ -70,7 +100,7 @@ export const cases = [
       lead: 'Ein Fahrtkostenrechner mit Routenplanung, gespeicherten Fahrzeugen und Offline-Zugriff.',
       brief: 'Fahrer benötigen eine schnelle Kostenschätzung für eine Fahrt und möchten Fahrzeug- und Ausgabendaten bei der nächsten Fahrt wiederverwenden.',
       approach: 'Ich entwickelte eine installierbare Webanwendung mit Routenkarte, Kraftstoffdaten, Ausgaben und Fahrtenhistorie. Der Rechner funktioniert nach dem ersten Besuch offline; Karten und Routenabfrage stehen bei bestehender Verbindung zur Verfügung.',
-      outcome: 'Ändern Sie die Strecke mit dem Schieberegler und beobachten Sie den Kraftstoffbedarf. Vergleichen Sie im Rechner Fahrzeuge und rufen Sie eine gespeicherte Fahrt im Verlauf auf.',
+      outcome: 'Ändern Sie die Strecke und beobachten Sie den Kraftstoffbedarf. Vergleichen Sie im Rechner verschiedene Fahrzeuge und ergänzen Sie Maut und Parkkosten.',
     },
     ar: {
       field: 'تطبيق ويب للجوال',

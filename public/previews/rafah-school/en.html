@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Al-Rafah School for Girls</title>
+  <link rel="stylesheet" href="../education.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">Al-Rafah<small>School for girls</small></a>
+  <nav>
+    <a href="#school">Our school</a>
+    <a href="#campus">Facilities</a>
+    <a href="#faq">Common questions</a>
+  </nav>
+  <button class="cta" data-apply>Admissions</button>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="intro">
+      <p class="caption">East Dummar · Damascus</p>
+      <h1>Al-Rafah <span>Islamic Secondary School for Girls</span></h1>
+      <p>Explore the new campus, meet the school and discover how to apply for a place in grades 7, 8 or 10.</p>
+      <div class="actions">
+        <button class="cta" data-apply>Application form <span aria-hidden="true">→</span></button>
+        <a class="cta outline" href="#school">Our school</a>
+      </div>
+    </div>
+    <figure id="campus">
+      <img src="school-hall-960.webp" alt="">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 8 14-6 14 6-14 6ZM8 11v6q8 6 16 0v-6m6-3v9"/></svg>
+        Al-Rafah
+      </div>
+      <figcaption><span aria-live="polite">Student hall</span><button aria-label="Next photo">→</button></figcaption>
+    </figure>
+  </section>
+  <section class="block" id="school">
+    <p class="caption">Our approach</p>
+    <h2>Learning and character, together</h2>
+    <p>Al-Rafah combines Islamic values with modern teaching. Bright classrooms with interactive boards and space for group activities support different ways of learning. Teachers keep families informed throughout the year.</p>
+  </section>
+  <section class="block" id="faq">
+    <h2>Admissions questions</h2>
+    <details><summary>Which grades are open?</summary><p>Grades 7 and 8, and both the sciences and humanities tracks in grade 10.</p></details>
+    <details><summary>When can families visit?</summary><p>On Mondays and Tuesdays from 9 am to noon in East Dummar, Damascus.</p></details>
+    <details><summary>Does applying guarantee a place?</summary><p>No. The school reviews each application and follows up with the family.</p></details>
+  </section>
+</main>
+<dialog aria-labelledby="apply-title">
+  <button class="close" aria-label="Close">×</button>
+  <p class="caption">Sample application</p>
+  <h2 id="apply-title">Student details</h2>
+  <p>Try the form with sample data. Nothing is sent to the school.</p>
+  <form>
+    <div>
+      <label>Student<select><option>Rana Ali</option><option>Maryam Hassan</option></select></label>
+      <label>Grade<select><option>7</option><option>8</option><option>10 · Sciences</option><option>10 · Humanities</option></select></label>
+    </div>
+    <div hidden>
+      <label>Guardian<select><option>Mother</option><option>Father</option></select></label>
+      <label>Preferred contact<select><option>Phone</option><option>WhatsApp</option></select></label>
+    </div>
+    <div hidden><p></p><p></p></div>
+    <footer class="actions"><button type="button" hidden>Back</button><button class="cta" type="submit">Next</button></footer>
+  </form>
+</dialog>
+</body>
+</html>

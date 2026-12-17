@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Easy Food · Imbisskonzept für Damaskus</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="food.js"></script>
+</head>
+<body id="oben">
+  <header>
+    <a class="brand" href="#oben" aria-label="Easy Food"><img src="logo-horizontal-forest.svg" alt=""></a>
+    <nav><a href="#menue">Speisekarte</a><a href="#kueche">Küche</a><a href="#marke">Marke</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="label">Imbisskonzept · Damaskus, Syrien</p>
+        <h1>Gut essen.<br><em>Leicht leben.</em></h1>
+        <p>Wie passt eine Küche für den Mittagstisch auf 14 m²? Entdecken Sie Easy Food, von der Papierbanderole bis zu den beiden Ausgabefenstern in der Brasilstraße.</p>
+        <div class="actions">
+          <a href="#kueche">Küche erkunden <span>↓</span></a>
+          <a href="#menue">Zum Menü <span>→</span></a>
+        </div>
+      </div>
+      <div class="gallery" id="marke">
+        <button class="enlarge" aria-label="Bild vergrößern"><img src="brandboard-1536.webp" alt="Schalen, Tüten und Banderolen in Waldgrün und Limettengelb"><span>＋</span></button>
+        <div role="group" aria-label="Markenansichten" class="tabs">
+          <button aria-pressed="true"><small>01</small>Verpackung</button>
+          <button aria-pressed="false"><small>02</small>Fassade</button>
+          <button aria-pressed="false"><small>03</small>Küche</button>
+        </div>
+      </div>
+    </section>
+    <section id="menue">
+      <p class="label">Speisekarte</p>
+      <h2>Was gibt’s zu Mittag?</h2>
+      <div role="group" aria-label="Fleisch auswählen" class="switch">
+        <button aria-pressed="true">Hähnchen</button><button aria-pressed="false">Rind</button>
+      </div>
+      <div id="dishes" aria-live="polite"></div>
+    </section>
+    <section id="kueche">
+      <div class="gallery">
+        <button class="enlarge" aria-label="Bild vergrößern"><img src="topdown-1000.webp" loading="lazy" alt="Vogelperspektive der geplanten Küche"><span>＋</span></button>
+        <div class="tabs" role="group" aria-label="Küchenansichten">
+          <button aria-pressed="true">Grundriss</button><button aria-pressed="false">Innenraum</button><button aria-pressed="false">Ausstattung</button>
+        </div>
+      </div>
+      <div>
+        <p class="label">2,79 × 5,06 m</p>
+        <h2>Die Küche</h2>
+        <p id="description" aria-live="polite"></p>
+        <small>Konzeptstudie mit KI-generierten Ansichten der geplanten Räume.</small>
+      </div>
+    </section>
+  </main>
+  <dialog>
+    <button aria-label="Schließen">×</button>
+    <img alt="">
+  </dialog>
+</body>
+</html>

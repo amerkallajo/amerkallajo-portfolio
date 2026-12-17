@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Afandi Group · Architektur in Damaskus</title>
+  <link rel="stylesheet" href="../studies.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="logo.png" width="50" height="50" alt=""><div>Afandi Group<small>Architektur &amp; Handel</small></div></div>
+    <button class="primary" data-open>Projektdetails<i aria-hidden="true" class="arrow"></i></button>
+  </header>
+  <main>
+    <section>
+      <small>Planung · Innenräume · Bau</small>
+      <h1>Afandi Group</h1>
+      <p>Unser Büro in Damaskus verbindet Architektur und Innenausbau mit der Sanierung historischer Häuser und der Entwicklung von Immobilien.</p>
+      <div class="actions">
+        <button class="primary" data-open>Projekt ansehen<i aria-hidden="true" class="arrow"></i></button>
+        <button data-next>Weiterblättern →</button>
+      </div>
+    </section>
+    <section class="gallery" aria-label="Projektgalerie">
+      <button class="arch" data-open aria-haspopup="dialog">
+        <img id="photo" src="heritage-restoration.jpg" alt="">
+        <span id="title" aria-live="polite">Historischer Innenhof</span>
+      </button>
+      <div class="bar">
+        <button id="prev" aria-label="Vorheriges Projekt">←</button>
+        <output id="count">01 / 04</output>
+        <button data-next aria-label="Nächstes Projekt">→</button>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="heading">
+    <div class="bar"><h2 id="heading"></h2><button class="close" aria-label="Zurück zur Galerie">×</button></div>
+    <img id="detail" alt="">
+    <p id="description"></p>
+    <button class="primary" data-next>Weiteres Projekt →</button>
+  </dialog>
+</body>
+</html>
