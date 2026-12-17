@@ -21,6 +21,12 @@ export const PROJECTS = [
     url: demo('victory-garden'), source: repo('work/tree/main/victory-garden'), image: '/images/studio/victory-garden.webp',
   },
   {
+    id: 'kern', title: 'Kern Sports Medicine', category: 'client', year: 2026, status: 'demo',
+    summary: 'A sports physician’s website in three languages. Study a running stride, plan a visit and save a proposed Munich time to your calendar.',
+    stack: ['JavaScript', 'Canvas', 'SVG', 'iCalendar'], languages: 'AR / EN / DE',
+    url: demo('kern'), source: repo('work/tree/main/kern'), image: '/images/studio/kern.webp',
+  },
+  {
     id: 'ovela', title: 'Ovela Dental Studio', category: 'client', year: 2026, status: 'demo',
     summary: 'A trilingual dental website. Compare first appointments, explore the layers of a tooth in 3D and take a personal list of questions to the dentist.',
     stack: ['JavaScript', 'WebGL', 'SVG', 'CSS'], languages: 'AR / EN / DE',

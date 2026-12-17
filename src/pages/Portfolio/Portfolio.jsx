@@ -1,4 +1,5 @@
 import HotelJourney from './HotelJourney.jsx';
+import KernStride from './KernStride.jsx';
 import OvelaModel from './OvelaModel.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
@@ -451,6 +452,7 @@ function CaseArticle({ item, next }) {
           <dl data-reveal="caption" className="folio-case__facts">
             {[item.year, item.languages, item.stack.join(' / ')].map((value, index) => <div key={value}><dt className="folio-label">{copy.projectFacts[index]}</dt><dd><bdi>{value}</bdi></dd></div>)}
           </dl>
+          {item.id === 'kern' && <KernStride url={item.url} lang={lang} />}
           {item.id === 'ovela' && <OvelaModel key={lang} url={item.url} lang={lang} />}
           {item.id === 'cima-lera' && <HotelJourney item={item} lang={lang} />}
           <div className="folio-case__story">

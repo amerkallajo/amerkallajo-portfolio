@@ -22,7 +22,7 @@ for (const [prefix, lang] of [['', 'ar'], ['/portfolio/en', 'en'], ['/portfolio/
       await expect(links.nth(index)).toHaveAttribute('hreflang', code);
       await expect(links.nth(index)).toHaveAttribute('href', code === 'de' ? '/previews/snowbell-cafe/de.html' : 'https://amerkallajo.github.io/snowbell-cafe/?lang=' + code);
     }
-    for (const id of ['victory-garden', 'ovela', 'cima-lera', 'afandi-group', 'taxi-fuel', 'uae-tax']) {
+    for (const id of ['victory-garden', 'kern', 'ovela', 'cima-lera', 'afandi-group', 'taxi-fuel', 'uae-tax']) {
       await page.goto(prefix + '/case-studies/' + id + '/');
       const base = '/images/studio/' + id + (lang === 'en' ? '' : '-' + lang);
       await expect(page.locator('.preview img')).toHaveAttribute('src', base + '.webp');
@@ -30,7 +30,7 @@ for (const [prefix, lang] of [['', 'ar'], ['/portfolio/en', 'en'], ['/portfolio/
       await expect(page.locator('.preview img')).toHaveAttribute('src', base + '-mobile.webp');
       await expect.poll(() => page.locator('.preview img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
       const target = id === 'victory-garden' ? '/victory-garden/' + lang + '.html?view=night'
-        : ['ovela', 'cima-lera'].includes(id) ? 'https://amerkallajo.github.io/work/' + id + '/?lang=' + lang
+        : ['kern', 'ovela', 'cima-lera'].includes(id) ? 'https://amerkallajo.github.io/work/' + id + '/?lang=' + lang
         : lang === 'de' ? '/portfolio/de/preview/' + id + '/' : '?lang=' + lang;
       const link = await page.locator('.preview a').getAttribute('href');
       expect(link.endsWith(target)).toBeTruthy();
@@ -171,6 +171,40 @@ test('Ovela keeps the visit, model and inquiry in the selected language', async 
     await expect(page.locator('.preview a')).toHaveAttribute('href', url);
     await expect(page.locator('.ovela-model iframe')).toHaveAttribute('src', url + '#tooth');
     await expect(page.locator('.ovela-model a')).toHaveAttribute('href', url + '#care');
+    await expect(page.locator('.case-inquiry')).toHaveAttribute('href', 'mailto:amerkallajo123@gmail.com?subject=' + encodeURIComponent(subjects[lang]));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test('Kern connects the archive, stride sequence, live lab and localized inquiry', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const subjects = {
+    en: 'Discuss a similar project — Kern Sports Medicine',
+    de: 'Ähnliches Projekt anfragen — Kern Sportmedizin',
+    ar: 'ناقش مشروعًا مشابهًا — كيرن للطب الرياضي',
+  };
+  for (const [prefix, lang, width] of [['', 'ar', 390], ['/portfolio/de', 'de', 820], ['/portfolio/en', 'en', 1440]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(prefix + '/#project-kern');
+    const entry = page.locator('#project-kern details');
+    const url = 'https://amerkallajo.github.io/work/kern/?lang=' + lang;
+    await expect(entry).toHaveAttribute('open', '');
+    await expect(entry.locator('a').first()).toHaveAttribute('href', url);
+    const feature = page.locator('a[aria-labelledby="selected-kern"]');
+    await expect(feature).toHaveAttribute('href', prefix + '/case-studies/kern/');
+    await feature.click();
+    await expect(page.locator('.preview a')).toHaveAttribute('href', url);
+    const steps = page.locator('.kern-stride button');
+    await expect(steps).toHaveCount(4);
+    const notes = new Set();
+    for (const step of await steps.all()) {
+      await step.click();
+      await expect(step).toHaveAttribute('aria-pressed', 'true');
+      await expect.poll(() => step.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+      notes.add(await page.locator('#stride-note').textContent());
+    }
+    expect(notes.size).toBe(4);
+    await expect(page.locator('.kern-stride a')).toHaveAttribute('href', url + '#lab');
     await expect(page.locator('.case-inquiry')).toHaveAttribute('href', 'mailto:amerkallajo123@gmail.com?subject=' + encodeURIComponent(subjects[lang]));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }

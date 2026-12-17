@@ -8,6 +8,8 @@ I build multilingual websites and business software. I also design brand identit
 
 **[Snowbell Café](https://amerkallajo.github.io/portfolio/en/#snowbell-cafe)** is a browser game about running a café over twelve snowy nights. [German](https://amerkallajo.github.io/portfolio/de/#snowbell-cafe) · [Arabic](https://amerkallajo.github.io/#snowbell-cafe)
 
+**[Kern Sports Medicine](https://amerkallajo.github.io/portfolio/en/case-studies/kern/)** is an independent sports physician website. [Slow down a running stride](https://amerkallajo.github.io/work/kern/?lang=en#lab) or add a proposed time to your calendar. [German](https://amerkallajo.github.io/work/kern/?lang=de) · [Arabic](https://amerkallajo.github.io/work/kern/?lang=ar)
+
 **[Ovela Dental Studio](https://amerkallajo.github.io/portfolio/en/case-studies/ovela/)** is an independent dental website. [Compare appointments](https://amerkallajo.github.io/work/ovela/?lang=en#care), rotate a 3D molar and print a personal question list. [German](https://amerkallajo.github.io/work/ovela/?lang=de) · [Arabic](https://amerkallajo.github.io/work/ovela/?lang=ar)
 
 **[Cima Lèra](https://amerkallajo.github.io/portfolio/en/case-studies/cima-lera/)** is an independent hospitality project. On the [hotel website](https://amerkallajo.github.io/work/cima-lera/?lang=en) guests can compare illustrated suite layouts, choose a walk, and save, share or export an itemised stay plan. Hotel inventory and rates are illustrative. No reservations or payments are processed. [Deutsch](https://amerkallajo.github.io/work/cima-lera/?lang=de) · [العربية](https://amerkallajo.github.io/work/cima-lera/?lang=ar)
