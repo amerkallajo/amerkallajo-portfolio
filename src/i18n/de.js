@@ -50,6 +50,7 @@ export default {
     ovela: ['Ovela Dental Studio', 'Eine Zahnarztwebsite in drei Sprachen. Ersttermine vergleichen, einen Zahn in 3D erkunden und eine persönliche Fragenliste zum Termin mitnehmen.'],
     'cima-lera': ['Cima Lèra', 'Dreisprachige Hotelwebsite als Eigenprojekt. Vergleichen Sie die Grundrisse der Suiten, erkunden Sie vier Wanderwege auf der Karte und teilen Sie Ihren Reiseplan samt Kosten.'],
     'victory-garden': ['Victory Garden', 'Interaktiver 3D-Rundgang durch den Victory Garden in Damaskus. Spazieren Sie unter Palmen, erleben Sie den beleuchteten Brunnen bei Nacht und vergleichen Sie das Modell mit echten Drohnenaufnahmen.'],
+    'kraftwerk': ['Kraftwerk Automotive', 'Freies Konzept für eine fiktive Fahrzeugaufbereitung mit Arbeitskleidung, interaktivem Lackvergleich, sechs Posts und einer Winteraktion.'],
     'brutal-burger': ['Brutal Burger', 'Freies Konzept für einen fiktiven Burgerladen. Verpackungen, interaktive Speisekarte und neun Posts zur Eröffnung.'],
     rillo: ['Rillo Zitruslimonade', 'Freies Markenkonzept für drei Limonadensorten. Verpackungen, Plakate und Farbpaletten vergleichen, Motive als PNG und die Wortmarke als SVG speichern.'],
     'snowbell-cafe': ['Snowbell Café', 'Browserspiel in einem verschneiten Dorf. Über zwölf Abende Gäste bewirten, neun Gerichte zubereiten und das Café ausbauen. Auf dem Smartphone im Querformat spielen.'],

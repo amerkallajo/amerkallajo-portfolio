@@ -124,6 +124,12 @@ export const PROJECTS = [
     url: demo('raseen-flow'), image: image('raseen-flow'),
   },
   {
+    id: 'kraftwerk', title: 'Kraftwerk Automotive', category: 'design', year: 2026, status: 'demo',
+    summary: 'A fictional car detailing studio. See the identity on workwear, try the simulated paint comparison and explore six German posts and a winter campaign.',
+    stack: ['SVG', 'JavaScript'], languages: 'EN / DE / AR',
+    url: 'https://amerkallajo.github.io/kraftwerk/', image: '/kraftwerk/hero.webp',
+  },
+  {
     id: 'brutal-burger', title: 'Brutal Burger', category: 'design', year: 2026, status: 'demo',
     summary: 'An independent concept for a fictional burger shop. Explore its packaging, interactive menu and nine German launch posts.',
     stack: ['SVG', 'JavaScript'], languages: 'EN / DE / AR',

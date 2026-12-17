@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kraftwerk Automotive · Amer Kallajo</title>
+<meta name="description" content="Ein freies Gestaltungskonzept von Amer Kallajo für ein fiktives Studio für Fahrzeugpflege. Markenauftritt, interaktiver Lackvergleich und Winteraktion.">
+<meta name="theme-color" content="#0b1014">
+<meta property="og:image" content="https://amerkallajo.github.io/kraftwerk/hero.webp">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="preload" href="hero.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="project.js"></script>
+</head>
+<body>
+<header class="wrap line">
+<a class="back" href="/portfolio/de/#kraftwerk"><span class="arr">←</span> Amer Kallajo</a>
+<nav dir="ltr" aria-label="Language"><a lang="de" href="?lang=de">DE</a><a lang="en" href="?lang=en">EN</a><a lang="ar" href="?lang=ar">عربي</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="wrap top line"><div class="tag" data-t="label">Freies Konzept</div><div dir="ltr" class="dash">KW &nbsp; / &nbsp; 2026</div></div>
+<h1 dir="ltr">KRAFTWERK<span>AUTOMOTIVE</span></h1>
+<div class="cover"><img fetchpriority="high" src="hero.webp" data-alt="car" alt="Dunkelblaues Coupé im Streiflicht"><div class="line wrap"><span data-t="sector">Fahrzeugpflege</span><a href="#compare" data-t="try">Lack vergleichen ↓</a></div></div>
+</section>
+<div class="intro wrap"><p data-t="intro"></p><p data-t="disclosure"></p></div>
+<section class="block wrap" id="compare">
+<div class="sectionhead"><div><div class="tag" data-t="sim"></div><h2 data-t="shine"></h2></div><p data-t="drag" id="help"></p></div>
+<div class="viewer" dir="ltr">
+<img src="gloss.webp" alt="" width="1672" height="941">
+<img class="before" src="before.webp" alt="" width="1672" height="941">
+<span class="flag" data-t="before"></span><span class="flag after" data-t="after"></span>
+<div class="split"><span aria-hidden="true">‹ &nbsp; ›</span></div>
+<input type="range" min="0" max="100" value="54" id="amount" aria-describedby="help">
+</div>
+<div class="scale" aria-hidden="true"></div>
+</section>
+<section class="identity block" id="identity"><div class="wrap">
+<div class="sectionhead"><div><div class="tag" data-t="brand"></div><h2 data-t="clothes"></h2></div><p data-t="design"></p></div>
+<div class="uniform"><div class="sign"><img src="logo.svg" alt="Kraftwerk Automotive"><div dir="ltr" class="paint"><span>#0B1014</span><span>#D0FF36</span><span>#E0E5E8</span></div></div>
+<img loading="lazy" src="wear.webp" width="1536" height="1024" data-alt="wearAlt" alt=""></div>
+<div class="downloads"><a download="Kraftwerk-Automotive.svg" href="logo.svg" data-t="logo"></a><a download="Kraftwerk-K.svg" href="mark.svg" data-t="mark"></a></div>
+</div></section>
+<section class="block wrap">
+<div class="sectionhead"><div><div class="tag" data-t="feed"></div><h2 data-t="six"></h2></div><p data-t="tap"></p></div>
+<div class="feed" dir="ltr"></div>
+</section>
+<section class="winter block"><div class="wrap season">
+<div><div class="tag" data-t="winter"></div><h2 data-t="title"></h2><p data-t="price"></p>
+<a class="pdf" download="Kraftwerk-Winterpaket-A3.pdf" href="Winter.pdf" data-t="pdf"></a></div>
+<figure dir="ltr"><img loading="lazy" src="print.webp" width="760" height="1075" alt="" data-alt="poster"><img loading="lazy" src="story.webp" width="540" height="960" alt="" data-alt="story"></figure>
+</div></section>
+</main>
+<footer class="wrap"><p data-t="disclosure"></p><div class="line"><a class="back" href="/portfolio/de/#kraftwerk"><span class="arr">←</span> Amer Kallajo</a><a href="#" data-t="up"></a></div></footer>
+<dialog aria-labelledby="postTitle">
+<div class="controls line" dir="ltr"><button id="prev" type="button">←</button><span id="count" aria-live="polite"></span><button id="next" type="button">→</button><button type="button" id="close" autofocus>×</button></div>
+<div class="detail" dir="ltr"><img id="creative" alt=""><div lang="de"><h3 id="postTitle"></h3><p id="caption"></p></div></div>
+</dialog>
+</body></html>

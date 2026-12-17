@@ -249,6 +249,10 @@ function Photography() {
           <h2 id="photography-title" className="folio-display">{copy.photosTitle}</h2>
           <p>{copy.photosIntro}</p>
           <Link className="folio-button folio-button--outline" to={gallery}>{copy.photosLink}<Arrow direction="inline" /></Link>
+          <a id="kraftwerk" className="folio-inline rillo-link" href={'/kraftwerk/?lang=' + lang}>
+            <img src="/kraftwerk/wheel.webp" width="50" height="50" loading="lazy" alt="" />
+            {{ de: 'Kraftwerk Automotive · Freies Konzept', en: 'Kraftwerk Automotive · Independent concept', ar: 'كرافت فيرك للسيارات · مشروع مستقل' }[lang]} <Arrow />
+          </a>
           <a id="brutal-burger" className="folio-inline rillo-link" href={'/brutal-burger/?lang=' + lang}>
             <img src="/brutal-burger/main.webp" width="50" height="50" loading="lazy" alt="" />
             {{ de: 'Brutal Burger · Freies Konzept', en: 'Brutal Burger · Independent concept', ar: 'بروتال برغر · مشروع مستقل' }[lang]} <Arrow />

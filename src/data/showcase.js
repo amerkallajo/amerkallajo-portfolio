@@ -7,7 +7,7 @@ export const features = {
 };
 
 const queryLanguage = new Set([
-  'vantera', 'kern', 'ovela', 'cima-lera', 'brutal-burger', 'rillo', 'afandi-group', 'snowbell-cafe', 'easy-food',
+  'vantera', 'kern', 'ovela', 'cima-lera', 'kraftwerk', 'brutal-burger', 'rillo', 'afandi-group', 'snowbell-cafe', 'easy-food',
   'riwaq-medical', 'sabone', 'freela-admin', 'taxi-fuel', 'uae-tax',
 ]);
 const studio = new Set(['victory-garden', 'vantera', 'kern', 'ovela', 'cima-lera', 'afandi-group', 'uae-tax', 'taxi-fuel']);
@@ -22,7 +22,7 @@ function originalDemo({ id, url }, lang) {
 
 function screenshot({ id, image }, lang, translated) {
   if (studio.has(id)) return '/images/studio/' + id + (lang === 'en' ? '' : '-' + lang) + '.webp';
-  if (id === 'brutal-burger') return image;
+  if (id === 'kraftwerk' || id === 'brutal-burger') return image;
   if (id === 'rillo') return '/images/work/rillo-poster-' + lang + '.webp';
   if (translated) return '/images/work/' + id + '-' + lang + '.webp';
   if (id === 'eyad' && lang === 'ar') return '/images/work/eyad-ar.webp';
