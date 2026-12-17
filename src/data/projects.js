@@ -16,6 +16,12 @@ export const CATEGORIES = [
 
 export const PROJECTS = [
   {
+    id: 'victory-garden', title: 'Victory Garden', category: 'client', year: 2026, status: 'demo',
+    summary: 'An interactive 3D tour of Victory Garden in Damascus. Walk among the palms, follow the fountain lights at night and compare the model with drone footage.',
+    stack: ['Three.js', 'WebGL', 'JavaScript'], languages: 'AR / EN / DE',
+    url: demo('victory-garden'), source: repo('work/tree/main/victory-garden'), image: '/images/studio/victory-garden.webp',
+  },
+  {
     id: 'damablitz', title: 'DamaBlitz', category: 'client', year: 2025, status: 'demo',
     summary: 'An industrial website with interactive scenes and a narrated film in three languages.',
     stack: ['JavaScript', 'SVG', 'CSS'], languages: 'AR / EN / DE',
@@ -126,7 +132,7 @@ export const PROJECTS = [
   {
     id: 'snowbell-cafe', title: 'Snowbell Café', category: 'game', year: 2026, status: 'live',
     summary: 'A browser game set in a snowy village. Seat guests, cook nine dishes and upgrade the café over twelve nights. On a phone, turn the screen sideways.',
-    stack: ['JavaScript', 'HTML', 'CSS'], languages: 'EN / AR',
+    stack: ['JavaScript', 'HTML', 'CSS'], languages: 'EN / AR / DE',
     url: 'https://amerkallajo.github.io/snowbell-cafe/', source: repo('snowbell-cafe'), image: image('snowbell-cafe'),
   },
   {

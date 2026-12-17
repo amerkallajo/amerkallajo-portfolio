@@ -1,0 +1,80 @@
+body {
+  --bg: #f3f0e8;
+  --text: #111513;
+  --accent: #12392f;
+  --ink: #fff;
+  --focus: #dc582b;
+  --line: #c3c4bc;
+  --signal: #923d24;
+  --pad: max(4.5vw, (100vw - 1380px) / 2);
+  font-family: Arial, sans-serif;
+  letter-spacing: -.012em;
+}
+aside { color: #fff; background: var(--text); padding: 6px var(--pad); font-size: .85rem }
+aside strong { color: #e2c790; padding-right: .4rem }
+aside button { border: 1px solid #fff7; border-radius: 5px; padding: 5px 12px }
+header { border-bottom: 1px solid #11151320; padding: 12px var(--pad) }
+.brand { font-size: .74rem; text-transform: uppercase; letter-spacing: 0 }
+.primary { border-radius: 4px; padding: .92em 1.35em }
+main {
+  padding: clamp(32px, 5vw, 92px) var(--pad);
+  min-height: calc(100svh - 127px);
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
+  gap: 5%;
+  align-items: center;
+}
+h1 { font-size: clamp(2.5rem, 5vw, 5rem); letter-spacing: -.052em; line-height: 1.015 }
+p { color: #515651; font-size: clamp(1rem, 1.35vw, 1.3rem); max-width: 48ch; margin-block: 1.7rem }
+section a { display: block; width: fit-content; margin-block: .6rem 1.4rem; border-bottom: 1px solid; font-size: .9rem; font-weight: 600 }
+section small { display: block; color: #525753; font-size: .8rem }
+article {
+  background: white;
+  padding: clamp(16px, 2.2vw, 36px);
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+}
+article:focus-visible { box-shadow: inset 0 0 0 3px var(--focus) }
+article > div:first-child, .request small, .rule, dt, article button small {
+  font-size: clamp(.62rem, .78vw, .78rem);
+  font-weight: bold;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+article > div:first-child { padding-bottom: 12px; border-bottom: 1px solid; padding-right: 6px }
+.request { display: flex; gap: 8%; align-items: center; margin: 4% 0 }
+q { display: block; padding: 1rem; flex: 1; background: var(--bg); font-size: .88rem }
+.rule { display: flex; align-items: center; gap: .75rem; color: var(--signal); font-size: .62rem }
+.rule::before, .rule::after { content: ''; height: 1px; background: var(--line); flex: 1 }
+.status { margin-block: 4% 2.5% }
+.status small, dt { color: #525753 }
+.status strong { display: block; text-transform: uppercase; color: var(--signal); font-size: .88rem; letter-spacing: .06em }
+.status b { font-size: 3rem; line-height: 1; letter-spacing: -.06em }
+dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 3.5%; overflow-wrap: anywhere; border-top: 1px solid var(--line) }
+dl div { padding: clamp(12px, 1.5vw, 24px) 7%; border-bottom: 1px solid var(--line) }
+dl div:not(:nth-child(3n)) { border-right: 1px solid var(--line) }
+dd { font-weight: 600; font-size: clamp(.8rem, .98vw, 1rem); margin-top: 7px }
+article button { width: 100%; padding: 1.2rem; background: var(--accent); color: var(--ink); text-align: left; font-size: .94rem; font-weight: 600 }
+article button small { color: #c3dfd3 }
+article button span:last-child { color: #e5ca85; font-size: 1.25rem }
+form { display: grid; gap: 1rem }
+form p { font-size: .89rem; margin: 0 }
+@media (max-width: 930px) {
+  main { grid-template-columns: 1fr; gap: 2rem; max-width: 725px; margin: auto }
+  h1 { font-size: clamp(2rem, 9.7vw, 4rem) }
+  section p { margin-block: 1.2rem }
+  .brand { font-size: .64rem }
+  .primary { padding: .7rem .88rem; font-size: .85rem }
+}
+@media (max-width: 510px) {
+  aside { font-size: .75rem }
+  aside button { min-height: 40px; padding-inline: 8px }
+  header { gap: .4rem }
+  .brand { font-size: .59rem; gap: .4rem }
+  .brand img { width: 26px; height: 26px }
+  header .primary { font-size: .77rem; padding-inline: .5rem }
+  .request { gap: .8rem }
+  article button { padding: 1rem; gap: .5rem; font-size: .85rem }
+  dl { grid-template-columns: 1fr 1fr }
+  dl div:nth-child(n) { border-right: none }
+  dl div:nth-child(odd) { border-right: 1px solid var(--line) }
+}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { PROFILE, REPOSITORY_URL } from '../../data/humanApi.js';
-import { PROJECTS } from '../../data/projects.js';
+import { localizeProjects } from '../../i18n/localize.js';
 import { useLang } from '../../i18n/useLang.js';
 import { CapabilitySection, EvidenceSection, RecommendationSection } from '../HumanApiPage/HumanApiPage.jsx';
 import FitEvaluator from '../HumanApiPage/FitEvaluator.jsx';
@@ -163,7 +163,7 @@ function ProjectVisual({ item, copy }) {
     <div data-reveal="device" data-scroll className={`folio-plate folio-plate--${item.theme}`}>
       <div className="folio-plate__canvas" aria-hidden="true" />
       <div className="folio-plate__browser">
-        <div className="folio-plate__toolbar" aria-hidden="true"><i /><i /><i /><span>{item.domain}</span></div>
+        <div className="folio-plate__toolbar" aria-hidden="true"><i /><i /><i /><span>{item.hostname}</span></div>
         <img src={item.image} alt={title} width="1200" height="750" loading="lazy" decoding="async" />
       </div>
       <img className="folio-plate__phone" src={item.image.replace('.webp', '-mobile.webp')} alt="" width="360" height="650" loading="lazy" decoding="async" />
@@ -172,21 +172,21 @@ function ProjectVisual({ item, copy }) {
 }
 
 function useCaseStudies() {
-  const { lang, home, t } = useEditorial();
+  const { lang, home } = useEditorial();
+  const projects = localizeProjects(lang);
   return cases.map(({ id, theme, sample, [lang]: text }) => {
-    const project = PROJECTS.find((entry) => entry.id === id);
+    const project = projects.find(entry => entry.id === id);
     return {
-      ...project, ...text, languages: lang === 'de' ? project.languages.split(' / ').map(code => t.languages[code]).join(' / ') : project.languages, theme, sample, href: casePath(home, id),
-      projectDomain: project.domain,
-      domain: new URL(project.domain ?? project.url).hostname.replace(/^www\./, ''),
-      image: `/images/studio/${id}${lang === 'ar' && theme !== 'tax' ? '-ar' : ''}.webp`,
+      ...project, ...text, theme, href: casePath(home, id),
+      sample: sample && !project.preview ? sample + '?lang=' + lang : null,
+      hostname: new URL(project.url, 'https://amerkallajo.github.io').hostname.replace(/^www\./, ''),
     };
   });
 }
 
 function SelectedWork() {
   const { copy } = useEditorial();
-  const projects = useCaseStudies();
+  const [garden, ...projects] = useCaseStudies();
   return (
     <section className="folio-selected" id="selected-work" aria-labelledby="selected-title">
       <div className="folio-frame">
@@ -198,8 +198,24 @@ function SelectedWork() {
           <a href="#work" className="folio-inline">{copy.all}<Arrow direction="inline" /></a>
         </div>
         <div className="folio-showcases folio-proof">
-          {projects.map((item, index) => (
-            <article key={item.id} className={`folio-showcase${index === 0 ? ' folio-showcase--lead' : ''}`}>
+          <article className="folio-showcase folio-showcase--lead" id={garden.id}>
+            <div className="folio-showcase__link">
+              <a href={garden.url} aria-label={garden.action}>
+                <ProjectVisual item={garden} copy={copy} />
+              </a>
+              <div data-reveal="caption" className="folio-showcase__caption">
+                <p className="folio-label">{garden.field}</p>
+                <h3 id="selected-victory-garden">{garden.title}</h3>
+                <p>{garden.lead}</p>
+                <div className="garden-actions">
+                  <a className="folio-button" href={garden.url}>{garden.action}<Arrow /></a>
+                  <Link className="folio-inline" to={garden.href}>{copy.caseStudy}<Arrow direction="inline" /></Link>
+                </div>
+              </div>
+            </div>
+          </article>
+          {projects.map(item => (
+            <article key={item.id} className="folio-showcase">
               <Link to={item.href} className="folio-showcase__link" aria-labelledby={`selected-${item.id}`}>
                 <ProjectVisual item={item} copy={copy} />
                 <div data-reveal="caption" className="folio-showcase__caption">
@@ -265,7 +281,7 @@ function Services() {
       </div>
       <div className="folio-services__list">
         {copy.capabilities.map(([title, description, label], index) => {
-          const href = [casePath(home, cases[0].id), casePath(home, cases[1].id), gallery, casePath(home, cases[2].id)][index];
+          const href = [casePath(home, 'afandi-group'), casePath(home, 'uae-tax'), gallery, casePath(home, 'taxi-fuel')][index];
           return (
             <article key={title} onPointerMove={lightCard} data-reveal="service" className="folio-service">
               <div className="folio-service__mark">

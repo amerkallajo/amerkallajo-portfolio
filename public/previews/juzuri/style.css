@@ -1,0 +1,54 @@
+:root { --ink: #143f3a; --jade: #087c68; --forest: #06594d; --paper: #fff6e3; --radius: 22px }
+body { display: flex; flex-direction: column; min-height: 100svh; background: var(--paper) url(meadow.svg) bottom center/max(100%,620px) clamp(96px,14svh,200px) no-repeat }
+header, main { width: min(1180px,88%); margin-inline: auto; padding: 0 }
+header { padding-top: clamp(18px,4vh,42px) }
+.brand, .parents, .ages, .hero a { display: flex; align-items: center; gap: .6em; font-weight: 700 }
+.brand { font-size: 2rem; color: var(--forest); gap: .3em }
+.parents { border: 1.5px solid #235f4e3b; background: #fffdf5b8; padding: .3em 1.25em; border-radius: 30px }
+svg { flex-shrink: 0; width: 1.4em; height: 1.4em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+main { margin-block: auto; padding-block: 36px clamp(110px,14svh,200px) }
+main:focus { outline: none }
+.ages { color: var(--forest); font-size: 1.1rem }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3%; align-items: center }
+.hero > img { width: min(100%,65svh); height: auto; justify-self: center; mask-image: radial-gradient(ellipse 66% 64%,#000 60%,transparent 99%) }
+h1 { margin-top: .2em; font-size: clamp(2.5rem,5.1vw,4.6rem); line-height: 1.18 }
+h1 span { color: var(--jade); position: relative; display: inline-block }
+h1 span::after { content: ''; position: absolute; z-index: -1; height: .14em; bottom: -.03em; left: 0; right: 0; background: #ffcb56; transform: rotate(-2deg); border-radius: 50% }
+h1 + p, h2 + p { color: #425f58; font-size: clamp(1.05rem,1.52vw,1.42rem); max-width: 43ch }
+.cta { font-size: 1.17rem; color: white; min-width: 10em; background: var(--jade); box-shadow: 0 5px var(--forest),0 12px 24px #06594d20 }
+.hero .cta { padding: .84em 1.65em; gap: 1.45em }
+.panel { max-width: 710px; margin-inline: auto }
+.panel h1 { font-size: clamp(1.8rem,3.8vw,3rem); margin-block: .7em }
+.panel h2 { font-size: 1.55rem; margin-block: 1rem }
+.panel p { font-size: 1.17rem; line-height: 1.7; max-width: 56ch }
+.stats { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; justify-content: space-between; font-weight: 700 }
+.stats a { border-radius: 28px; background: #fffefa; border: 1px solid #ddd6c9; padding: .45rem 1rem }
+.stats span { background: #ffe295; border-radius: 28px; padding: .45rem 1rem }
+.card { display: flex; border-radius: 22px; background: #fffefa; border: 2px solid #e4dcc7; box-shadow: 0 4px #e4dcc7; font-weight: 700; justify-content: start; text-align: left; width: 100%; gap: 1rem; padding: 1em; margin-bottom: 1rem }
+.card:hover { text-decoration: none; border-color: var(--jade) }
+.card i { display: grid; font-style: normal; color: var(--forest); background: #daf2dd; border-radius: 15px; flex-shrink: 0; width: 2.45em; height: 2.45em; place-items: center }
+.card:nth-child(even) i { color: #99541a; background: #fff0c1 }
+.card.right { background: #daf2dd; border-color: var(--jade) }
+.card.wrong { background: #ffe7d6; border-color: #bd4d14 }
+.feedback { min-height: 3rem }
+.panel .cta { margin-top: 1rem }
+@media (max-width: 980px) {
+  header, main { width: 92% }
+  .hero .cta { font-size: 1rem; padding: .85rem 1.1rem; min-width: 9em }
+  .actions { gap: .5rem 1rem }
+}
+@media (max-width: 780px) {
+  .hero { display: flex; text-align: center; gap: .6rem }
+  .hero > img { order: -1; width: min(86vw,37svh,350px) }
+  .actions, .ages { justify-content: center }
+  .ages { font-size: 1rem }
+  .brand { font-size: 1.65rem }
+  .brand img { width: 42px; height: 42px }
+  .parents { padding-inline: .85em }
+  .hero h1 { font-size: clamp(2rem,10vw,3.4rem) }
+  main { padding-block: 0 108px }
+  .panel { padding-top: 1.35rem }
+  h1 + p { margin-top: 1.1rem; text-wrap: balance }
+  .actions { margin-top: 1.4rem }
+  .panel p { font-size: 1rem }
+}

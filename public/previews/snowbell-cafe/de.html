@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122e37">
+  <meta name="robots" content="noindex">
+  <title>Snowbell Café · Weihnachtsnächte</title>
+  <meta name="description" content="Führe ein kleines Café durch zwölf Weihnachtsnächte. Empfange deine Waldgäste, koche neun Gerichte und baue dein Café aus.">
+  <!-- The original game owns all assets, scripts and game saves. Only its locale is replaced. -->
+  <base href="https://amerkallajo.github.io/snowbell-cafe/">
+  <link rel="icon" href="art/bell.webp">
+  <link rel="preload" href="art/cover.webp" as="image">
+  <link rel="stylesheet" href="style.css?v=music2">
+  <link rel="stylesheet" href="play.css">
+  <link rel="stylesheet" href="kitchen.css">
+  <style>
+    /* The original game's Latin type and left-to-right layout are scoped to English. */
+    :root[lang=de] { --body: Nunito, sans-serif; --hand: Fraunces, serif; --display: Nunito, sans-serif }
+    /* Keep the unscaled game board out of the phone's layout viewport. */
+    #stage { position: fixed }
+    #nextSong .icon, .songline button svg { transform: scaleX(-1) }
+    .logo h1 { font: 400 84px/1.35 Berkshire, Georgia, serif }
+    .logo h3 { font: 900 30px/1.75 Fraunces, Georgia, serif; letter-spacing: 1px }
+    .ribbon, .night h2, .calendar h2 { font-weight: 900 }
+    .calendar { border-radius: 27px 8px 8px 27px }
+    .calendar h2 { font-size: 37px; line-height: 2 }
+    .night { border-radius: 8px 27px 27px 8px; background: linear-gradient(90deg, #d1a96c, #ffedc5 7%, #fff5d8 55%, #ffefc7 93%, #ffdfa4) }
+    .target > span+span { border-left: 2px solid #b88e56; border-right: 0 }
+    .modes .icon { margin: 0 6px 0 0 }
+    .stars { direction: ltr }
+    .tableChoice b { margin: 0 10px 0 0 }
+    .night p { font-size: 19px; line-height: 1.3 }
+    .directions { text-align: left }
+    .directions > div { font-size: 19px; line-height: 1.32 }
+    .songline { font-size: 20px }
+    .village h2 { font: 400 61px/1.18 Berkshire, Georgia, serif; margin: 15px auto 8px }
+    .options span:after { right: 35px }
+    .options button[aria-checked=true] span:after { right: 4px }
+    .kitchen .k-control h3 { font-size: 26px; text-wrap: balance }
+    .kitchen .k-instruction { width: 310px; font-size: 19px }
+    .kitchen .k-action { font-size: 23px }
+    .kitchen .k-steps span { font-size: 18px }
+    .kitchen .k-steps i { min-width: 20px }
+    .return { position: absolute; z-index: 3; bottom: 30px; right: 34px; text-decoration: none }
+    #stage:not([data-page=title]) .return, #stage:has(#screen[inert]) .return { display: none }
+    @media (max-aspect-ratio: 4/5) {
+      #rotate { font-size: clamp(14px, 4vw, 21px); padding: 8px; line-height: 1.3 }
+      #rotate img { display: none }
+      #rotate small { font-size: clamp(12px, 3vw, 17px) }
+      body:has(#stage[data-page=title]) #rotate { top: auto; bottom: 17vw }
+      #stage[data-page=title] #scene:after { background: linear-gradient(transparent, #0715236b 27% 75%, transparent) }
+      .titleRadio { max-width: 470px }
+      .titleRadio #listen { line-height: 1.1; font-size: 20px; min-width: 0 }
+      #listen span, #nextSong { flex-shrink: 0 }
+      #stage[data-page=title] .welcome { left: 50%; top: 50%; translate: -50% -50%; scale: 2 }
+      #stage[data-page=title] .titleRadio { top: 80px; scale: 1.55; transform-origin: left center }
+      #stage[data-page=title] .corner { top: 80px; scale: 1.55; transform-origin: right center }
+      .panel { scale: 1.4 }
+      .preferences, .survival { scale: 1.85 }
+      .kitchen { scale: 1.6 }
+      #stage[data-page=map] #scene:after { backdrop-filter: none; background: #05192388 }
+      .return { scale: 1.8; transform-origin: right bottom; bottom: 52px }
+    }
+    @media (max-aspect-ratio: 3/5) {
+      .album { width: 650px; height: 1280px; top: 55%; flex-direction: column; translate: -50% -50%; transform: none; scale: 1.35 }
+      .album > div { width: 100%; height: 50%; border-radius: 20px }
+      .topnav { top: calc(55% - 960px) }
+    }
+    @media (max-aspect-ratio: 1/2) {
+      .album { scale: 1.75 }
+      .topnav { top: calc(55% - 1230px) }
+    }
+    @media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 4/5) {
+      #stage[data-page=title] .welcome { scale: 1.75 }
+      #rotate small { display: none }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #effects, #snow { display: none }
+      .appear, .finial img, .village { animation: none }
+    }
+  </style>
+</head>
+<body>
+  <aside id="rotate" aria-live="polite"><img src="art/bell.webp" alt=""><b></b><small></small></aside>
+  <main id="stage">
+    <div id="scene"></div>
+    <div id="snow"></div>
+    <div id="screen">
+      <div class="welcome"><div class="logo"><h1>Snowbell Café</h1></div>
+        <a class="btn" href="?lang=en">Originalspiel öffnen</a>
+      </div>
+    </div>
+    <div id="worktop" hidden><div id="kroot"></div></div>
+    <div id="overlay" hidden></div>
+    <div id="effects"></div>
+    <div id="notice" role="status"></div>
+    <a class="return btn" href="https://amerkallajo.github.io/portfolio/de/#demos">← Portfolio</a>
+  </main>
+
+  <script>
+    'use strict';
+    document.querySelector('.return').href = new URL('/portfolio/de/#demos', location.href);
+    document.querySelector('.return').hidden = window.self !== window.top;
+    const ar = false;
+    function switchLanguage() {
+      location.assign(new URL('?lang=en', document.baseURI));
+    }
+
+    const german = {
+      // radio.js
+      "Two Cups by the Window": "Zwei Tassen am Fenster",
+      "Christmas Wishes": "Weihnachtswünsche",
+      "Cinnamon Street": "Zimtgasse",
+      "Snow Lanterns": "Schneelaternen",
+      "Midnight Chimes": "Mitternachtsglocken",
+      "Silent Night": "Stille Nacht",
+      // cafe.js
+      "Hot Chocolate": "Heiße Schokolade",
+      "Berry Pancakes": "Beeren-Pancakes",
+      "Pumpkin Soup": "Kürbissuppe",
+      "Gingerbread Stars": "Lebkuchensterne",
+      "Margherita Pizza": "Pizza Margherita",
+      "Strawberry Cake": "Erdbeertorte",
+      "Strawberry Donuts": "Erdbeer-Donuts",
+      "Tomato Pasta": "Tomatenpasta",
+      "1 guest": "1 Gast",
+      "2 guests": "2 Gäste",
+      "3 guests": "3 Gäste",
+      "4 guests": "4 Gäste",
+      "First Cup": "Die erste Tasse",
+      "Take your time with the first guest. Save the bigger tables for families.": "Lass dir beim ersten Gast Zeit. Halte die großen Tische für Familien frei.",
+      "Berry Morning": "Beerenduft",
+      "Flip when the arrow reaches green. If you miss, try the same step again.": "Wende den Pancake bei Grün. Wenn du danebenliegst, versuch es noch einmal.",
+      "By the Fire": "Am Kamin",
+      "The skaters want soup. Let the chef start a second order while you cook.": "Die Eisläufer möchten Suppe. Der Koch kann schon das zweite Gericht zubereiten.",
+      "Sugar Stars": "Zuckersterne",
+      "Bake gingerbread stars. Crown guests tip extra for quick service.": "Backe Lebkuchensterne. Gäste mit Krone geben bei schneller Bedienung mehr Trinkgeld.",
+      "Family Feast": "Familienfest",
+      "Burgers bring the whole family. Match party and table sizes for bigger tips.": "Heute gibt es Burger! Passt die Gruppe genau an den Tisch, gibt es mehr Trinkgeld.",
+      "Pizza Night": "Pizzaabend",
+      "Watch the oven. Take the pizza out on green and keep your streak going.": "Achte auf den Ofen. Hol die Pizza bei Grün heraus, damit deine Serie hält.",
+      "Pink Frosting": "Rosa Zuckerguss",
+      "The choir wants strawberry donuts. Perfect dishes charge the Joy Bell.": "Der Chor wünscht sich Erdbeer-Donuts. Perfekte Gerichte laden die Glücksglocke auf.",
+      "Snowbell Cake": "Die Wintertorte",
+      "The last winter berries are here. Decorate the café’s signature cake.": "Die letzten Winterbeeren sind da. Verziere damit die berühmte Torte des Cafés.",
+      "Italian Supper": "Bella Italia",
+      "Pasta is on the menu. Time the boil and finish with fresh basil.": "Heute gibt es Pasta. Gieß sie rechtzeitig ab und gib frisches Basilikum dazu.",
+      "Last Train": "Der letzte Zug",
+      "The train is late and guests are in a hurry. Ring the Joy Bell before they leave.": "Der Zug hat Verspätung. Läute die Glücksglocke, bevor deine Gäste ungeduldig gehen.",
+      "Christmas Eve": "Heiligabend",
+      "Big parties are on their way. Watch the family tables and the chef’s timer.": "Große Gruppen sind unterwegs. Achte auf die Familientische und die Küchenuhr.",
+      "Christmas Night": "Weihnachtsnacht",
+      "Nine dishes and a village full of guests. Earn one last star to light up the tree!": "Neun Gerichte für das ganze Dorf. Noch ein Stern, dann leuchtet der Baum!",
+      "Endless Night": "Endlose Nacht",
+      "Fireplace": "Kamin",
+      "Guests wait 25% longer.": "Die Gäste warten 25 % länger.",
+      "Copper Tools": "Kupferbesteck",
+      "Hold to finish tasks faster.": "Du musst die Taste kürzer halten.",
+      "Serving Set": "Serviergeschirr",
+      "Earn 3 extra coins per table.": "Pro Tisch gibt es 3 Münzen extra.",
+      "Wood Oven": "Holzofen",
+      "The chef takes 7 seconds instead of 11.": "Der Koch braucht nur 7 statt 11 Sekunden.",
+      "Golden Bell": "Goldene Glocke",
+      "Charge the bell with just 2 perfect dishes.": "Schon 2 perfekte Gerichte laden die Glocke auf.",
+      "Coffee Machine": "Kaffeemaschine",
+      "Guests finish eating a second sooner.": "Die Gäste essen eine Sekunde schneller.",
+      "Could not save your progress on this device.": "Dein Fortschritt konnte auf diesem Gerät nicht gespeichert werden.",
+      "Turn your phone sideways": "Dreh dein Handy ins Querformat",
+      "See every table and the kitchen at once.": "So siehst du alle Tische und die Küche auf einmal.",
+      "Exit fullscreen": "Vollbild beenden",
+      "Fullscreen": "Vollbild",
+      "Fullscreen is unavailable in this browser.": "Dieser Browser unterstützt kein Vollbild.",
+      "Press F11 to exit fullscreen.": "Drücke F11, um den Vollbildmodus zu beenden.",
+      "Try F11 for fullscreen.": "Versuche es mit F11 für Vollbild.",
+      "Close": "Schließen",
+      "ar": "en",
+      "rtl": "ltr",
+      "العربية": "English",
+      "Settings": "Einstellungen",
+      "Village celebration": "Dorffest",
+      "Santa’s bell": "Glocke des Weihnachtsmanns",
+      "Next track": "Nächstes Lied",
+      "Christmas Nights": "Weihnachtsnächte",
+      "Continue": "Weiterspielen",
+      "Play": "Spielen",
+      "Recipe Book": "Rezeptbuch",
+      "How to play": "Spielanleitung",
+      "Winter Music Box": "Winterspieluhr",
+      "Play holiday music": "Weihnachtsmusik",
+      "Pause music": "Musik pausieren",
+      "Merry Christmas!": "Frohe Weihnachten!",
+      "Twelve nights, nine recipes and a whole village of happy guests. The tree is lit!": "Zwölf Nächte, neun Rezepte und ein ganzes Dorf voller glücklicher Gäste. Der Baum leuchtet!",
+      "Back to the village": "Zurück ins Dorf",
+      "Home": "Startseite",
+      "Recipes": "Rezepte",
+      "Upgrades": "Ausbau",
+      "Night": "Nacht",
+      "of 12": "von 12",
+      " · Best ": " · Rekord ",
+      "Goal": "Ziel",
+      "guests": "Gäste",
+      "No timer": "Ohne Uhr",
+      "Table count": "Anzahl der Tische",
+      "Tables": "Tische",
+      "tables": "Tische",
+      "Game mode": "Spielmodus",
+      "Timed": "Auf Zeit",
+      "Cozy": "Gemütlich",
+      "Rush Hour": "Stoßzeit",
+      "No timer. Guests wait as long as you need.": "Ohne Zeitlimit. Die Gäste warten auf dich.",
+      "Faster arrivals, less time and trickier recipes.": "Mehr Gäste, weniger Zeit, kniffligere Rezepte.",
+      "Collect the bill before time runs out.": "Kassiere, bevor die Zeit abläuft.",
+      "Play again": "Nochmal spielen",
+      "Open the café": "Café öffnen",
+      "Practice any recipe. Earn its star with a perfect run.": "Übe ein Rezept und hol dir für eine fehlerfreie Runde einen Stern.",
+      "Perfect dish, Chef!": "Perfekt gekocht!",
+      "Try again without mistakes to earn the star.": "Versuch es ohne Fehler, um den Stern zu bekommen.",
+      "Café Upgrades": "Café ausbauen",
+      "Balance": "Guthaben",
+      "Upgrades last for every night.": "Jede Verbesserung bleibt dir erhalten.",
+      "Owned": "Gekauft",
+      "Paused": "Pause",
+      "Next": "Weiter",
+      "Music volume": "Lautstärke",
+      "Music": "Musik",
+      "Sound effects": "Soundeffekte",
+      "Reduce motion": "Weniger Bewegung",
+      " Fullscreen": " Vollbild",
+      " How to play": " Spielanleitung",
+      " Restart": " Neustart",
+      "Leave night": "Nacht verlassen",
+      "Resume": "Weiterspielen",
+      "Done": "Fertig",
+      "Tap a party and then a table, or drag them there. An exact fit earns a bigger tip.": "Tippe auf die Gruppe und dann auf einen Tisch oder ziehe sie dorthin. Passt sie genau, gibt es mehr Trinkgeld.",
+      "Each party shares a dish. Tap Take order, then Cook.": "Jede Gruppe teilt ein Gericht. Tippe auf „Bestellung“ und dann auf „Kochen“.",
+      "Stop the arrow on green. Retry if you miss. A chef can help from night 3.": "Stoppe den Pfeil bei Grün. Du darfst es erneut versuchen. Ab Nacht 3 hilft der Koch.",
+      "Serve the dish. When the guests finish, tap the coins to clear the table.": "Serviere das Essen. Sind die Gäste fertig, tippe zum Kassieren auf die Münzen.",
+      "Crown guests are in a hurry. Serve them above half patience for 12 extra coins.": "Gäste mit Krone haben es eilig. Bediene sie vor Ablauf der halben Wartezeit für 12 Münzen extra.",
+      "Perfect dishes charge the Joy Bell. Ring it to restore everyone’s patience.": "Perfekte Gerichte laden die Glücksglocke auf. Läute sie, damit alle wieder Geduld haben.",
+      "Got it": "Verstanden",
+      "Rising pace": "Immer schneller",
+      "No closing time. Guests arrive faster and faster. The night ends when three parties leave unserved.": "Heute gibt es keine Sperrstunde. Die Gäste kommen immer schneller. Gehen drei Gruppen ohne Essen, ist die Nacht vorbei.",
+      "Best score": "Bestleistung",
+      "Start challenge": "Los geht’s",
+      "Turn on sound effects to hear Santa’s bell.": "Aktiviere die Soundeffekte, um die Glocke des Weihnachtsmanns zu hören.",
+      "Restart this night?": "Nacht neu starten?",
+      "Leave the café?": "Café verlassen?",
+      "You will lose this round’s earnings only.": "Nur die Einnahmen dieser Runde gehen verloren.",
+      "Back": "Zurück",
+      "Confirm": "Bestätigen",
+      "Setting the tables": "Tische decken",
+      "Loading the café… The clock will wait.": "Das Café lädt … Die Uhr wartet auf dich.",
+      "Connection interrupted": "Verbindung unterbrochen",
+      "Some café pictures could not load. Check your connection and try again.": "Einige Bilder konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
+      "Try again": "Nochmal versuchen",
+      // play.js
+      "Crown guest": "Gast mit Krone",
+      "Table ": "Tisch ",
+      "Reading the menu": "Liest die Karte",
+      "Take order": "Bestellung",
+      "Cook": "Kochen",
+      "Chef at work": "Koch am Werk",
+      "Serve": "Servieren",
+      "Eating": "Beim Essen",
+      "Collect payment": "Kassieren",
+      "Night ": "Nacht ",
+      " · Rush Hour": " · Stoßzeit",
+      "coins": "Münzen",
+      "Orders served": "Serviert",
+      "Parties arrived": "Angekommen",
+      "Full screen": "Vollbild",
+      "Pause and settings": "Pause und Einstellungen",
+      "At the door": "Am Eingang",
+      "Kitchen": "Küche",
+      "Ring the Joy Bell to restore everyone’s patience": "Läute die Glücksglocke, damit alle Gäste wieder Geduld haben",
+      ", Crown guest": ", Gast mit Krone",
+      "All guests arrived": "Alle sind da",
+      " On their way": " Unterwegs",
+      " Menu": " Karte",
+      "Table": "Tisch",
+      "Chef": "Koch",
+      "Ask the chef to cook this dish": "Lass den Koch dieses Gericht zubereiten",
+      "Waiting for orders": "Noch keine Bestellungen",
+      "Ring bell": "Läuten",
+      "Joy Bell": "Glücksglocke",
+      "Happy streak": "Glücksserie",
+      "No table fits. Collect a bill or pick another party.": "Kein Platz. Kassiere oder wähle eine andere Gruppe.",
+      "Choose a glowing table. Red is best for one.": "Wähle einen leuchtenden Tisch. Rot passt für einen Gast.",
+      "Pick a table for two or more. Green is best.": "Wähle einen Tisch für mindestens zwei. Grün passt genau.",
+      "Choose blue for three or purple for four.": "Blau passt für drei, Lila für vier Gäste.",
+      "Seat this party at a purple table for four.": "Wähle für diese Gruppe einen lila Vierertisch.",
+      "Tap the coins to collect payment and clear the table.": "Tippe zum Kassieren und Abräumen auf die Münzen.",
+      "Order ready! Tap “Serve” to deliver it.": "Fertig! Tippe auf „Servieren“, um das Essen zu bringen.",
+      "Tap “Take order” at the table.": "Tippe am Tisch auf „Bestellung“.",
+      "Tap “Cook” in the kitchen to start the dish.": "Tippe in der Küche auf „Kochen“, um loszulegen.",
+      "Cook it yourself or ask the chef to help.": "Koche selbst oder bitte den Koch um Hilfe.",
+      "Give your first guest a moment to choose.": "Lass deinem ersten Gast kurz Zeit für die Auswahl.",
+      "Once your guest finishes, tap the coins to collect.": "Tippe nach dem Essen zum Kassieren auf die Münzen.",
+      "Ring the Joy Bell to restore everyone’s patience!": "Läute die Glücksglocke für mehr Geduld!",
+      "Serve the Crown guest quickly for 12 extra coins!": "Bediene den Gast mit Krone schnell für 12 Münzen extra!",
+      "Welcome! Tap the bunny at the door.": "Willkommen! Tippe auf das Häschen am Eingang.",
+      "Tap a party, then a table, or drag them to their seats.": "Tippe auf die Gruppe und den Tisch oder ziehe sie zum Platz.",
+      "The chef is cooking. Check the other tables.": "Der Koch ist am Werk. Schau nach den anderen Tischen.",
+      "Collect payment when your guests finish eating.": "Kassiere, wenn deine Gäste fertig sind.",
+      "Your guests are reading the menu.": "Deine Gäste lesen die Speisekarte.",
+      "More guests are on the way…": "Weitere Gäste sind unterwegs …",
+      " of ": " von ",
+      "Tutorial": "Einführung",
+      "Three stars!": "Drei Sterne!",
+      "Next star ": "Nächster Stern ",
+      "Goal ": "Ziel ",
+      "This table is too small. Choose a larger one.": "Der Tisch ist zu klein. Wähle einen größeren.",
+      "Wait for guests at the door.": "Warte auf Gäste am Eingang.",
+      "They’re still choosing.": "Deine Gäste wählen noch aus.",
+      "The chef will be ready in ": "Der Koch ist fertig in ",
+      " s.": " Sek.",
+      "Perfect! ": "Perfekt! ",
+      "All guests are patient again!": "Alle Gäste sind wieder geduldig!",
+      "Crown bonus ": "Kronenbonus ",
+      "Enjoy!": "Guten Appetit!",
+      "Great job, chef!": "Prima gekocht!",
+      "Great job! The clock starts now.": "Gut gemacht! Die Uhr läuft ab jetzt.",
+      "Left early": "Abgereist",
+      "Closing time": "Feierabend",
+      "Try again?": "Noch einmal?",
+      "Brilliant, chef!": "Spitze!",
+      "Well done!": "Gut gemacht!",
+      "Try sharing orders with the chef.": "Überlass dem Koch ein paar Bestellungen.",
+      "Try Cozy mode on the nights screen.": "Versuch es im Modus „Gemütlich“ im Kalender.",
+      "New high score!": "Neuer Rekord!",
+      "Personal best ": "Deine Bestleistung ",
+      "Three stars! The village loved your cooking.": "Drei Sterne! Das ganze Dorf schwärmt von deinem Essen.",
+      "Next star at ": "Nächster Stern bei ",
+      " coins.": " Münzen.",
+      "Perfect dishes": "Perfekte Gerichte",
+      "Longest happy streak": "Längste Glücksserie",
+      "Parties lost": "Verlorene Gruppen",
+      "of ": "von ",
+      "Upgrade funds": "Für den Ausbau",
+      "Nights": "Nächte",
+      " Replay": " Nochmal",
+      "Next night": "Nächste Nacht",
+      // kitchen.js
+      "Pour": "Gießen",
+      "Fill the mug": "Fülle die Tasse",
+      "Cream": "Sahne",
+      "Swirl the cream": "Gib Sahne dazu",
+      "Swirl": "Sprühen",
+      "Sprinkle": "Streuen",
+      "Add chocolate": "Schokolade dazu",
+      "Whisk": "Rühren",
+      "Whisk the batter": "Verrühre den Teig",
+      "Flip": "Wenden",
+      "Flip the pancake": "Wende den Pancake",
+      "Berries": "Beeren",
+      "Add the berries": "Verteile die Beeren",
+      "Add berries": "Beeren dazu",
+      "Chop": "Schneiden",
+      "Dice the pumpkin": "Würfle den Kürbis",
+      "Stir": "Rühren",
+      "Stir the soup": "Rühre die Suppe um",
+      "Finish": "Fertigstellen",
+      "Turn off the heat": "Schalte den Herd aus",
+      "Turn off heat": "Herd aus",
+      "Cut": "Ausstechen",
+      "Cut out stars": "Stich Sterne aus",
+      "Cut a star": "Stern ausstechen",
+      "Bake": "Backen",
+      "Bake until golden": "Goldbraun backen",
+      "Take out": "Herausholen",
+      "Ice": "Glasur",
+      "Pipe the icing": "Trage den Zuckerguss auf",
+      "Decorate": "Verzieren",
+      "Spread": "Streichen",
+      "Spread the sauce": "Verteile die Soße",
+      "Toppings": "Belag",
+      "Cheese and basil": "Käse und Basilikum",
+      "Add toppings": "Belegen",
+      "Bake the pizza": "Backe die Pizza",
+      "Stack": "Schichten",
+      "Add a layer": "Lege eine Schicht auf",
+      "Frost": "Bestreichen",
+      "Spread the cream": "Verteile die Creme",
+      "Add strawberries": "Verteile die Erdbeeren",
+      "Add a berry": "Beere dazu",
+      "Grill": "Grillen",
+      "Grill the patty": "Grille das Patty",
+      "Lift the patty": "Patty anheben",
+      "Pickles": "Gurken",
+      "Add pickles": "Belege es mit Gurken",
+      "Add a slice": "Scheibe dazu",
+      "Bun": "Brötchen",
+      "Top with the bun": "Setze das Brötchen auf",
+      "Press": "Drücken",
+      "Fry": "Frittieren",
+      "Fry until golden": "Goldbraun frittieren",
+      "Glaze": "Glasieren",
+      "Glaze the donuts": "Glasiere die Donuts",
+      "Sprinkles": "Streusel",
+      "Add sprinkles": "Verteile die Streusel",
+      "Stir the pasta": "Rühre die Pasta um",
+      "Drain": "Abgießen",
+      "Drain the pasta": "Gieße die Pasta ab",
+      "Basil": "Basilikum",
+      "Add basil": "Verteile das Basilikum",
+      "Add a leaf": "Blatt dazu",
+      "Hold the button or drag over the food.": "Halte die Taste gedrückt oder ziehe über das Essen.",
+      "Tap when the needle is in the green zone.": "Tippe, wenn der Zeiger im grünen Bereich ist.",
+      "Tap each spot or press the button 3 times.": "Tippe auf jeden Punkt oder drücke die Taste 3-mal.",
+      "Tap each spot or press the button 4 times.": "Tippe auf jeden Punkt oder drücke die Taste 4-mal.",
+      "Wait for the needle to reach green.": "Warte, bis der Zeiger im grünen Bereich ist.",
+      "Tap a spot with a dotted outline.": "Tippe auf einen gestrichelten Kreis.",
+      "Perfect!": "Perfekt!",
+      "Ready!": "Fertig!",
+      "Great!": "Prima!",
+    };
+
+    // The café asks for individual labels and arrays of dishes, modes or guest counts.
+    function tr(label) {
+      if (Array.isArray(label)) return label.map(tr);
+      if (Object.hasOwn(german, label)) return german[label];
+      const missing = /^You were (\d+) coins? short\. $/.exec(label);
+      if (missing) return missing[1] === '1' ? 'Dir fehlte eine Münze. ' : 'Dir fehlten ' + missing[1] + ' Münzen. ';
+      return label.replace(/^Practice · /, 'Üben · ').replace(/^Step (\d) of 3$/, 'Schritt $1 von 3');
+    }
+
+    // The kitchen has its own private text lookup. Translate only its visible labels
+    // when it changes steps, leaving the animated SVG and pointer targets intact.
+    const kitchenRoot = document.getElementById('kroot');
+    new MutationObserver(changes => {
+      if (!changes.some(change => !change.target.closest('.k-work, .k-meter'))) return;
+      const panel = kitchenRoot.querySelector('.k-page');
+      if (!panel) return;
+      panel.lang = 'de';
+      for (const element of panel.querySelectorAll('h2, h3, .k-step, .k-instruction, .k-action, .k-steps span')) {
+        for (const node of element.childNodes) {
+          if (node.nodeType === Node.TEXT_NODE) node.data = tr(node.data);
+        }
+      }
+      panel.setAttribute('aria-label', panel.querySelector('h2').textContent);
+      panel.querySelector('.k-close').setAttribute('aria-label', tr('Back'));
+    }).observe(kitchenRoot, { childList: true, subtree: true });
+  </script>
+  <script src="radio.js?v=music2"></script>
+  <script src="sound.js?v=music2"></script>
+  <script src="kitchen.js"></script>
+  <script src="cafe.js?v=music2"></script>
+  <script src="play.js"></script>
+</body>
+</html>

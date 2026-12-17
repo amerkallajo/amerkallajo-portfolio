@@ -1,5 +1,5 @@
-// The first six tiles lead to a usable example in the visitor's language.
-// The complete index keeps its original project IDs for shared links.
+// The tiles lead to full demos in the visitor's language. The project index
+// also includes translated interactive previews of single-language projects.
 export const features = {
   en: ['damablitz', 'sabone', 'riwaq-medical', 'easy-food', 'freela-admin', 'campaigns'],
   de: ['damablitz', 'tatiana-garder', 'suz-reinigung', 'eyad', 'suz-contracts', 'campaigns'],
@@ -8,28 +8,52 @@ export const features = {
 
 const queryLanguage = new Set([
   'rillo', 'luma-atelier', 'afandi-group', 'snowbell-cafe', 'easy-food',
-  'riwaq-medical', 'sabone', 'freela-admin', 'taxi-fuel',
+  'riwaq-medical', 'sabone', 'freela-admin', 'taxi-fuel', 'uae-tax',
 ]);
-const arabicPreview = new Set([
-  'luma-atelier', 'snowbell-cafe', 'easy-food', 'riwaq-medical', 'sabone',
-  'freela-admin', 'damablitz',
-]);
+const studio = new Set(['victory-garden', 'afandi-group', 'uae-tax', 'taxi-fuel']);
 
-// Some demos use a localized directory. Others accept an explicit setting
-// which takes precedence over a previous visit or the browser language.
+function originalDemo({ id, url }, lang) {
+  if (queryLanguage.has(id)) return url + '?lang=' + lang;
+  if (id === 'victory-garden') return url + lang + '.html?view=night';
+  if (id === 'damablitz' && lang !== 'ar') return url + lang + '/';
+  if (id === 'eyad') return url + lang + '/';
+  return url;
+}
+
+function screenshot({ id, image }, lang, translated) {
+  if (studio.has(id)) return '/images/studio/' + id + (lang === 'en' ? '' : '-' + lang) + '.webp';
+  if (id === 'swarm') return '/images/work/swarm-' + lang + '.webp';
+  if (id === 'rillo') return '/images/work/rillo-poster-' + lang + '.webp';
+  if (translated) return '/images/work/' + id + '-' + lang + '.webp';
+  if (id === 'eyad' && lang === 'ar') return '/images/work/eyad-ar.webp';
+  if (lang !== 'en' && (queryLanguage.has(id) || id === 'damablitz')) {
+    return image.replace('.webp', '-' + lang + '.webp');
+  }
+  return image;
+}
+
+// Resolve the link, image and available original languages together for the
+// archive, featured projects, case pages, social previews and static build.
 export function previewLinks(project, lang) {
-  const { id, url, image } = project;
+  const { id } = project;
   const codes = project.languages.split(' / ');
-  const preferred = lang.toUpperCase();
-  const locale = codes.includes(preferred) ? lang : codes.includes('EN') ? 'en' : codes[0].toLowerCase();
-  let destination = url;
-  if (queryLanguage.has(id)) destination = url + '?lang=' + locale;
-  if (id === 'damablitz' && lang !== 'ar') destination = url + lang + '/';
-  if (id === 'eyad') destination = url + (lang === 'ar' ? 'ar/' : 'de/');
-  let preview = image;
-  if (locale === 'ar' && arabicPreview.has(id)) preview = image.replace('.webp', '-ar.webp');
-  if (locale === 'de' && ['damablitz', 'luma-atelier'].includes(id)) preview = image.replace('.webp', '-de.webp');
-  if (locale === 'ar' && ['afandi-group', 'taxi-fuel'].includes(id)) preview = '/images/studio/' + id + '-ar.webp';
-  if (locale === 'ar' && id === 'eyad') preview = '/images/work/eyad-ar.webp';
-  return { url: destination, image: preview, codes, locale };
+  const germanGame = id === 'snowbell-cafe' && lang === 'de';
+  const translated = !codes.includes(lang.toUpperCase()) || !project.url;
+  const fallback = codes.includes('EN') ? 'en' : codes[0].toLowerCase();
+  const originalLocale = translated || germanGame ? fallback : lang;
+  const originalUrl = originalDemo(project, originalLocale);
+  const home = lang === 'ar' ? '/' : '/portfolio/' + lang + '/';
+  // External client sites may support fewer languages than the demos.
+  const siteLocale = { 'afandi-group': 'ar', 'suz-reinigung': 'de' }[id] ?? originalLocale;
+  const site = id === 'uae-tax' ? project.domain + '?lang=' + lang : project.domain;
+  const preview = translated ? '/previews/' + id + '/' + lang + '.html' : null;
+  let url = originalUrl;
+  if (preview) url = home + 'preview/' + id + '/';
+  if (germanGame) url = '/previews/snowbell-cafe/de.html';
+  return {
+    domain: siteLocale === lang ? site : undefined,
+    demo: Boolean(project.domain || preview || project.status === 'demo'),
+    codes, locale: lang, originalLocale, originalUrl, url, preview,
+    image: screenshot(project, lang, translated),
+  };
 }

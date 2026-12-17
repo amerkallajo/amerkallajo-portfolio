@@ -112,13 +112,10 @@ export function CasePreview({ item, copy }) {
   const { lang } = useLang();
   const ui = labels[lang];
   const [device, setDevice] = useState('desktop');
-  const [language, setLanguage] = useState(lang === 'ar' ? 'ar' : 'en');
-  const bilingual = item.theme !== 'tax';
-  const base = '/images/studio/' + item.id + (bilingual && language === 'ar' ? '-ar' : '');
   const mobile = device === 'mobile';
-  const url = bilingual ? item.url + '?lang=' + language : item.url;
-  const action = item.projectDomain ? copy.demo : copy.live;
-  const imageLabel = [copy.screenshot(item.title), ui[device], bilingual ? language.toUpperCase() : ''].join(' ');
+  const image = mobile ? item.image.replace('.webp', '-mobile.webp') : item.image;
+  const action = item.action ?? (item.demo ? copy.demo : copy.live);
+  const imageLabel = [copy.screenshot(item.title), ui[device]].join(' · ');
   return (
     <div className="preview-intro">
       <header className="folio-case__header">
@@ -126,14 +123,14 @@ export function CasePreview({ item, copy }) {
         <h1 className="folio-display">{item.title}</h1>
         <p>{item.lead}</p>
         <div className="folio-case__links">
-          <a className="folio-button folio-button--accent" href={url}>{action}<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 14 14 4M5 4h9v9" /></svg></a>
-          {item.projectDomain && <a className="folio-inline" href={item.projectDomain}>{copy.live}</a>}
+          <a className="folio-button folio-button--accent" href={item.url}>{action}<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 14 14 4M5 4h9v9" /></svg></a>
+          {item.domain && <a className="folio-inline" href={item.domain} hrefLang={lang}>{copy.live}</a>}
           {item.source && <a className="folio-inline" href={item.source}>{copy.source}</a>}
         </div>
       </header>
       <div className="preview">
-        <a href={url} className={`preview__art preview__art--${item.theme}`} data-device={device} aria-label={action + ' · ' + imageLabel}>
-          <img key={base + device} src={base + (mobile ? '-mobile' : '') + '.webp'} alt={imageLabel} decoding="async" />
+        <a href={item.url} className={`preview__art preview__art--${item.theme}`} data-device={device} aria-label={action + ' · ' + imageLabel}>
+          <img key={image} src={image} alt={imageLabel} decoding="async" />
         </a>
         <div className="preview__controls" role="group" aria-label={ui.preview}>
           <div>
@@ -141,11 +138,6 @@ export function CasePreview({ item, copy }) {
               <button key={id} type="button" aria-pressed={device === id} onClick={() => setDevice(id)}>{ui[id]}</button>
             )}
           </div>
-          {bilingual && <div dir="ltr">
-            {['en', 'ar'].map(id =>
-              <button key={id} type="button" lang={id} aria-pressed={language === id} onClick={() => setLanguage(id)}>{id === 'ar' ? 'العربية' : 'English'}</button>
-            )}
-          </div>}
         </div>
       </div>
     </div>

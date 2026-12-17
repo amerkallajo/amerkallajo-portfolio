@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Road Cost · Fahrtkostenrechner</title>
+  <link rel="stylesheet" href="../studies.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="costs.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h9a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9"/></symbol>
+    <symbol id="car" viewBox="0 0 24 24"><path d="m4 10 2-6h12l2 6M4 17v3m16-3v3M3 9h18M6 13h2m8 0h2"/><rect x="2" y="9" width="20" height="8" rx="2"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10V6q0-3 3-3h11v3m4 5h-5a2 2 0 0 0 0 4h5"/></symbol>
+    <symbol id="fuel" viewBox="0 0 24 24"><path d="M3 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M1 21h14M3 10h10m0 3h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V7l-4-4M18 5v4h3"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="icon.png" alt="" width="38" height="38"><div>Road Cost<span>.</span><small>Fahrtkostenrechner</small></div></div>
+    <nav aria-label="Werkzeuge">
+      <button data-field="distance"><svg aria-hidden="true"><use href="#route"/></svg>Rechner</button>
+      <button data-field="vehicle"><svg aria-hidden="true"><use href="#car"/></svg>Fahrzeuge</button>
+      <button data-field="tolls"><svg aria-hidden="true"><use href="#wallet"/></svg>Ausgaben</button>
+    </nav>
+    <button id="reset">Zurücksetzen</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="tag"><svg aria-hidden="true"><use href="#route"/></svg>Fahrt planen</div>
+      <h1>Kosten kennen, <span>bevor Sie starten.</span></h1>
+      <p>Schätzen Sie den Kraftstoffbedarf, vergleichen Sie Fahrzeuge und behalten Sie die Fahrtkosten im Blick.</p>
+      <div class="trip">
+        <div>
+          <div class="bar"><label for="slider">Einfache Strecke</label><strong id="km"></strong></div>
+          <input type="range" min="1" max="200" value="20" id="slider">
+        </div>
+        <div class="estimate">
+          <svg aria-hidden="true"><use href="#fuel"/></svg>
+          <div><small id="consumption"></small><strong id="litres" aria-live="polite"></strong></div>
+        </div>
+        <button data-field="distance" class="primary">Rechner öffnen →</button>
+      </div>
+    </section>
+    <div class="bar heading"><h2>Werkzeuge</h2><small>✓ Ohne Anmeldung</small></div>
+    <div class="tools">
+      <button data-field="distance">
+        <svg aria-hidden="true"><use href="#route"/></svg>
+        <b>Fahrtkosten</b>
+        <span>Strecke und Kraftstoffpreis anpassen.</span>
+        <strong id="trip-cost"></strong>
+      </button>
+      <button data-field="vehicle">
+        <svg aria-hidden="true"><use href="#car"/></svg>
+        <b>Fahrzeuge</b>
+        <span>Den Verbrauch für dieselbe Fahrt vergleichen.</span>
+        <strong id="current-car"></strong>
+      </button>
+      <button data-field="tolls">
+        <svg aria-hidden="true"><use href="#wallet"/></svg>
+        <b>Weitere Ausgaben</b>
+        <span>Maut und Parkkosten zur Fahrt hinzufügen.</span>
+        <strong id="extra"></strong>
+      </button>
+    </div>
+  </main>
+  <dialog aria-labelledby="calc">
+    <div class="bar"><h2 id="calc">Fahrtkostenrechner</h2><button class="close" aria-label="Schließen">×</button></div>
+    <form method="dialog">
+      <div class="fields">
+        <label>Einfache Strecke (km)<input type="number" id="distance" min="1" max="200" value="20" required></label>
+        <label>Kraftstoffpreis (€/l)<input type="number" id="price" value="1.75" min="0" max="100" step="0.001" required></label>
+        <label>Fahrzeug
+          <select id="vehicle">
+            <option value="5.2">Kleinwagen</option>
+            <option value="8.3" selected>Kombi</option>
+            <option value="10.5">Transporter</option>
+            <option value="">Eigener Wert</option>
+          </select>
+        </label>
+        <label>Verbrauch (l/100 km)<input type="number" id="rate" value="8.3" min="0.1" max="100" step="0.1" required></label>
+        <label>Maut gesamt (€)<input type="number" min="0" max="10000" id="tolls" step=".01" value="0" required></label>
+        <label>Parken gesamt (€)<input type="number" min="0" max="10000" id="parking" step=".01" value="0" required></label>
+      </div>
+      <label class="return"><input type="checkbox" id="round">Rückfahrt einrechnen</label>
+      <div class="summary"><span id="breakdown"></span><strong id="total" aria-live="polite"></strong></div>
+      <button class="primary">Zur Übersicht</button>
+    </form>
+  </dialog>
+</body>
+</html>

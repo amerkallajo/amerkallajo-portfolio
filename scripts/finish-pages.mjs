@@ -5,7 +5,7 @@ import ar from '../src/i18n/ar.js';
 import en from '../src/i18n/en.js';
 import de from '../src/i18n/de.js';
 import { PAGE_CONTENT } from '../src/utils/constants.js';
-import { PROJECTS } from '../src/data/projects.js';
+import { localizeProjects } from '../src/i18n/localize.js';
 import { PROFILE } from '../src/data/humanApi.js';
 import { animationLabPaths, animationLabV2Paths } from '../src/pages/AnimationLab/routes.js';
 import { labCopy } from '../src/pages/AnimationLab/labCopy.js';
@@ -28,14 +28,17 @@ function escape(text) {
   return String(text).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
-function metadata({ lang = 'ar', route = '', title, description, photo, fallback, home = false, lab = false }) {
+function metadata({ lang = 'ar', route = '', title, description, photo, fallback, home = false, lab = false, previewId }) {
   const local = dictionaries[lang];
   const canonical = `${origin}/${route ? `${route}/` : ''}`;
   const direction = lang === 'ar' ? 'rtl' : 'ltr';
   const pageTitle = escape(title ?? local.meta.title);
   const pageDescription = escape(description ?? local.meta.description);
   const relative = route.replace(/^(?:portfolio\/)?(?:en|de)(?:\/|$)/, '');
-  const localized = (code) => origin + (lab ? lab[code] : '/' + prefixes[code] + (relative ? relative + '/' : ''));
+  const localized = code => {
+    if (previewId) return new URL(localizeProjects(code).find(p => p.id === previewId).url, origin).href;
+    return origin + (lab ? lab[code] : '/' + prefixes[code] + (relative ? relative + '/' : ''));
+  };
   const arUrl = localized('ar');
   const enUrl = localized('en');
   const deUrl = localized('de');
@@ -115,15 +118,20 @@ for (const [lang, prefix] of [['ar', ''], ['en', 'en/'], ['en', prefixes.en], ['
     fallback: `<main><h1>${copy.photosTitle}</h1><p>${copy.photosIntro}</p><p>${link('/' + prefix, copy.explore)}</p>${samples}</main>`,
   }));
   indexed.push(origin + '/' + gallery + '/');
+  const projects = localizeProjects(lang);
+  for (const project of projects.filter(p => p.preview)) {
+    const route = prefix + 'preview/' + project.id;
+    await page(route, metadata({
+      lang, route, previewId: project.id, title: project.title + ' | ' + copy.brand, description: project.summary,
+      photo: project.image, fallback: '<main>' + link(project.preview, project.title) + '</main>',
+    }));
+  }
   for (const project of cases) {
     const item = project[lang];
-    const { domain, url, source } = PROJECTS.find(({ id }) => id === project.id);
+    const { domain, url: primary, source, image: photo, demo } = projects.find(({ id }) => id === project.id);
     const route = `${prefix}case-studies/${project.id}`;
-    const bilingual = project.theme !== 'tax';
-    const language = lang === 'ar' ? 'ar' : 'en';
-    const primary = bilingual ? url + '?lang=' + language : url;
-    const photo = `/images/studio/${project.id}${bilingual && language === 'ar' ? '-ar' : ''}.webp`;
-    const links = [[primary, domain ? copy.demo : copy.live], [domain, copy.live], [source, copy.source], ['/' + prefix, copy.explore]];
+    const action = item.action ?? (demo ? copy.demo : copy.live);
+    const links = [[primary, action], [domain, copy.live], [source, copy.source], ['/' + prefix, copy.explore]];
     const fallback = `<main><h1>${escape(item.title)}</h1><p>${escape(item.lead)}</p><a href="${escape(primary)}"><img src="${photo}" alt="${escape(copy.screenshot(item.title))}" style="width:min(100%, 780px);height:auto"></a>${[[copy.challenge, item.brief], [copy.approach, item.approach], [copy.outcome, item.outcome]].map(([heading, paragraph]) => `<h2>${heading}</h2><p>${escape(paragraph)}</p>`).join('')}<p>${links.filter(([href]) => href).map(([href, label]) => link(href, label)).join(' · ')}</p></main>`;
     await page(route, metadata({
       lang, route, 

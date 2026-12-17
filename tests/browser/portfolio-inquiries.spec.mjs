@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 
 const locales = [
-  ['/', 'ناقش مشروعك معي', 'استفسار عن مشروع ويب أو برمجيات', '/case-studies/afandi-group/', '/case-studies/taxi-fuel/'],
-  ['/portfolio/en/', 'Discuss a project', 'Website or software project', '/portfolio/en/case-studies/afandi-group/', '/portfolio/en/case-studies/taxi-fuel/'],
-  ['/portfolio/de/', 'Projekt anfragen', 'Anfrage für ein Web- oder Softwareprojekt', '/portfolio/de/case-studies/afandi-group/', '/portfolio/de/case-studies/taxi-fuel/'],
+  ['/', 'ناقش مشروعك معي', 'استفسار عن مشروع ويب أو برمجيات', '/case-studies/victory-garden/', '/case-studies/taxi-fuel/'],
+  ['/portfolio/en/', 'Discuss a project', 'Website or software project', '/portfolio/en/case-studies/victory-garden/', '/portfolio/en/case-studies/taxi-fuel/'],
+  ['/portfolio/de/', 'Projekt anfragen', 'Anfrage für ein Web- oder Softwareprojekt', '/portfolio/de/case-studies/victory-garden/', '/portfolio/de/case-studies/taxi-fuel/'],
 ];
 
-for (const [path, label, subject, afandi, road] of locales) {
+for (const [path, label, subject, garden, road] of locales) {
   test(`localized inquiry and project proof at ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
@@ -14,10 +14,17 @@ for (const [path, label, subject, afandi, road] of locales) {
     await expect(inquiry).toBeInViewport();
     await expect(inquiry).toHaveAttribute('href', `mailto:amerkallajo123@gmail.com?subject=${encodeURIComponent(subject)}`);
     const proof = page.locator('.folio-proof');
-    await expect(proof.locator('a').first()).toHaveAttribute('href', afandi);
+    const locale = path.split('/')[2] || 'ar';
+    const tour = 'https://amerkallajo.github.io/work/victory-garden/' + locale + '.html?view=night';
+    await expect(proof.locator('article').first()).toHaveAttribute('id', 'victory-garden');
+    await expect(proof.locator('a').first()).toHaveAttribute('href', tour);
+    await expect(page.locator('.work-card').first()).toHaveAttribute('id', 'project-victory-garden');
+    await expect(page.locator('#project-victory-garden a').first()).toHaveAttribute('href', tour);
+    await expect(proof.locator('.garden-actions a').last()).toHaveAttribute('href', garden);
     await expect(proof.locator('a').last()).toHaveAttribute('href', road);
-    await proof.locator('a').first().click();
-    await expect(page).toHaveURL(new RegExp(`${afandi}$`));
+    await proof.locator('.garden-actions a').last().click();
+    await expect(page).toHaveURL(new RegExp(garden + '$'));
+    await expect(page.locator('.preview a')).toHaveAttribute('href', tour);
   });
 
   test(`project inquiry works without scripting at ${path}`, async ({ browser, baseURL }) => {

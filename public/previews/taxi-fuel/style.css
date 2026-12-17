@@ -1,0 +1,83 @@
+body {
+  --bg: #f3f5f9;
+  --text: #101d35;
+  --focus: #426cff;
+  --accent: #ffbc45;
+  --ink: #0c1932;
+  --line: #c6cfdb;
+  --pad: max(6vw, (100vw - 1200px) / 2);
+  font-family: Arial, sans-serif;
+}
+svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+header { background: white; padding: 0 var(--pad); min-height: 66px; border-bottom: 1px solid #e3e7ed }
+.brand { font-size: 1.18rem; letter-spacing: -.04em }
+.brand img { border-radius: 10px }
+.brand span { color: #da8600 }
+.brand small { display: block; font-size: .71rem; font-weight: normal; color: #51617b; letter-spacing: 0 }
+nav, nav button, .tag, .estimate, .summary { display: flex; align-items: center; gap: .6rem }
+nav button, #reset { font-size: .9rem; font-weight: 500; border-radius: 10px; padding: .7rem .95rem }
+nav button:first-child, nav button:hover { color: #1d46de; background: #eaf0ff }
+#reset { border: 1px solid #e3e7ed }
+main { margin: 24px var(--pad) }
+.hero {
+  border-radius: 24px;
+  padding: clamp(24px, 3.1vw, 46px);
+  color: white;
+  background: linear-gradient(90deg, #0b1c33 0%, #0b1d33ed 25%, #0b1d33ab 45%, transparent 76%),
+    url(road.webp) center 61% / cover;
+}
+.tag { font-size: .77rem; text-transform: uppercase; letter-spacing: .11em; font-weight: 650 }
+.tag svg, .estimate svg { color: var(--accent) }
+h1 { font-size: clamp(2.5rem, 5.2vw, 4.65rem); line-height: 1.04; letter-spacing: -.06em; margin: .4em 0 .45em }
+h1 span { display: block; color: #ffca60 }
+p { max-width: 39ch; font-size: clamp(1rem, 1.4vw, 1.23rem) }
+.trip { background: #061729ed; border: 1px solid #ffffff3b; border-radius: 16px; padding: 1.15rem 1.55rem; margin-top: clamp(38px, 5vw, 90px); display:grid; grid-template-columns: 1.1fr 1fr auto; gap: 4%; align-items: center }
+.trip .bar { font-size:.86rem }
+.trip strong { font-size: 1.65rem; display: block }
+.trip small { font-size:.83rem }
+input { accent-color: var(--accent) }
+input[type=range] { display: block; width:100%; min-height:24px; cursor:pointer; margin:0 }
+.estimate { border-left:1px solid #ffffff50; padding-left: 12%; gap:1rem }
+.estimate svg { width:26px; height:26px; flex:none }
+.primary { border-radius: 12px; min-height: 50px; padding-inline: 1.8rem }
+.heading { margin: 1.75rem 0 1.1rem }
+.heading small { color:#156453 }
+.tools { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem }
+.tools button { background:white; padding:1.35rem; border-radius:16px; border:1px solid #e3e7ed; box-shadow:0 6px 15px #101d3506; text-align:left; display:grid; gap:.45rem; align-content:start }
+.tools button:hover { border-color:#849ad8 }
+.tools svg { color:#264cdf; background:#e9efff; border-radius:12px; width:46px; height:46px; padding:11px; margin-bottom:.55rem }
+.tools button:nth-child(2) svg { color:#995c02; background:#fff3d4 }
+.tools button:nth-child(3) svg { color:#00855b; background:#d5f5ec }
+.tools b { font-size:1.13rem }
+.tools span { color:#495976; font-size:.94rem }
+.tools strong { font-size:.95rem; color:#234ee2 }
+dialog { background:white }
+.fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+.return { display:flex; align-items:center; margin:1.3rem 0 }
+.return input { width:20px; height:20px }
+.summary { justify-content:space-between; background:var(--ink); color:white; padding:1rem; border-radius:10px; margin-bottom:1.2rem }
+.summary strong { font-size:1.25rem; white-space:nowrap; color:#ffca60 }
+@media (max-width: 980px) {
+  nav { display:none }
+  .trip { padding:1rem; gap:1rem; grid-template-columns:1fr 1fr }
+  .trip .primary { grid-column:1/-1 }
+  .trip strong { font-size:1.3rem }
+  .tools { gap:.6rem }
+  .tools button { padding:1rem }
+}
+@media (max-width: 700px) {
+  body { --pad:4vw }
+  main { margin-top: 16px }
+  .hero { border-radius:18px; padding: 22px 16px; background:linear-gradient(#09192ef5, #09192eaa 43%, #09192e20 64%),url(road.webp) center 65% / cover }
+  h1 { font-size:clamp(1.95rem, 9.5vw, 3rem); margin-block:.55em }
+  .trip { margin-top:5rem; grid-template-columns:1fr; gap:.85rem }
+  .estimate { padding:0; border:0; width:100% }
+  .estimate svg { display:none }
+  .estimate div { width:100%; display:flex; align-items:center; justify-content:space-between; gap:.4rem }
+  .trip small { font-size:.77rem }
+  .tools { grid-template-columns:1fr }
+  .tools button { grid-template-columns:auto 1fr; column-gap:1rem }
+  .tools svg { grid-row:1/4 }
+  .fields { grid-template-columns:1fr }
+  .heading h2 { font-size:1.2rem }
+}

@@ -464,3 +464,21 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
 
 .folio-photography__copy .rillo-link { max-inline-size: 100%; white-space: normal; }
 .rillo-link img { flex: none; border-radius: 9px; }
+
+/* The garden leads the three supporting case studies. */
+.folio-plate--garden { --plate-bg: #0a2330; --plate-light: #269e87; --plate-stroke: #fbd993; }
+.folio-showcase--lead .folio-label { color: #81e5c4; }
+.garden-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.4rem; margin-top: 1rem; }
+.garden-actions .folio-button { background: #ffda93; color: #122421; box-shadow: 0 6px 25px #ffc96123; }
+.garden-actions .folio-button:hover { background: #ffe8bf; }
+.preview__art--garden { background: radial-gradient(ellipse at 68% 32%, #73997e, #124944 54%, #0c212a); }
+@media (min-width: 1100px) {
+  .folio-showcases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .folio-showcase--lead { grid-column: 1 / -1; }
+  .folio-showcase:not(.folio-showcase--lead) h3 { font-size: clamp(1.65rem, 2.2vw, 2.65rem); }
+  .folio-showcase:not(.folio-showcase--lead) .folio-plate__toolbar { height: 16px; }
+}
+@media (min-width: 741px) and (max-width: 1099px) {
+  .folio-showcase:nth-child(2) { grid-column: 1 / -1; }
+  .folio-showcase:nth-child(2) .folio-showcase__link { grid-template-columns: 1.5fr 1fr; align-items: center; gap: 3vw; }
+}

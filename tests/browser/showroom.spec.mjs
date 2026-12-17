@@ -19,21 +19,23 @@ for (const [prefix, lang] of [['', 'ar'], ['/portfolio/en', 'en'], ['/portfolio/
     await expect.poll(() => game.locator('.snowbell__scene img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
     const links = game.getByRole('link');
     await expect(links).toHaveCount(2);
-    const locales = lang === 'ar' ? ['ar', 'en'] : ['en', 'ar'];
+    const locales = [lang, lang === 'en' ? 'ar' : 'en'];
     for (const [index, code] of locales.entries()) {
       await expect(links.nth(index)).toHaveAttribute('hreflang', code);
-      await expect(links.nth(index)).toHaveAttribute('href', 'https://amerkallajo.github.io/snowbell-cafe/?lang=' + code);
+      await expect(links.nth(index)).toHaveAttribute('href', code === 'de' ? '/previews/snowbell-cafe/de.html' : 'https://amerkallajo.github.io/snowbell-cafe/?lang=' + code);
     }
-    for (const id of ['afandi-group', 'taxi-fuel']) {
+    for (const id of ['victory-garden', 'afandi-group', 'taxi-fuel', 'uae-tax']) {
       await page.goto(prefix + '/case-studies/' + id + '/');
-      const controls = page.locator('.preview__controls');
-      await controls.locator('button').nth(1).click();
-      await controls.locator('button[lang="ar"]').click();
-      await expect(page.locator('.preview img')).toHaveAttribute('src', '/images/studio/' + id + '-ar-mobile.webp');
+      const base = '/images/studio/' + id + (lang === 'en' ? '' : '-' + lang);
+      await expect(page.locator('.preview img')).toHaveAttribute('src', base + '.webp');
+      await page.locator('.preview__controls button').nth(1).click();
+      await expect(page.locator('.preview img')).toHaveAttribute('src', base + '-mobile.webp');
       await expect.poll(() => page.locator('.preview img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
-      await expect(page.locator('.folio-case__links a').first()).toHaveAttribute('href', /\?lang=ar$/);
-      await controls.locator('button[lang="en"]').click();
-      await expect(page.locator('.preview a')).toHaveAttribute('href', /\?lang=en$/);
+      const target = id === 'victory-garden' ? '/victory-garden/' + lang + '.html?view=night'
+        : lang === 'de' ? '/portfolio/de/preview/' + id + '/' : '?lang=' + lang;
+      const link = await page.locator('.preview a').getAttribute('href');
+      expect(link.endsWith(target)).toBeTruthy();
+      await expect(page.locator('.folio-case__links a').first()).toHaveAttribute('href', link);
       await expect(page.locator('.case-inquiry')).toHaveAttribute('href', /^mailto:amerkallajo123@gmail\.com\?subject=/);
     }
   });
@@ -86,5 +88,36 @@ test('Rillo gallery and index preserve language and open the illustrated design'
     await expect(strip.locator('img').nth(1)).toHaveAttribute('src', '/images/work/rillo-poster-' + lang + '.webp');
     await expect.poll(() => strip.locator('img').evaluateAll(images => images.every(img => img.naturalWidth))).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
+test('the first project stays in sync with the portfolio language', async ({ page }) => {
+  await page.goto('/#project-victory-garden');
+  for (const [lang, prefix] of [['de', '/portfolio/de'], ['en', '/portfolio/en'], ['ar', '']]) {
+    await page.locator('.folio-language[lang=' + lang + ']').click();
+    const row = page.locator('.work-card').first();
+    await expect(row).toHaveAttribute('id', 'project-victory-garden');
+    await expect(row.locator('details')).toHaveAttribute('open', '');
+    await expect(row.locator('a').first()).toHaveAttribute('href', 'https://amerkallajo.github.io/work/victory-garden/' + lang + '.html?view=night');
+    await expect(page.locator('.garden-actions a').last()).toHaveAttribute('href', prefix + '/case-studies/victory-garden/');
+    const photo = '/images/studio/victory-garden' + (lang === 'en' ? '' : '-' + lang) + '.webp';
+    await expect(row.locator('img').first()).toHaveAttribute('src', photo);
+    await expect(page.locator('#victory-garden .folio-plate__browser img')).toHaveAttribute('src', photo);
+  }
+});
+
+test('localized demos keep an explicit link to the original and a route back', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [lang, home, id, original] of [
+    ['ar', '/', 'tatiana-garder', 'de'],
+    ['en', '/portfolio/en/', 'juzuri', 'ar'],
+    ['de', '/portfolio/de/', 'riwaq-medical', 'en'],
+  ]) {
+    await page.goto(home + 'preview/' + id + '/');
+    const frame = page.frameLocator('.project-preview iframe');
+    await expect(frame.locator('html')).toHaveAttribute('lang', lang);
+    await expect(frame.locator('body')).toContainText(/\S{3,}/);
+    await expect(page.locator('.project-preview header a').last()).toHaveAttribute('hreflang', original);
+    await expect(page.locator('.project-preview header a').first()).toHaveAttribute('href', home + '#project-' + id);
   }
 });

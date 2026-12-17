@@ -10,7 +10,7 @@ const copy = {
   de: {
     tag: 'Spiel im Fokus',
     intro: 'Bewirten Sie zwölf Winternächte lang die Tiere des Waldes. Meistern Sie neun Rezepte und bauen Sie mit dem Trinkgeld Ihr Café aus.',
-    play: { en: 'Auf Englisch spielen', ar: 'Auf Arabisch spielen' },
+    play: { de: 'Auf Deutsch spielen', en: 'Auf Englisch spielen' },
     phone: 'Drehen Sie Ihr Smartphone zum Spielen ins Querformat.',
   },
   ar: {
@@ -23,8 +23,8 @@ const copy = {
 
 export default function SnowbellCafe({ project, lang }) {
   const ui = copy[lang];
-  const alternate = project.locale === 'ar' ? 'en' : 'ar';
-  const otherUrl = new URL(project.url);
+  const alternate = project.locale === 'en' ? 'ar' : 'en';
+  const otherUrl = new URL(project.originalUrl);
   otherUrl.searchParams.set('lang', alternate);
   return (
     <article id="snowbell-cafe" className="snowbell" aria-labelledby="snowbell-title" data-scroll>

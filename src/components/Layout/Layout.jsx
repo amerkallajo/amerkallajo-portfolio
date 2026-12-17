@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLang } from '../../i18n/useLang.js';
+import { localizeProjects } from '../../i18n/localize.js';
 import { cases } from '../../pages/Portfolio/cases.js';
 import { editorial } from '../../pages/Portfolio/editorial.js';
 import { animationLabFor } from '../../pages/AnimationLab/routes.js';
@@ -29,6 +30,8 @@ function Layout({ children }) {
     const copy = editorial[lang];
     const id = pathname.match(/\/case-studies\/([^/]+)/)?.[1];
     const study = cases.find(item => item.id === id)?.[lang];
+    const previewId = pathname.match(/\/preview\/([^/]+)/)?.[1];
+    const preview = previewId && localizeProjects(lang).find(p => p.id === previewId);
     const robots = document.querySelector('meta[name=robots]');
     if (robots && lab && robots.dataset.labRobots === undefined) {
       robots.dataset.labRobots = robots.content;
@@ -37,7 +40,7 @@ function Layout({ children }) {
       robots.content = robots.dataset.labRobots;
       delete robots.dataset.labRobots;
     }
-    const pageTitle = lab ? labRoute.titles[lang] : study?.title;
+    const pageTitle = lab ? labRoute.titles[lang] : preview?.title ?? study?.title;
     const productTitle = /\/product\/?$/.test(pathname) ? copy.photosTitle : null;
     const title = pageTitle ?? productTitle;
     document.title = title ? `${title} | ${copy.brand}` : t.meta.title;
@@ -47,7 +50,8 @@ function Layout({ children }) {
     for (const [code, prefix] of Object.entries({ ar: '/', en: '/portfolio/en/', de: '/portfolio/de/', 'x-default': '/' })) {
       let link = document.querySelector(`link[hreflang="${code}"]`);
       if (!link) { link = document.createElement('link'); link.rel = 'alternate'; link.hreflang = code; document.head.append(link); }
-      const alternate = lab ? labRoute.paths[code === 'x-default' ? 'ar' : code] : prefix + (suffix ? suffix + '/' : '');
+      const project = preview && localizeProjects(code === 'x-default' ? 'ar' : code).find(p => p.id === preview.id);
+      const alternate = project?.url ?? (lab ? labRoute.paths[code === 'x-default' ? 'ar' : code] : prefix + (suffix ? suffix + '/' : ''));
       link.href = new URL(alternate, 'https://amerkallajo.github.io').href;
     }
   }, [lang, dir, t, pathname, lab, labRoute]);
