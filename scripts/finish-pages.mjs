@@ -75,8 +75,9 @@ function homeFallback(lang) {
   const copy = editorial[lang];
   const path = '/' + prefixes[lang];
   const projects = cases.map((project) => `<li>${link(`${path}case-studies/${project.id}/`, project[lang].title)}</li>`).join('');
+  const demos = localizeProjects(lang).filter(p => p.interactive).map(p => `<li>${link(p.url, p.title)}</li>`).join('');
   const email = `mailto:${PROFILE.email}?subject=${encodeURIComponent(copy.projectSubject)}`;
-  return `<main><h1>${escape(copy.brand)}</h1><p>${escape(copy.intro)}</p><p>${link(email, copy.projectInquiry)}</p><h2>${copy.selectedTitle.join(' ')}</h2><ul>${projects}</ul><p>${link(`${path}work/`, copy.all)} · ${link(`${path}product/`, copy.photosTitle)} · ${link('/human-api.json', 'Human API')} · ${link('/evidence.json', copy.humanProof)} · ${link(lang === 'ar' ? '/ar/' : '/profile.html', copy.aboutProfile)} · ${link('/de/', copy.german)} · ${link(`mailto:${PROFILE.email}`, copy.contactAction)}</p></main>`;
+  return `<main><h1>${escape(copy.brand)}</h1><p>${escape(copy.intro)}</p><p>${link(email, copy.projectInquiry)}</p><h2>${copy.selectedTitle.join(' ')}</h2><ul>${projects}${demos}</ul><p>${link(`${path}work/`, copy.all)} · ${link(`${path}product/`, copy.photosTitle)} · ${link('/human-api.json', 'Human API')} · ${link('/evidence.json', copy.humanProof)} · ${link(lang === 'ar' ? '/ar/' : '/profile.html', copy.aboutProfile)} · ${link('/de/', copy.german)} · ${link(`mailto:${PROFILE.email}`, copy.contactAction)}</p></main>`;
 }
 
 async function page(route, content) {
@@ -119,6 +120,15 @@ for (const [lang, prefix] of [['ar', ''], ['en', 'en/'], ['en', prefixes.en], ['
   }));
   indexed.push(origin + '/' + gallery + '/');
   const projects = localizeProjects(lang);
+  for (const project of projects.filter(p => p.interactive)) {
+    const route = prefix + 'projects/' + project.id;
+    const fallback = `<main><h1>${escape(project.title)}</h1><p>${escape(project.summary)}</p><img src="${project.image}" alt="${escape(copy.screenshot(project.title))}" style="max-width:100%"><p>${link('/' + prefix + '#software', copy.explore)}</p></main>`;
+    await page(route, metadata({
+      lang, route, title: project.title + ' | ' + copy.brand, description: project.summary,
+      photo: project.image, fallback,
+    }));
+    if (prefix !== 'en/') indexed.push(origin + project.url);
+  }
   for (const project of projects.filter(p => p.preview)) {
     const route = prefix + 'preview/' + project.id;
     await page(route, metadata({

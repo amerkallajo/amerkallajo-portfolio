@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout/Layout';
 import HomePage from './pages/HomePage/HomePage';
 import { CaseStudy } from './pages/Portfolio/Portfolio.jsx';
+import ProjectPage from './pages/Projects/ProjectPage.jsx';
 import ProjectPreview from './pages/Portfolio/ProjectPreview.jsx';
 import { animationLabPaths, animationLabV2Paths } from './pages/AnimationLab/routes.js';
 
@@ -21,12 +22,15 @@ function App() {
             <Route index element={<HomePage />} />
             <Route path="case-studies/:id" element={<CaseStudy />} />
             <Route path="preview/:id" element={<ProjectPreview />} />
+            <Route path="projects/:id" element={<ProjectPage />} />
             <Route path="product" element={<ProductPage />} />
             <Route path="work" element={<Navigate to={`/portfolio/${lang}/#work`} replace />} />
           </Route>)}
           <Route path="/case-studies/:id" element={<CaseStudy />} />
           <Route path="/preview/:id" element={<ProjectPreview />} />
+          <Route path="/projects/:id" element={<ProjectPage />} />
           <Route path="/en/preview/:id" element={<ProjectPreview />} />
+          <Route path="/en/projects/:id" element={<ProjectPage />} />
           <Route path="/en/case-studies/:id" element={<CaseStudy />} />
           <Route path="/en/product" element={<ProductPage />} />
           <Route path="/product" element={<ProductPage />} />
