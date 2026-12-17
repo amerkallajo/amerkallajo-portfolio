@@ -45,6 +45,7 @@ export default {
     'rafah-school-management': ['Al-Rafah Schulaufnahme', 'Bearbeite fiktive Anmeldungen im Schulsekretariat. Prüfe Unterlagen, vereinbare Gespräche und sieh, wie sich die Zahl der freien Plätze nach einer Zusage ändert.'],
     'freela-landing-page': ['Freela Marktplatz', 'Ein Marktplatz für syrische Freiberufler mit Beispielprofilen. Finde eine Fachkraft, sende eine Buchungsanfrage und nimm sie aus Sicht der Fachkraft an.'],
     unigate: ['UniGate', 'Ein Konzept für die Studienwahl im Ausland. Filtere fiktive Studiengänge nach Land, Unterrichtssprache und Budget und vergleiche zwei Angebote direkt.'],
+    vantera: ['Vantera Sola GT', 'Ein digitaler Showroom für Elektroautos in drei Sprachen. Lackierung, Räder und Polster wählen, die Reichweite schätzen und die Konfiguration mit Preisübersicht teilen.'],
     kern: ['Kern Sportmedizin', 'Dreisprachige Website für eine Sportärztin. Einen Laufschritt in Zeitlupe betrachten, den passenden Termin wählen und die Wunschzeit im eigenen Kalender vormerken.'],
     ovela: ['Ovela Dental Studio', 'Eine Zahnarztwebsite in drei Sprachen. Ersttermine vergleichen, einen Zahn in 3D erkunden und eine persönliche Fragenliste zum Termin mitnehmen.'],
     'cima-lera': ['Cima Lèra', 'Dreisprachige Hotelwebsite als Eigenprojekt. Vergleichen Sie die Grundrisse der Suiten, erkunden Sie vier Wanderwege auf der Karte und teilen Sie Ihren Reiseplan samt Kosten.'],

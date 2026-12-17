@@ -21,6 +21,12 @@ export const PROJECTS = [
     url: demo('victory-garden'), source: repo('work/tree/main/victory-garden'), image: '/images/studio/victory-garden.webp',
   },
   {
+    id: 'vantera', title: 'Vantera Sola GT', category: 'client', year: 2026, status: 'live',
+    summary: 'An electric car showroom in three languages. Change the paint, wheels and upholstery, estimate driving range and share a priced specification.',
+    stack: ['JavaScript', 'Canvas', 'SVG', 'WebP'], languages: 'AR / EN / DE',
+    url: demo('vantera'), source: repo('work/tree/main/vantera'), image: '/images/studio/vantera.webp',
+  },
+  {
     id: 'kern', title: 'Kern Sports Medicine', category: 'client', year: 2026, status: 'demo',
     summary: 'A sports physician’s website in three languages. Study a running stride, plan a visit and save a proposed Munich time to your calendar.',
     stack: ['JavaScript', 'Canvas', 'SVG', 'iCalendar'], languages: 'AR / EN / DE',

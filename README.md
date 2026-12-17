@@ -8,6 +8,8 @@ I build multilingual websites and business software. I also design brand identit
 
 **[Snowbell Café](https://amerkallajo.github.io/portfolio/en/#snowbell-cafe)** is a browser game about running a café over twelve snowy nights. [German](https://amerkallajo.github.io/portfolio/de/#snowbell-cafe) · [Arabic](https://amerkallajo.github.io/#snowbell-cafe)
 
+**[Vantera Sola GT](https://amerkallajo.github.io/portfolio/en/case-studies/vantera/)** is an independent electric car showroom. [Configure a car](https://amerkallajo.github.io/work/vantera/?lang=en#build), compare three builds and export the illustrated specification. [German](https://amerkallajo.github.io/work/vantera/?lang=de) · [Arabic](https://amerkallajo.github.io/work/vantera/?lang=ar)
+
 **[Kern Sports Medicine](https://amerkallajo.github.io/portfolio/en/case-studies/kern/)** is an independent sports physician website. [Slow down a running stride](https://amerkallajo.github.io/work/kern/?lang=en#lab) or add a proposed time to your calendar. [German](https://amerkallajo.github.io/work/kern/?lang=de) · [Arabic](https://amerkallajo.github.io/work/kern/?lang=ar)
 
 **[Ovela Dental Studio](https://amerkallajo.github.io/portfolio/en/case-studies/ovela/)** is an independent dental website. [Compare appointments](https://amerkallajo.github.io/work/ovela/?lang=en#care), rotate a 3D molar and print a personal question list. [German](https://amerkallajo.github.io/work/ovela/?lang=de) · [Arabic](https://amerkallajo.github.io/work/ovela/?lang=ar)

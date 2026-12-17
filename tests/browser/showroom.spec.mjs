@@ -22,7 +22,7 @@ for (const [prefix, lang] of [['', 'ar'], ['/portfolio/en', 'en'], ['/portfolio/
       await expect(links.nth(index)).toHaveAttribute('hreflang', code);
       await expect(links.nth(index)).toHaveAttribute('href', code === 'de' ? '/previews/snowbell-cafe/de.html' : 'https://amerkallajo.github.io/snowbell-cafe/?lang=' + code);
     }
-    for (const id of ['victory-garden', 'kern', 'ovela', 'cima-lera', 'afandi-group', 'taxi-fuel', 'uae-tax']) {
+    for (const id of ['victory-garden', 'vantera', 'kern', 'ovela', 'cima-lera', 'afandi-group', 'taxi-fuel', 'uae-tax']) {
       await page.goto(prefix + '/case-studies/' + id + '/');
       const base = '/images/studio/' + id + (lang === 'en' ? '' : '-' + lang);
       await expect(page.locator('.preview img')).toHaveAttribute('src', base + '.webp');
@@ -30,7 +30,7 @@ for (const [prefix, lang] of [['', 'ar'], ['/portfolio/en', 'en'], ['/portfolio/
       await expect(page.locator('.preview img')).toHaveAttribute('src', base + '-mobile.webp');
       await expect.poll(() => page.locator('.preview img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
       const target = id === 'victory-garden' ? '/victory-garden/' + lang + '.html?view=night'
-        : ['kern', 'ovela', 'cima-lera'].includes(id) ? 'https://amerkallajo.github.io/work/' + id + '/?lang=' + lang
+        : ['vantera', 'kern', 'ovela', 'cima-lera'].includes(id) ? 'https://amerkallajo.github.io/work/' + id + '/?lang=' + lang
         : lang === 'de' ? '/portfolio/de/preview/' + id + '/' : '?lang=' + lang;
       const link = await page.locator('.preview a').getAttribute('href');
       expect(link.endsWith(target)).toBeTruthy();
@@ -205,6 +205,39 @@ test('Kern connects the archive, stride sequence, live lab and localized inquiry
     }
     expect(notes.size).toBe(4);
     await expect(page.locator('.kern-stride a')).toHaveAttribute('href', url + '#lab');
+    await expect(page.locator('.case-inquiry')).toHaveAttribute('href', 'mailto:amerkallajo123@gmail.com?subject=' + encodeURIComponent(subjects[lang]));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test('Vantera takes the selected paint from the case study into the configurator', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const subjects = {
+    en: 'Discuss a similar project — Vantera Sola GT',
+    de: 'Ähnliches Projekt anfragen — Vantera Sola GT',
+    ar: 'ناقش مشروعًا مشابهًا — فانتيرا سولا GT',
+  };
+  for (const [prefix, lang, width] of [['', 'ar', 390], ['/portfolio/de', 'de', 820], ['/portfolio/en', 'en', 1440]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(prefix + '/#project-vantera');
+    const url = 'https://amerkallajo.github.io/work/vantera/?lang=' + lang;
+    await expect(page.locator('#project-vantera details')).toHaveAttribute('open', '');
+    await expect(page.locator('#project-vantera details a').first()).toHaveAttribute('href', url);
+    const feature = page.locator('a[aria-labelledby="selected-vantera"]');
+    await expect(feature).toHaveAttribute('href', prefix + '/case-studies/vantera/');
+    await feature.click();
+    await expect(page.locator('.preview a')).toHaveAttribute('href', url);
+    const stage = page.locator('.vantera-finish');
+    await expect(stage.locator('button')).toHaveCount(5);
+    for (const [i, button] of (await stage.locator('button').all()).entries()) {
+      await button.click();
+      await expect(button).toHaveAttribute('aria-pressed', 'true');
+      await expect(stage.locator('p')).toHaveText(await button.getAttribute('aria-label'));
+      const image = stage.locator('img[data-active=true]');
+      await expect(image).toHaveAttribute('src', '/images/studio/vantera-tone-' + await button.getAttribute('data-finish') + '.webp');
+      await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBe(1280);
+      await expect(stage.locator('a')).toHaveAttribute('href', url + '&spec=GT-' + (i + 1) + '11-000#build');
+    }
     await expect(page.locator('.case-inquiry')).toHaveAttribute('href', 'mailto:amerkallajo123@gmail.com?subject=' + encodeURIComponent(subjects[lang]));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
