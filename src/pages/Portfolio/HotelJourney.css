@@ -1,0 +1,71 @@
+.hotel-tour {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 100px);
+  padding-block: clamp(52px, 6vw, 104px);
+  border-block-end: 1px solid var(--line);
+}
+.hotel-tour h2 {
+  margin-block-end: 1.6rem;
+  font: 600 clamp(1.8rem, 3vw, 3.5rem)/1.05 var(--display-font);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+html[lang=ar] .hotel-tour h2 { letter-spacing: 0; line-height: 1.45; }
+.hotel-tour__choices { border-top: 1px solid var(--line); }
+.hotel-tour__choices button {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  inline-size: 100%;
+  padding: 1rem 0;
+  font: 600 clamp(1rem, 1.44vw, 1.5rem)/1.35 var(--body-font);
+  cursor: pointer;
+  transition: color .25s, border-color .25s;
+}
+.hotel-tour__choices button span {
+  font-size: .77em;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.hotel-tour__choices button[aria-pressed=true] { color: var(--acid); border-color: currentColor; }
+.hotel-tour__choices button:hover { color: var(--cyan); }
+.hotel-tour__caption { margin-block-start: 1.5rem; }
+.hotel-tour__caption p {
+  max-inline-size: 45ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.hotel-tour__caption a { margin-block-start: 1rem; color: var(--ink); }
+.hotel-tour__image { display: block; }
+.hotel-tour__image picture, .hotel-tour__image img { display: block; width: 100%; height: auto; border-radius: 9px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hotel-tour__image picture { animation: hotel-arrival .42s ease-out both; }
+  @keyframes hotel-arrival { from { opacity: .35; translate: 0 8px; } to { opacity: 1; translate: 0; } }
+}
+@media (max-width: 960px) {
+  .hotel-tour { grid-template-columns: 1fr; gap: 1.65rem; }
+  .hotel-tour__copy { display: contents; }
+  .hotel-tour h2 { margin: 0; }
+  .hotel-tour__choices { display: flex; align-items: stretch; justify-content: space-between; gap: .7rem; }
+  .hotel-tour__choices button {
+    width: auto;
+    font-size: clamp(.85rem, 2.8vw, 1.1rem);
+    gap: .48rem;
+    text-align: start;
+    align-items: center;
+  }
+  .hotel-tour__caption { order: 1; margin: 0; }
+}
+@media (max-width: 580px) {
+  .hotel-tour__choices button span { display: none; }
+  .hotel-tour__image { width: min(100%, 340px); justify-self: center; }
+  .hotel-tour__image img { aspect-ratio: 390/844; }
+}

@@ -1,3 +1,4 @@
+import HotelJourney from './HotelJourney.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { PROFILE, REPOSITORY_URL } from '../../data/humanApi.js';
@@ -449,8 +450,9 @@ function CaseArticle({ item, next }) {
           <dl data-reveal="caption" className="folio-case__facts">
             {[item.year, item.languages, item.stack.join(' / ')].map((value, index) => <div key={value}><dt className="folio-label">{copy.projectFacts[index]}</dt><dd><bdi>{value}</bdi></dd></div>)}
           </dl>
+          {item.id === 'cima-lera' && <HotelJourney item={item} lang={lang} />}
           <div className="folio-case__story">
-            {[[copy.challenge, item.brief], [copy.approach, item.approach], [copy.outcome, item.outcome]].map(([heading, paragraph], index) => (
+            {[[copy.challenge, item.brief], [copy.approach, item.approach], [item.outcomeLabel ?? copy.outcome, item.outcome]].map(([heading, paragraph], index) => (
               <section key={heading} data-reveal="caption"><h2>{heading}</h2><p>{paragraph}</p>
                 {index === 2 && item.sample && <a className="folio-inline" href={item.sample}>{lang === 'ar' ? 'جرّب نموذج التقييم' : lang === 'de' ? 'Beispielbewertung testen' : 'Try the sample assessment'}<Arrow /></a>}
               </section>

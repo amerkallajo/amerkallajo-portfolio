@@ -23,8 +23,8 @@ export const PROJECTS = [
   },
   {
     id: 'cima-lera', title: 'Cima Lèra', category: 'client', year: 2026, status: 'demo',
-    summary: 'An independent boutique hotel concept in the Dolomites. Compare suites, change dates and guest numbers, then print a simulated itinerary with an itemised total.',
-    stack: ['JavaScript', 'CSS', 'SVG', 'Intl'], languages: 'AR / EN / DE',
+    summary: 'An independent hotel website in three languages. Compare suite floor plans, follow four illustrated walks and share a priced itinerary with a travel companion.',
+    stack: ['JavaScript', 'SVG', 'Web Audio', 'iCalendar'], languages: 'AR / EN / DE',
     url: demo('cima-lera'), source: repo('work/tree/main/cima-lera'), image: '/images/studio/cima-lera.webp',
   },
   {

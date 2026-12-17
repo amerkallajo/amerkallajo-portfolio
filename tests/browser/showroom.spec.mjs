@@ -137,6 +137,16 @@ test('Cima Lèra keeps the selected language across the project index, demo and 
     await expect(feature).toHaveAttribute('href', prefix + '/case-studies/cima-lera/');
     await feature.click();
     await expect(page.locator('.preview a')).toHaveAttribute('href', url);
+    const tour = page.locator('.hotel-tour');
+    for (const [index, route] of ['ridge', 'valley', 'loft'].entries()) {
+      const button = tour.getByRole('button').nth(index);
+      await button.click();
+      await expect(button).toHaveAttribute('aria-pressed', 'true');
+      await expect(tour.locator('.hotel-tour__caption a')).toHaveAttribute('href', url + '#' + route);
+      await expect(tour.locator('.hotel-tour__image')).toHaveAttribute('href', url + '#' + route);
+      await tour.locator('img').scrollIntoViewIfNeeded();
+      await expect.poll(() => tour.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    }
     const subject = { en: 'Discuss a similar project — Cima Lèra', de: 'Ähnliches Projekt anfragen — Cima Lèra', ar: 'ناقش مشروعًا مشابهًا — تشيما ليرا' };
     await expect(page.locator('.case-inquiry')).toHaveAttribute('href', 'mailto:amerkallajo123@gmail.com?subject=' + encodeURIComponent(subject[lang]));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);

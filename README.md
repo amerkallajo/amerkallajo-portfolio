@@ -4,7 +4,7 @@
 
 I build multilingual websites and business software. I also design brand identities and product campaigns. The [project index](https://amerkallajo.github.io/portfolio/en/#work) lists the available languages for each demo.
 
-**[Cima Lèra](https://amerkallajo.github.io/portfolio/en/case-studies/cima-lera/)** is a fictional mountain hotel with a working [booking simulation](https://amerkallajo.github.io/work/cima-lera/?lang=en). Compare suites and print an itemised itinerary. [German](https://amerkallajo.github.io/portfolio/de/case-studies/cima-lera/) · [Arabic](https://amerkallajo.github.io/case-studies/cima-lera/)
+**[Cima Lèra](https://amerkallajo.github.io/portfolio/en/case-studies/cima-lera/)** is an independent hospitality project. On the [hotel website](https://amerkallajo.github.io/work/cima-lera/?lang=en) guests can compare illustrated suite layouts, choose a walk, and save, share or export an itemised stay plan. Hotel inventory and rates are illustrative. No reservations or payments are processed. [Deutsch](https://amerkallajo.github.io/work/cima-lera/?lang=de) · [العربية](https://amerkallajo.github.io/work/cima-lera/?lang=ar)
 
 **[Rillo](https://amerkallajo.github.io/portfolio/en/product/?collection=campaigns#rillo)** is an independent citrus soda concept. Compare the packaging, poster and brand kit, switch flavours or download the vector wordmark. [German](https://amerkallajo.github.io/portfolio/de/product/?collection=campaigns#rillo) · [Arabic](https://amerkallajo.github.io/product/?collection=campaigns#rillo)
 

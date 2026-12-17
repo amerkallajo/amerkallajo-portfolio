@@ -132,11 +132,12 @@ for (const [lang, prefix] of [['ar', ''], ['en', 'en/'], ['en', prefixes.en], ['
     const route = `${prefix}case-studies/${project.id}`;
     const action = item.action ?? (demo ? copy.demo : copy.live);
     const links = [[primary, action], [domain, copy.live], [source, copy.source], ['/' + prefix, copy.explore]];
-    const fallback = `<main><h1>${escape(item.title)}</h1><p>${escape(item.lead)}</p><a href="${escape(primary)}"><img src="${photo}" alt="${escape(copy.screenshot(item.title))}" style="width:min(100%, 780px);height:auto"></a>${[[copy.challenge, item.brief], [copy.approach, item.approach], [copy.outcome, item.outcome]].map(([heading, paragraph]) => `<h2>${heading}</h2><p>${escape(paragraph)}</p>`).join('')}<p>${links.filter(([href]) => href).map(([href, label]) => link(href, label)).join(' · ')}</p></main>`;
+    const fallback = `<main><h1>${escape(item.title)}</h1><p>${escape(item.lead)}</p><a href="${escape(primary)}"><img src="${photo}" alt="${escape(copy.screenshot(item.title))}" style="width:min(100%, 780px);height:auto"></a>${[[copy.challenge, item.brief], [copy.approach, item.approach], [item.outcomeLabel ?? copy.outcome, item.outcome]].map(([heading, paragraph]) => `<h2>${heading}</h2><p>${escape(paragraph)}</p>`).join('')}<p>${links.filter(([href]) => href).map(([href, label]) => link(href, label)).join(' · ')}</p></main>`;
     await page(route, metadata({
       lang, route, 
       title: `${item.title} | ${copy.brand}`, description: item.lead,
-      photo, fallback,
+      photo: project.theme === 'lodge' ? photo.replace('.webp', '-share.jpg') : photo,
+      fallback,
     }));
     indexed.push(`${origin}/${route}/`);
   }

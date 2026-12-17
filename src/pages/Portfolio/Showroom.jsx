@@ -52,19 +52,19 @@ const examples = {
 
 const labels = {
   en: {
-    stay: 'Try a hotel booking',
+    stay: 'Explore Cima Lèra',
     title: 'Interactive demos', nav: 'Demos', art: 'Design', preview: 'Preview',
     desktop: 'Desktop', mobile: 'Mobile', similar: 'Discuss a similar project',
     hint: 'Use the sample data in the demos. Store orders and bookings are simulated.',
   },
   de: {
-    stay: 'Hotelbuchung ausprobieren',
+    stay: 'Cima Lèra entdecken',
     title: 'Projekte ausprobieren', nav: 'Demos', art: 'Design', preview: 'Vorschau',
     desktop: 'Desktop', mobile: 'Mobil', similar: 'Ähnliches Projekt anfragen',
     hint: 'Die Demos enthalten Beispieldaten. Bestellungen und Buchungen sind simuliert.',
   },
   ar: {
-    stay: 'جرّب حجز إقامة فندقية',
+    stay: 'استكشف فندق تشيما ليرا',
     title: 'جرّب المشاريع', nav: 'تجارب', art: 'التصميم', preview: 'معاينة',
     desktop: 'حاسوب', mobile: 'هاتف', similar: 'ناقش مشروعًا مشابهًا',
     hint: 'استخدم البيانات التجريبية في النماذج. الطلبات والحجوزات محاكاة فقط.',
@@ -81,7 +81,7 @@ export function DemoShelf() {
         <h2 className="folio-display" id="demos-title">{ui.title}<i aria-hidden="true">.</i></h2>
         <p>
           {ui.hint}{' '}
-          <a className="folio-inline demo-stay" href={projects.find(project => project.id === 'cima-lera').url}>{ui.stay} <span aria-hidden="true">↗</span></a>
+          <a className="folio-inline demo-stay" href={projects.find(project => project.id === 'cima-lera').url}>{ui.stay} <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 14 14 4M5 4h9v9" /></svg></a>
         </p>
       </div>
       <SnowbellCafe lang={lang} project={projects.find(p => p.id === 'snowbell-cafe')} />
