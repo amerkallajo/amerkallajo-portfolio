@@ -124,6 +124,12 @@ export const PROJECTS = [
     url: demo('raseen-flow'), image: image('raseen-flow'),
   },
   {
+    id: 'brutal-burger', title: 'Brutal Burger', category: 'design', year: 2026, status: 'demo',
+    summary: 'An independent concept for a fictional burger shop. Explore its packaging, interactive menu and nine German launch posts.',
+    stack: ['SVG', 'JavaScript'], languages: 'EN / DE / AR',
+    url: 'https://amerkallajo.github.io/brutal-burger/', image: '/brutal-burger/pack.webp',
+  },
+  {
     id: 'rillo', title: 'Rillo citrus soda', category: 'design', year: 2026, status: 'demo',
     summary: 'An independent beverage identity concept. Compare three flavours across packaging, launch posters and colour palettes. Save the artwork as a PNG or the wordmark as an SVG.',
     stack: ['SVG', 'Canvas', 'JavaScript'], languages: 'EN / DE / AR',

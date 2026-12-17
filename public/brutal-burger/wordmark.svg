@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 210" role="img" aria-label="Brutal Burger">
+<defs>
+<path id="b" fill-rule="evenodd" d="M0 0H35Q64 0 64 25Q64 42 51 48Q67 52 67 72Q67 100 37 100H0ZM27 20V40H31Q38 40 38 29Q38 20 31 20ZM27 59V80H32Q40 80 40 69Q40 59 32 59Z"/>
+<path id="r" fill-rule="evenodd" d="M0 0H35Q66 0 66 32Q66 51 53 59L69 100H40L29 65H27V100H0ZM27 21V45H31Q39 45 39 33Q39 21 31 21Z"/>
+<path id="u" d="M0 0H27V67Q27 79 34 79T41 67V0H68V68Q68 102 34 102T0 68Z"/>
+</defs>
+<g fill="#15130f" transform="translate(36 2) skewX(-10)">
+<use href="#b"/><use href="#r" x="70"/><use href="#u" x="141"/>
+<path d="M212 0H273V24H256V100H229V24H212Z"/>
+<path fill-rule="evenodd" d="M287 0H328L340 100H312L311 83H293L290 100H263ZM303 20L296 63H310L305 20Z"/>
+<path d="M343 0H370V76H393V100H343Z"/>
+<g transform="translate(11 106)"><use href="#b"/><use href="#u" x="70"/><use href="#r" x="142"/>
+<path d="M282 35H255V31Q255 21 248 21T241 31V68Q241 80 249 80T257 70V62H248V43H282V94Q267 102 248 102Q214 102 214 67V33Q214 -2 248 -2T282 32Z"/>
+<path d="M286 0H341V23H313V39H337V60H313V77H342V100H286Z"/>
+<use href="#r" x="346"/></g></g></svg>

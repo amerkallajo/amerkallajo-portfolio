@@ -249,6 +249,10 @@ function Photography() {
           <h2 id="photography-title" className="folio-display">{copy.photosTitle}</h2>
           <p>{copy.photosIntro}</p>
           <Link className="folio-button folio-button--outline" to={gallery}>{copy.photosLink}<Arrow direction="inline" /></Link>
+          <a id="brutal-burger" className="folio-inline rillo-link" href={'/brutal-burger/?lang=' + lang}>
+            <img src="/brutal-burger/main.webp" width="50" height="50" loading="lazy" alt="" />
+            {{ de: 'Brutal Burger · Freies Konzept', en: 'Brutal Burger · Independent concept', ar: 'بروتال برغر · مشروع مستقل' }[lang]} <Arrow />
+          </a>
           <a className="folio-inline rillo-link" href={'https://amerkallajo.github.io/work/rillo/?lang=' + lang}>
             <img src="/images/work/rillo-pack.webp" width="50" height="50" loading="lazy" alt="" />
             {copy.brandLink} <Arrow />
