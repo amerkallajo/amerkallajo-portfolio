@@ -36,12 +36,18 @@ function screenshot({ id, image }, lang, translated) {
 export function previewLinks(project, lang) {
   const { id } = project;
   const codes = project.languages.split(' / ');
+  const home = lang === 'ar' ? '/' : '/portfolio/' + lang + '/';
+  if (project.interactive) {
+    return {
+      codes, locale: lang, demo: true, url: home + 'projects/' + id + '/',
+      image: '/images/projects/' + id + '-' + lang + '.webp',
+    };
+  }
   const germanGame = id === 'snowbell-cafe' && lang === 'de';
   const translated = !codes.includes(lang.toUpperCase()) || !project.url;
   const fallback = codes.includes('EN') ? 'en' : codes[0].toLowerCase();
   const originalLocale = translated || germanGame ? fallback : lang;
   const originalUrl = originalDemo(project, originalLocale);
-  const home = lang === 'ar' ? '/' : '/portfolio/' + lang + '/';
   // External client sites may support fewer languages than the demos.
   const siteLocale = { 'afandi-group': 'ar', 'suz-reinigung': 'de' }[id] ?? originalLocale;
   const site = id === 'uae-tax' ? project.domain + '?lang=' + lang : project.domain;

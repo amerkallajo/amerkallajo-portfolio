@@ -83,7 +83,7 @@ function ProjectLink({ href, children }) {
   );
 }
 
-function ProjectRow({ project, index, t, open }) {
+function ProjectRow({ project, index, t, open, related }) {
   const primary = project.url || project.source;
   return (
     <li
@@ -118,6 +118,7 @@ function ProjectRow({ project, index, t, open }) {
                 {primary && <ProjectLink href={primary}>{project.preview ? t.preview : project.url ? t.open : t.viewCode}</ProjectLink>}
                 {project.domain && <ProjectLink href={project.domain}>{project.domainLabel ?? t.site}</ProjectLink>}
                 {project.url && project.source && <ProjectLink href={project.source}>{t.code}</ProjectLink>}
+                {related && <ProjectLink href={related.url}>{related.title}</ProjectLink>}
                 <CopyProject id={project.id} />
               </div>
             )}
@@ -148,7 +149,7 @@ function WorkSection() {
     if (category !== 'all' && project.category !== category) return false;
     if (!normalized) return true;
     const fields = [
-      project.title, source.title, project.summary, source.summary, project.id,
+      project.id.replaceAll('-', ' '), project.title, source.title, project.summary, source.summary, project.id,
       project.languages, t.categories[project.category], ...project.stack, ...source.stack,
     ];
     return asSearchText(fields.join(' ')).includes(normalized);
@@ -200,7 +201,7 @@ function WorkSection() {
       {visible.length ? (
         <ul ref={list} className="folio-archive__list">
           {visible.map((project, index) => (
-            <ProjectRow key={project.id} project={project} index={index} t={t} open={hash === `#project-${project.id}`} />
+            <ProjectRow key={project.id} project={project} index={index} t={t} related={projects.find(p => p.related === project.id || p.id === project.related)} open={hash === `#project-${project.id}`} />
           ))}
         </ul>
       ) : (

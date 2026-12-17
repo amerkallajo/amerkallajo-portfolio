@@ -1,0 +1,172 @@
+.page {
+  --pdm-accent: #79f6dc;
+  --pdm-copy: #c4d2e7;
+  --pdm-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  color: #eef5ff;
+  background: radial-gradient(ellipse at 32% 45%, #0e2b464f, transparent 63%), #090d17;
+  min-height: calc(100svh - 64px);
+  display: grid;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap { width: min(90%, 1190px); margin: 0 auto; padding: clamp(32px, 6vh, 68px) 0; min-width: 0; }
+.intro {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  margin-bottom: clamp(26px, 4.5vh, 46px);
+}
+.page :is(h1, h2, p) { color: inherit; margin: 0; text-wrap: pretty; }
+.intro h1 {
+  font-size: clamp(42px, 4.7vw, 64px);
+  font-weight: 570;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.page p { color: var(--pdm-copy); }
+.panel {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  background: linear-gradient(117deg, #16243d, #1d2b42);
+  border: 1px solid #2c415f;
+  border-radius: 26px;
+  box-shadow: 0 24px 75px #0308166e;
+}
+.graph, .controls { min-width: 0; display: flex; flex-direction: column; padding: clamp(24px, 3.2vw, 46px); }
+.graph {
+  border-radius: 25px;
+  background: radial-gradient(ellipse at center, #14478033, transparent 84%), #0b1524;
+  box-shadow: 0 0 0 1px #2c415f;
+  gap: 25px;
+  min-height: 435px;
+}
+.row, .file, .lane, .status, .file span, .foot, .foot a, .page button, .meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.row, .file { justify-content: space-between; }
+.row { min-height: 30px; }
+.label { text-transform: uppercase; font-size: 12px; font-weight: 650; letter-spacing: .12em; }
+.status { color: var(--pdm-accent); font-size: 14px; font-weight: 550; gap: 8px; }
+.status::before {
+  content: '';
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  box-shadow: 0 0 13px currentColor;
+}
+.page:is([data-transfer="interrupted"], [data-transfer="failed"]) .status { color: #ffce8b; }
+.tracks { display: grid; align-content: space-between; gap: 12px; flex-grow: 1; }
+.lane, .file { color: #a7bdd8; font: 500 14px/1.35 var(--pdm-mono); }
+.lane { gap: clamp(10px, 1.4vw, 20px); }
+.lane span:last-child { min-width: 4ch; text-align: right; color: #d3e2f5; }
+.bar {
+  height: clamp(14px, 2.2vh, 21px);
+  background: linear-gradient(90deg, #234468, #1c344f);
+  flex: 1;
+  mask-image: repeating-linear-gradient(90deg, black 0 calc(3.125% - 3px), transparent calc(3.125% - 3px) 3.125%);
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #58a5ff, #6ef6df 96%, #cffff9);
+  transition: width 90ms linear;
+}
+.page[data-transfer="verified"] .bar i { background: linear-gradient(90deg, #38b8cc, #6ef6df); }
+.file { border-top: 1px solid #2b3c58; padding-top: 20px; }
+.file svg { color: #8cbeff; }
+.page button {
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  background: transparent;
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.page :is(button, a):focus-visible { outline: 3px solid #a1ccff; outline-offset: 4px; }
+.page .reset { color: var(--pdm-copy); font-size: 14px; gap: 6px; min-height: 30px; }
+.reset svg { width: 15px; }
+.page .reset:hover, .foot a:hover { color: var(--pdm-accent); }
+.meter {
+  font: 570 clamp(76px, 7.4vw, 106px)/1 'Space Grotesk Variable', sans-serif;
+  letter-spacing: -.065em;
+  color: var(--pdm-accent);
+  margin: clamp(16px, 2.8vh, 30px) 0 18px;
+  gap: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.meter svg { width: .44em; height: .44em; }
+.controls h2 { font-size: clamp(23px, 2vw, 30px); letter-spacing: -.035em; line-height: 1.22; text-wrap: balance; }
+.controls p { margin: 12px 0 24px; min-height: 4.65em; }
+.page .action {
+  margin-top: auto;
+  justify-content: center;
+  padding: 16px 14px;
+  width: 100%;
+  border-radius: 13px;
+  color: #061827;
+  background: var(--pdm-accent);
+  font-size: 16px;
+  font-weight: 700;
+}
+.page .action:hover { background: #adffef; box-shadow: 0 0 24px #73ffdc29; }
+.action svg { flex-shrink: 0; }
+.foot { gap: 26px; font-size: 14px; color: #a9bad1; margin-top: 22px; }
+.foot span { margin-inline-end: auto; }
+.foot a { color: #d9e7fa; font-weight: 600; text-decoration: none; flex: none; gap: 7px; padding-block: 8px; }
+.page[dir="rtl"] :is(h1, h2, .label) { letter-spacing: normal; }
+.page[dir="rtl"] h1 { font-size: clamp(36px, 4vw, 54px); line-height: 1.45; }
+.page[dir="rtl"] h2 { line-height: 1.5; }
+.page[dir="rtl"] p { line-height: 1.85; }
+@media (max-width: 980px) {
+  .panel, .intro { grid-template-columns: 1fr 1fr; }
+  .page { font-size: 15px; }
+  .foot { flex-wrap: wrap; gap: 6px 21px; }
+  .foot span { width: 100%; }
+  .label { font-size: 11px; }
+}
+@media (max-width: 760px) {
+  .page { font-size: 14px; }
+  .wrap { width: min(91%, 550px); padding: 26px 0; }
+  .intro, .panel { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .intro { margin-bottom: 20px; gap: 10px; }
+  .intro h1 { font-size: clamp(31px, 8.4vw, 43px); }
+  .page[dir="rtl"] h1 { font-size: clamp(27px, 7.4vw, 37px); }
+  .graph, .panel { border-radius: 18px; }
+  .graph, .controls { padding: clamp(15px, 5vw, 24px); }
+  .graph { min-height: 0; gap: 14px; }
+  .row { min-height: 18px; }
+  .lane, .file { font-size: 12px; }
+  .file { padding-top: 13px; }
+  .bar { height: 11px; mask-image: repeating-linear-gradient(90deg, black 0 calc(6.25% - 2px), transparent calc(6.25% - 2px) 6.25%); }
+  .tracks { gap: 7px; }
+  .page .reset, .status { font-size: 13px; }
+  .meter { font-size: 56px; margin: 9px 0; }
+  .controls h2 { font-size: 22px; }
+  .controls p { margin: 8px 0 15px; min-height: 0; }
+  .page .action { font-size: 15px; padding: 14px 8px; }
+  .foot { margin-top: 16px; font-size: 13px; }
+}
+@media (max-width: 390px) {
+  .label { font-size: 10px; letter-spacing: .07em; }
+  .page .reset, .status, .foot { font-size: 12px; }
+  .foot { column-gap: 13px; }
+  .foot a { gap: 4px; }
+  .foot svg { width: 15px; }
+  .file span { gap: 5px; }
+}
+@media (max-width: 760px) and (max-height: 880px) {
+  .wrap { padding-block: 20px; }
+  .intro { margin-bottom: 16px; }
+  .graph { gap: 12px; }
+  .graph, .controls { padding-block: 14px; }
+  .file { padding-top: 10px; }
+  .tracks { gap: 5px; }
+  .meter { font-size: 51px; margin-block: 6px; }
+}

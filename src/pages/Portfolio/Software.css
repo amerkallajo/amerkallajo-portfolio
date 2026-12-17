@@ -1,0 +1,67 @@
+.software {
+  margin-block-end: clamp(42px, 6vw, 90px);
+}
+.software > h3 {
+  font-size: clamp(1.7rem, 3.2vw, 3.6rem);
+  font-weight: 620;
+  line-height: 1.28;
+  margin-block-end: clamp(20px, 2.4vw, 40px);
+}
+.software:not(:lang(ar)) h3 { letter-spacing: -.05em; }
+.software__body { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-items: center; gap: 4%; }
+.software__list { border-block-start: 1px solid var(--line); }
+.software__list a {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px,1.3vw,24px);
+  border-block-end: 1px solid var(--line);
+  padding-block: clamp(14px, 1.35vw, 24px);
+}
+.software__list strong { display: block; font-size: clamp(1.12rem, 1.58vw, 1.7rem); font-weight: 600; line-height: 1.35; }
+.software__list span span {
+  display: block;
+  line-height: 1.55;
+  font-size: clamp(.88rem, 1.02vw, 1.05rem);
+  color: var(--muted);
+  margin-block-start: 4px;
+  text-wrap: pretty;
+}
+.software__list svg { margin-inline-start: auto; color: var(--acid); }
+.software__list img { display: none; }
+.software__screen {
+  --art: #67b694;
+  display: grid;
+  place-items: center;
+  padding: 8% 5%;
+  background: radial-gradient(ellipse at 38% 100%, color-mix(in srgb, var(--art) 44%, transparent), transparent 78%), #161527;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.software__screen[data-art="personal-download-manager"] { --art: #489dff; }
+.software__screen[data-art="rafah-school-management"] { --art: #f783a5; }
+.software__screen[data-art="freela-landing-page"] { --art: #998eff; }
+.software__screen img {
+  width: 100%; height: auto; border-radius: 10px;
+  box-shadow: 0 24px 44px #05041370, 0 0 0 1px #ffffff30;
+}
+@media(min-width: 961px) {
+  .software__list a[data-selected=true] strong { color: #c6b0ff; }
+  .software__list a[data-selected=true] { border-color: #b7a4ffad; }
+}
+@media(max-width: 960px) {
+  .software__body { display: block; }
+  .software__screen { display: none; }
+  .software__list img { display: block; width: clamp(68px, 22vw, 150px); height: auto; border-radius: 7px; }
+  .software__list a:is(:hover, :focus-visible) strong { color: #c6b0ff; }
+}
+@media(max-width: 540px) {
+  .software__list a { display: grid; grid-template-columns: 76px 1fr 18px; gap: 12px; }
+  .software__list a img { width: 100%; }
+  .software__list span span { font-size: .82rem; }
+  .software__list strong { font-size: 1rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .software__list strong { transition: color .22s; }
+  .software__screen img { animation: software-in .42s ease-out both; }
+  @keyframes software-in { from { opacity: .6; transform: perspective(900px) rotateX(5deg) translateY(9px); } }
+}

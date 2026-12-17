@@ -30,7 +30,7 @@ function Layout({ children }) {
     const copy = editorial[lang];
     const id = pathname.match(/\/case-studies\/([^/]+)/)?.[1];
     const study = cases.find(item => item.id === id)?.[lang];
-    const previewId = pathname.match(/\/preview\/([^/]+)/)?.[1];
+    const previewId = pathname.match(/\/(?:preview|projects)\/([^/]+)/)?.[1];
     const preview = previewId && localizeProjects(lang).find(p => p.id === previewId);
     const robots = document.querySelector('meta[name=robots]');
     if (robots && lab && robots.dataset.labRobots === undefined) {

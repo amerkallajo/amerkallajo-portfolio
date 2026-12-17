@@ -39,6 +39,31 @@ export const PROJECTS = [
     url: demo('cima-lera'), source: repo('work/tree/main/cima-lera'), image: '/images/studio/cima-lera.webp',
   },
   {
+    id: 'cheflight', title: 'Chef Light', category: 'product', year: 2026, status: 'demo', interactive: true,
+    summary: 'A pricing simulator for a healthy fast food concept. Pick a dish, adjust its price and see how many orders a kitchen needs to break even.',
+    stack: ['Next.js', 'TypeScript', 'React'], languages: 'AR / EN / DE',
+  },
+  {
+    id: 'personal-download-manager', title: 'Personal Download Manager', category: 'dashboard', year: 2026, status: 'demo', interactive: true,
+    summary: 'A Windows download manager with a browser extension. Interrupt a simulated transfer, resume it from saved blocks and verify the recovered file.',
+    stack: ['C#', '.NET', 'TypeScript'], languages: 'AR / EN / DE', source: repo('personal-download-manager'),
+  },
+  {
+    id: 'rafah-school-management', title: 'Al-Rafah Admissions', category: 'dashboard', year: 2026, status: 'demo', interactive: true,
+    summary: 'The staff side of school admissions. Review documents, schedule an interview and see how an admission changes seat availability. All applications are fictional.',
+    stack: ['React', 'TypeScript', 'Netlify'], languages: 'AR / EN / DE', related: 'rafah-school',
+  },
+  {
+    id: 'freela-landing-page', title: 'Freela Marketplace', category: 'product', year: 2025, status: 'demo', interactive: true,
+    summary: 'An interactive marketplace for Syrian freelancers. Find a specialist, request a booking and switch to the freelancer’s inbox to accept it using sample profiles.',
+    stack: ['Next.js', 'TypeScript', 'React'], languages: 'AR / EN / DE', related: 'freela-admin',
+  },
+  {
+    id: 'unigate', title: 'UniGate', category: 'product', year: 2025, status: 'demo', interactive: true,
+    summary: 'A study abroad concept. Filter fictional programmes by country, teaching language and budget, then compare two choices side by side.',
+    stack: ['React', 'JavaScript', 'SVG'], languages: 'AR / EN / DE',
+  },
+  {
     id: 'damablitz', title: 'DamaBlitz', category: 'client', year: 2025, status: 'demo',
     summary: 'An industrial website with interactive scenes and a narrated film in three languages.',
     stack: ['JavaScript', 'SVG', 'CSS'], languages: 'AR / EN / DE',
@@ -82,7 +107,7 @@ export const PROJECTS = [
   },
   {
     id: 'rafah-school', title: 'Al-Rafah School', category: 'client', year: 2026, status: 'demo',
-    summary: 'Admissions site for a girls’ secondary school. A separate private system handles classes and registrations.',
+    summary: 'The public side of Al-Rafah School. Families can explore the school, review admissions requirements and read the brochure.',
     stack: ['React', 'TypeScript', 'Vite'], languages: 'AR',
     url: demo('rafah-school'), image: image('rafah-school'),
   },

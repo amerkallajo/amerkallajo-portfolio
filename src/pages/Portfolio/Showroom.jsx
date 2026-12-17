@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { localizeProjects } from '../../i18n/localize.js';
 import { useLang } from '../../i18n/useLang.js';
 import { features } from '../../data/showcase.js';
+import Software from './Software.jsx';
 import SnowbellCafe from './SnowbellCafe.jsx';
 import { PROFILE } from '../../data/humanApi.js';
 import './Showroom.css';
@@ -83,6 +84,7 @@ export function DemoShelf() {
           <a className="folio-inline demo-stay" href={projects.find(project => project.id === 'cima-lera').url}>{ui.stay} <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 14 14 4M5 4h9v9" /></svg></a>
         </p>
       </div>
+      <Software projects={projects} lang={lang} />
       <SnowbellCafe lang={lang} project={projects.find(p => p.id === 'snowbell-cafe')} />
       <div className="demo-shelf__grid">
         {features[lang].map(id => {
