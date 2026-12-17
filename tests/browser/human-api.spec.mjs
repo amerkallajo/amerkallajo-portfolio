@@ -218,7 +218,7 @@ test('the sculptures are browsable without WebGL', async ({ page }) => {
 
 test('production serves direct localized case routes and canonical metadata', async ({ request }) => {
   for (const prefix of ['', '/en', '/portfolio/en', '/portfolio/de']) {
-    for (const id of ['victory-garden', 'afandi-group', 'uae-tax', 'taxi-fuel']) {
+    for (const id of ['victory-garden', 'cima-lera', 'afandi-group', 'uae-tax', 'taxi-fuel']) {
       const route = `${prefix}/case-studies/${id}/`;
       const response = await request.get(route);
       expect(response.ok()).toBe(true);

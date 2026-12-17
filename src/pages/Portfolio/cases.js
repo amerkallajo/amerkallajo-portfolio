@@ -30,6 +30,37 @@ export const cases = [
     },
   },
   {
+    id: 'cima-lera',
+    theme: 'lodge',
+    en: {
+      field: 'Hospitality · Direct booking',
+      title: 'Cima Lèra',
+      action: 'Try a sample booking',
+      lead: 'For this fictional Alpine hotel, I designed a booking experience that lets guests compare three suites and see the full cost of a stay in their own language.',
+      brief: 'A family of four may love a room in a photograph and only find out at checkout that it sleeps two. I wanted visitors to see what fits their party, what is available and what they would pay before entering any personal details.',
+      approach: 'I paired a custom mountain emblem with warm, AI-generated lodge interiors. The calendar checks every night of the stay. Changing language keeps the dates, room and extras in place, including when the layout switches to Arabic.',
+      outcome: 'Try four guests for three nights in the Summit Loft. Adding the spa and station transfer brings the sample total to €1,825. Print the itemised itinerary or change the dates to compare another stay. The demo takes no payment and creates no reservation.',
+    },
+    de: {
+      field: 'Hotellerie · Direktbuchung',
+      title: 'Cima Lèra',
+      action: 'Testbuchung starten',
+      lead: 'Für dieses fiktive Berghotel habe ich eine Buchungsstrecke gestaltet, auf der Gäste drei Suiten vergleichen und die Gesamtkosten in ihrer Sprache sehen können.',
+      brief: 'Eine vierköpfige Familie entdeckt auf einem Foto ihr Lieblingszimmer. Erst bei der Buchung erfährt sie, dass es nur zwei Betten gibt. Die Website soll gleich zeigen, welche Suiten zur Reisegruppe passen, wann sie frei sind und wie viel der Aufenthalt kostet.',
+      approach: 'Ich habe ein eigenes Bergsignet entworfen und mit KI-generierten Innenansichten der Lodge kombiniert. Der Kalender prüft jede einzelne Nacht. Beim Sprachwechsel bleiben Reisedaten, Suite und Extras erhalten, auch beim Wechsel zur arabischen Leserichtung.',
+      outcome: 'Wählen Sie das Gipfelloft für vier Gäste und drei Nächte. Mit privatem Spa und Abholservice ergibt sich ein Beispielpreis von 1.825 €. Drucken Sie den Reiseplan mit allen Kosten aus oder ändern Sie den Zeitraum. Die Simulation löst weder eine Zahlung noch eine Reservierung aus.',
+    },
+    ar: {
+      field: 'الضيافة · الحجز المباشر',
+      title: 'تشيما ليرا',
+      action: 'جرّب الحجز',
+      lead: 'صمّمت لهذا الفندق الجبلي المتخيّل تجربة حجز تتيح للضيف المقارنة بين ثلاثة أجنحة ومعرفة التكلفة الكاملة للإقامة بلغته.',
+      brief: 'قد تختار عائلة من أربعة أشخاص غرفة أعجبتها في الصور، ثم تكتشف في آخر خطوة أنها تتّسع لشخصين فقط. أردت أن يعرف الزائر منذ البداية أيّ الأجنحة يناسبه، ومتى يتوافر، وكم سيدفع، قبل إدخال أيّ بيانات شخصية.',
+      approach: 'رسمت شعارًا مستوحًى من قمم الجبال، وصمّمت مشاهد الأجنحة الدافئة باستخدام الذكاء الاصطناعي. يتحقّق التقويم من توافر الجناح في كل ليلة، وتبقى التواريخ والإضافات والجناح المختار محفوظة عند تبديل اللغة واتجاه القراءة.',
+      outcome: 'اختر الجناح العلوي لأربعة ضيوف وثلاث ليالٍ. مع جلسة السبا والاستقبال في المحطة يصبح الإجمالي التجريبي 1,825 يورو. يمكنك طباعة برنامج الإقامة مع تفاصيل التكلفة أو تعديل التواريخ للمقارنة. لا يُسجَّل حجز فعلي ولا يُخصم أي مبلغ.',
+    },
+  },
+  {
     id: 'afandi-group',
     theme: 'afandi',
     en: {

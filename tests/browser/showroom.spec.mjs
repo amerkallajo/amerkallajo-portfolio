@@ -24,7 +24,7 @@ for (const [prefix, lang] of [['', 'ar'], ['/portfolio/en', 'en'], ['/portfolio/
       await expect(links.nth(index)).toHaveAttribute('hreflang', code);
       await expect(links.nth(index)).toHaveAttribute('href', code === 'de' ? '/previews/snowbell-cafe/de.html' : 'https://amerkallajo.github.io/snowbell-cafe/?lang=' + code);
     }
-    for (const id of ['victory-garden', 'afandi-group', 'taxi-fuel', 'uae-tax']) {
+    for (const id of ['victory-garden', 'cima-lera', 'afandi-group', 'taxi-fuel', 'uae-tax']) {
       await page.goto(prefix + '/case-studies/' + id + '/');
       const base = '/images/studio/' + id + (lang === 'en' ? '' : '-' + lang);
       await expect(page.locator('.preview img')).toHaveAttribute('src', base + '.webp');
@@ -119,5 +119,24 @@ test('localized demos keep an explicit link to the original and a route back', a
     await expect(frame.locator('body')).toContainText(/\S{3,}/);
     await expect(page.locator('.project-preview header a').last()).toHaveAttribute('hreflang', original);
     await expect(page.locator('.project-preview header a').first()).toHaveAttribute('href', home + '#project-' + id);
+  }
+});
+
+test('Cima Lèra keeps the selected language across the project index, demo and case study', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [prefix, lang, width] of [['', 'ar', 390], ['/portfolio/de', 'de', 820], ['/portfolio/en', 'en', 1440]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(prefix + '/#project-cima-lera');
+    const entry = page.locator('#project-cima-lera details');
+    const url = 'https://amerkallajo.github.io/work/cima-lera/?lang=' + lang;
+    await expect(entry).toHaveAttribute('open', '');
+    await expect(entry.locator('a').first()).toHaveAttribute('href', url);
+    await expect(page.locator('#demos .demo-stay')).toHaveAttribute('href', url);
+    const feature = page.locator('a[aria-labelledby="selected-cima-lera"]');
+    await expect(feature).toHaveAttribute('href', prefix + '/case-studies/cima-lera/');
+    await feature.click();
+    await expect(page.locator('.preview a')).toHaveAttribute('href', url);
+    await expect(page.locator('.case-inquiry')).toHaveAttribute('href', /Cima%20L%C3%A8ra$/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
 });

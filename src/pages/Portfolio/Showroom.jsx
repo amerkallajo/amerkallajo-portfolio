@@ -52,16 +52,19 @@ const examples = {
 
 const labels = {
   en: {
+    stay: 'Try a hotel booking',
     title: 'Interactive demos', nav: 'Demos', art: 'Design', preview: 'Preview',
     desktop: 'Desktop', mobile: 'Mobile', similar: 'Discuss a similar project',
     hint: 'Use the sample data in the demos. Store orders and bookings are simulated.',
   },
   de: {
+    stay: 'Hotelbuchung ausprobieren',
     title: 'Projekte ausprobieren', nav: 'Demos', art: 'Design', preview: 'Vorschau',
     desktop: 'Desktop', mobile: 'Mobil', similar: 'Ähnliches Projekt anfragen',
     hint: 'Die Demos enthalten Beispieldaten. Bestellungen und Buchungen sind simuliert.',
   },
   ar: {
+    stay: 'جرّب حجز إقامة فندقية',
     title: 'جرّب المشاريع', nav: 'تجارب', art: 'التصميم', preview: 'معاينة',
     desktop: 'حاسوب', mobile: 'هاتف', similar: 'ناقش مشروعًا مشابهًا',
     hint: 'استخدم البيانات التجريبية في النماذج. الطلبات والحجوزات محاكاة فقط.',
@@ -76,7 +79,10 @@ export function DemoShelf() {
     <section className="demo-shelf folio-frame" id="demos" aria-labelledby="demos-title">
       <div className="folio-section-head" data-reveal="heading">
         <h2 className="folio-display" id="demos-title">{ui.title}<i aria-hidden="true">.</i></h2>
-        <p>{ui.hint}</p>
+        <p>
+          {ui.hint}{' '}
+          <a className="folio-inline demo-stay" href={projects.find(project => project.id === 'cima-lera').url}>{ui.stay} <span aria-hidden="true">↗</span></a>
+        </p>
       </div>
       <SnowbellCafe lang={lang} project={projects.find(p => p.id === 'snowbell-cafe')} />
       <LightingStudy lang={lang} />

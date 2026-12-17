@@ -1,3 +1,4 @@
+.demo-shelf .demo-stay { color:var(--acid); font-weight:650; }
 .demo-shelf { padding-block: var(--space-section); }
 .demo-shelf .folio-section-head p, .demo-shelf__entry p { color: var(--muted); }
 .demo-shelf__grid { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(32px,4vw,70px) clamp(18px,2.4vw,44px); }

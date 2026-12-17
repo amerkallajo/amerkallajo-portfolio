@@ -22,6 +22,12 @@ export const PROJECTS = [
     url: demo('victory-garden'), source: repo('work/tree/main/victory-garden'), image: '/images/studio/victory-garden.webp',
   },
   {
+    id: 'cima-lera', title: 'Cima Lèra', category: 'client', year: 2026, status: 'demo',
+    summary: 'An independent boutique hotel concept in the Dolomites. Compare suites, change dates and guest numbers, then print a simulated itinerary with an itemised total.',
+    stack: ['JavaScript', 'CSS', 'SVG', 'Intl'], languages: 'AR / EN / DE',
+    url: demo('cima-lera'), source: repo('work/tree/main/cima-lera'), image: '/images/studio/cima-lera.webp',
+  },
+  {
     id: 'damablitz', title: 'DamaBlitz', category: 'client', year: 2025, status: 'demo',
     summary: 'An industrial website with interactive scenes and a narrated film in three languages.',
     stack: ['JavaScript', 'SVG', 'CSS'], languages: 'AR / EN / DE',
