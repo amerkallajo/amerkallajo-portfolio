@@ -249,6 +249,10 @@ function Photography() {
           <h2 id="photography-title" className="folio-display">{copy.photosTitle}</h2>
           <p>{copy.photosIntro}</p>
           <Link className="folio-button folio-button--outline" to={gallery}>{copy.photosLink}<Arrow direction="inline" /></Link>
+          <a id="fc-adler" className="folio-inline rillo-link" href={'/fc-adler/?lang=' + lang}>
+            <img src="/fc-adler/nine.webp" width="50" height="50" loading="lazy" alt="" />
+            {{ de: 'FC Adler · Freies Konzept', en: 'FC Adler · Independent concept', ar: 'نادي آدلر · مشروع مستقل' }[lang]} <Arrow />
+          </a>
           <a id="kraftwerk" className="folio-inline rillo-link" href={'/kraftwerk/?lang=' + lang}>
             <img src="/kraftwerk/wheel.webp" width="50" height="50" loading="lazy" alt="" />
             {{ de: 'Kraftwerk Automotive · Freies Konzept', en: 'Kraftwerk Automotive · Independent concept', ar: 'كرافت فيرك للسيارات · مشروع مستقل' }[lang]} <Arrow />

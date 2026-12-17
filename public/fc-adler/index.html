@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FC Adler · Amer Kallajo</title>
+<meta name="theme-color" content="#660e31">
+<meta name="description" content="FC Adler. Ein freies Konzept von Amer Kallajo für einen fiktiven Fußballverein. Wappen, Trikot, Fanschal und eine Kampagne zum Heimspiel.">
+<meta property="og:image" content="https://amerkallajo.github.io/fc-adler/stands.webp">
+<link rel="icon" href="crest.svg" type="image/svg+xml">
+<link rel="preload" href="nine.webp" as="image">
+<link rel="stylesheet" href="design.css">
+<script defer src="club.js"></script>
+</head>
+<body>
+<header class="wrap row">
+<a class="portfolio" href="/portfolio/de/#fc-adler" dir="ltr"><i>←</i> Amer Kallajo</a>
+<nav aria-label="Language" dir="ltr"><a href="?lang=de" lang="de">DE</a><a href="?lang=en" lang="en">EN</a><a href="?lang=ar" lang="ar">عربي</a></nav>
+</header>
+<main>
+<section class="hero" dir="ltr">
+<div class="block">
+<div class="hcontent local">
+<div class="kicker row"><span data-key="spec">Freies Konzept</span><span dir="ltr">26 / 27</span></div>
+<h1 dir="ltr"><span>FC <img src="crest.svg" alt="" width="400" height="464"></span><span>ADLER</span></h1>
+<p data-key="opening"></p>
+<a class="cta" href="#trikot"><span data-key="try"></span><i>↓</i></a>
+</div>
+<svg class="wings" viewBox="0 0 160 170" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M160 0 0 82 160 36ZM160 49 34 106 160 84ZM160 96 60 136 160 128Z"/></svg>
+</div>
+<img class="player" src="nine.webp" width="1122" height="1402" fetchpriority="high" alt="FC Adler · 9" data-alt="player">
+</section>
+<section class="identity wrap recess">
+<div class="head">
+<div><span class="kicker" data-key="identity"></span><h2 data-key="feathers"></h2></div>
+<p data-key="story"></p>
+</div>
+<div class="brandpair" dir="ltr">
+<div class="shield"><img src="crest.svg" alt="FC Adler" width="400" height="464"><div class="chips"><span>#26091B</span><span>#660E31</span><span>#FFBE32</span><span>#FFF1D6</span></div></div>
+<img src="scarf.webp" alt="" data-alt="scarf" loading="lazy" width="1536" height="1024">
+</div>
+<div class="links"><a download="FC-Adler.svg" href="crest.svg"><span data-key="crest"></span> ↓</a><a download="Adler.svg" href="eagle.svg"><span data-key="wing"></span> ↓</a></div>
+</section>
+<section id="trikot" class="kit">
+<div class="wrap configurator">
+<div class="shirt">
+<div class="render">
+<img id="front" src="home.webp" width="1254" height="1254" data-alt="frontAlt" alt="" hidden>
+<canvas id="jersey" width="1254" height="1254" role="img"></canvas>
+</div>
+<div class="switch" dir="ltr"><button type="button" aria-pressed="false" id="showFront" data-key="front"></button><button type="button" aria-pressed="true" id="showBack" data-key="back"></button></div>
+</div>
+<div class="controls">
+<span class="kicker" data-key="trikot"></span>
+<h2 data-key="yours"></h2>
+<p data-key="personal"></p>
+<div class="fields">
+<label><span data-key="name"></span><input id="print" dir="auto" maxlength="14" value="FC ADLER" autocomplete="off" spellcheck="false"></label>
+<label><span data-key="number"></span><input id="digit" dir="ltr" type="text" inputmode="numeric" maxlength="2" value="9" autocomplete="off"></label>
+</div>
+<div class="inks"><button type="button" id="ivory" aria-pressed="true"><i></i><span data-key="ivory"></span></button><button id="gold" type="button" aria-pressed="false"><i></i><span data-key="gold"></span></button></div>
+<div class="actions"><button id="save" class="cta" type="button" disabled><span data-key="save"></span> <i>↓</i></button><button id="reset" type="button" data-key="reset"></button></div>
+<p class="notice" data-key="private"></p>
+<p id="alert" role="status"></p>
+</div></div>
+</section>
+<section class="stands"><img width="1672" height="941" alt="" data-alt="flag" loading="lazy" src="stands.webp"></section>
+<section class="match wrap recess">
+<div class="head"><div><span class="kicker" data-key="campaign"></span><h2 data-key="match"></h2></div><p data-key="details"></p></div>
+<div class="prints" dir="ltr">
+<img class="poster" loading="lazy" src="print.webp" width="800" height="1131" alt="" data-alt="poster">
+<div class="stub">
+<div class="fixture"><img src="eagle.svg" alt=""><div><span class="kicker" data-key="example"></span><strong>FC ADLER<br><i>VS</i> SV UFER 04</strong></div></div>
+<img loading="lazy" src="ticket.webp" width="1200" height="533" data-alt="ticket" alt="">
+</div>
+<img class="story" loading="lazy" src="story.webp" width="540" height="960" alt="" data-alt="vertical">
+</div>
+<div class="links"><a download="FC-Adler-Heimspiel-A3.pdf" href="Heimspiel.pdf"><span data-key="filePoster"></span> ↓</a><a download="FC-Adler-Muster.pdf" href="Ticket.pdf"><span data-key="fileTicket"></span> ↓</a></div>
+</section>
+<section class="posts">
+<div class="wrap recess">
+<div class="head"><div><span class="kicker" data-key="social"></span><h2 data-key="narrative"></h2></div><p data-key="open"></p></div>
+<div id="gallery" dir="ltr"></div>
+</div></section>
+</main>
+<footer class="wrap"><div class="note"><img src="crest.svg" width="400" height="464" alt=""><p data-key="note"></p></div>
+<div class="row"><a class="portfolio" href="/portfolio/de/#fc-adler" dir="ltr"><i>←</i> Amer Kallajo</a><a class="kicker" href="#" data-key="top"></a></div></footer>
+<dialog aria-labelledby="shotTitle">
+<div dir="ltr" class="row viewerBar"><button type="button" id="prev">←</button><span id="counter" class="kicker" aria-live="polite"></span><button type="button" id="next">→</button><button type="button" id="dismiss" autofocus>×</button></div>
+<div class="enlarged" dir="ltr" lang="de"><img id="shot" alt=""><div><h3 id="shotTitle"></h3><p id="caption"></p></div></div>
+</dialog>
+</body></html>

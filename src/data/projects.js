@@ -124,6 +124,12 @@ export const PROJECTS = [
     url: demo('raseen-flow'), image: image('raseen-flow'),
   },
   {
+    id: 'fc-adler', title: 'FC Adler', category: 'design', year: 2026, status: 'demo',
+    summary: 'A fictional football club from crest to matchday. Customise the home shirt, download a fan print and explore the match poster, sample ticket and six German posts.',
+    stack: ['SVG', 'JavaScript', 'Canvas'], languages: 'EN / DE / AR',
+    url: 'https://amerkallajo.github.io/fc-adler/', image: '/fc-adler/stands.webp',
+  },
+  {
     id: 'kraftwerk', title: 'Kraftwerk Automotive', category: 'design', year: 2026, status: 'demo',
     summary: 'A fictional car detailing studio. See the identity on workwear, try the simulated paint comparison and explore six German posts and a winter campaign.',
     stack: ['SVG', 'JavaScript'], languages: 'EN / DE / AR',
