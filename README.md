@@ -8,6 +8,8 @@ I build multilingual websites and business software. I also design brand identit
 
 **[Snowbell Café](https://amerkallajo.github.io/portfolio/en/#snowbell-cafe)** is a browser game about running a café over twelve snowy nights. [German](https://amerkallajo.github.io/portfolio/de/#snowbell-cafe) · [Arabic](https://amerkallajo.github.io/#snowbell-cafe)
 
+**[Ovela Dental Studio](https://amerkallajo.github.io/portfolio/en/case-studies/ovela/)** is an independent dental website. [Compare appointments](https://amerkallajo.github.io/work/ovela/?lang=en#care), rotate a 3D molar and print a personal question list. [German](https://amerkallajo.github.io/work/ovela/?lang=de) · [Arabic](https://amerkallajo.github.io/work/ovela/?lang=ar)
+
 **[Cima Lèra](https://amerkallajo.github.io/portfolio/en/case-studies/cima-lera/)** is an independent hospitality project. On the [hotel website](https://amerkallajo.github.io/work/cima-lera/?lang=en) guests can compare illustrated suite layouts, choose a walk, and save, share or export an itemised stay plan. Hotel inventory and rates are illustrative. No reservations or payments are processed. [Deutsch](https://amerkallajo.github.io/work/cima-lera/?lang=de) · [العربية](https://amerkallajo.github.io/work/cima-lera/?lang=ar)
 
 **[Rillo](https://amerkallajo.github.io/portfolio/en/product/?collection=campaigns#rillo)** is an independent citrus soda concept. Compare the packaging, poster and brand kit, switch flavours or download the vector wordmark. [German](https://amerkallajo.github.io/portfolio/de/product/?collection=campaigns#rillo) · [Arabic](https://amerkallajo.github.io/product/?collection=campaigns#rillo)

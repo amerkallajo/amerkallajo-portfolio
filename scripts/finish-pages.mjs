@@ -136,7 +136,7 @@ for (const [lang, prefix] of [['ar', ''], ['en', 'en/'], ['en', prefixes.en], ['
     await page(route, metadata({
       lang, route, 
       title: `${item.title} | ${copy.brand}`, description: item.lead,
-      photo: project.theme === 'lodge' ? photo.replace('.webp', '-share.jpg') : photo,
+      photo: ['ovela', 'lodge'].includes(project.theme) ? photo.replace('.webp', '-share.jpg') : photo,
       fallback,
     }));
     indexed.push(`${origin}/${route}/`);

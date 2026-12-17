@@ -7,10 +7,10 @@ export const features = {
 };
 
 const queryLanguage = new Set([
-  'cima-lera', 'rillo', 'afandi-group', 'snowbell-cafe', 'easy-food',
+  'ovela', 'cima-lera', 'rillo', 'afandi-group', 'snowbell-cafe', 'easy-food',
   'riwaq-medical', 'sabone', 'freela-admin', 'taxi-fuel', 'uae-tax',
 ]);
-const studio = new Set(['victory-garden', 'cima-lera', 'afandi-group', 'uae-tax', 'taxi-fuel']);
+const studio = new Set(['victory-garden', 'ovela', 'cima-lera', 'afandi-group', 'uae-tax', 'taxi-fuel']);
 
 function originalDemo({ id, url }, lang) {
   if (queryLanguage.has(id)) return url + '?lang=' + lang;

@@ -465,7 +465,7 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
 .folio-photography__copy .rillo-link { max-inline-size: 100%; white-space: normal; }
 .rillo-link img { flex: none; border-radius: 9px; }
 
-/* The garden leads a two-column grid of supporting case studies. */
+/* The garden leads the case studies, followed by two rows of selected work. */
 .folio-plate--lodge { --plate-bg: #142820; --plate-light: #947047; --plate-stroke: #f4d2ad; }
 .preview__art--lodge { background: linear-gradient(125deg, #112721, #516352 53%, #a76d4b); }
 .folio-plate--garden { --plate-bg: #0a2330; --plate-light: #269e87; --plate-stroke: #fbd993; }
@@ -478,4 +478,23 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
   .folio-showcase--lead { grid-column: 1 / -1; }
   .folio-showcase:not(.folio-showcase--lead) h3 { font-size: clamp(1.65rem, 2.2vw, 2.65rem); }
   .folio-showcase:not(.folio-showcase--lead) .folio-plate__toolbar { height: 16px; }
+}
+
+.folio-plate--ovela { --plate-bg: #103368; --plate-light: #78baef; --plate-stroke: #d7edff; }
+.preview__art--ovela { background: linear-gradient(135deg, #152e68, #477bc9 59%, #a8e1ff); }
+.ovela-model { margin: clamp(36px,5vw,80px) 0 0; }
+.ovela-model iframe { display: block; width: 100%; height: clamp(590px,52vw,820px); border: 0; border-radius: 18px; background: #dceeff; color-scheme: light; }
+.ovela-model figcaption { display: flex; justify-content: flex-end; margin-top: 1rem; }
+.ovela-model .folio-inline { color: var(--acid); }
+[dir=rtl] .ovela-model svg { transform: scaleX(-1); }
+@media (max-width: 860px) {
+  .ovela-model iframe { height: 890px; }
+}
+@media (min-width: 741px) and (max-width: 1099px) {
+  .folio-showcase:last-child:nth-child(even) { grid-column: 1 / -1; justify-self: center; width: 54%; }
+}
+@media (min-width: 1100px) {
+  .folio-showcases { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .folio-showcase:not(.folio-showcase--lead) { grid-column: span 3; }
+  .folio-showcase:nth-last-child(-n+3):not(.folio-showcase--lead) { grid-column: span 2; }
 }

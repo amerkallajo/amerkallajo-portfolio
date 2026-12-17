@@ -21,6 +21,12 @@ export const PROJECTS = [
     url: demo('victory-garden'), source: repo('work/tree/main/victory-garden'), image: '/images/studio/victory-garden.webp',
   },
   {
+    id: 'ovela', title: 'Ovela Dental Studio', category: 'client', year: 2026, status: 'demo',
+    summary: 'A trilingual dental website. Compare first appointments, explore the layers of a tooth in 3D and take a personal list of questions to the dentist.',
+    stack: ['JavaScript', 'WebGL', 'SVG', 'CSS'], languages: 'AR / EN / DE',
+    url: demo('ovela'), source: repo('work/tree/main/ovela'), image: '/images/studio/ovela.webp',
+  },
+  {
     id: 'cima-lera', title: 'Cima Lèra', category: 'client', year: 2026, status: 'demo',
     summary: 'An independent hotel website in three languages. Compare suite floor plans, follow four illustrated walks and share a priced itinerary with a travel companion.',
     stack: ['JavaScript', 'SVG', 'Web Audio', 'iCalendar'], languages: 'AR / EN / DE',
