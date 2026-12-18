@@ -85,26 +85,9 @@ html[lang=ar] .folio :is(.folio-display,.folio-label) { letter-spacing: 0; line-
 .folio-header__contact { display: inline-flex; align-items: center; gap: .65rem; min-height: 45px; font-size: .94rem; font-weight: 600; padding: .55rem 1.2rem; }
 .folio-menu, .folio .folio-mobile-contact { display: none; }
 
-/* The art and controls share the hero's two grid rows. */
-.folio-home { --glow: 79%; --sky: 98%; }
-[dir=rtl] .folio-home { --glow: 21%; --sky: 2%; }
 .folio-hero {
   isolation: isolate; position: relative; display: grid; align-items: center;
   grid-template-columns: 46% 54%; padding-block: 34px;
-}
-.folio-home .folio-hero {
-  min-height: min(1120px, 100svh - var(--header));
-  padding-block: 32px clamp(28px, 4.5vh, 60px);
-  grid-template-rows: 1fr auto; row-gap: clamp(42px, 5.5vh, 74px);
-}
-.folio-home .folio-hero::before {
-  content: ''; position: absolute; z-index: -2; inset: calc(-1 * var(--header)) -50vw 0;
-  margin-inline: auto; width: 100vw;
-  background:
-    radial-gradient(ellipse 37% 56% at var(--glow) 51%, #7130e454, transparent 88%),
-    radial-gradient(ellipse 38% 49% at var(--sky) 37%, #2049ac44, transparent),
-    radial-gradient(ellipse 65% 47% at 42% 107%, #42199246, transparent),
-    #080812;
 }
 .folio-hero__copy { position: relative; z-index: 1; padding-inline-start: 1.1vw; }
 .folio-hero__role { display: flex; align-items: center; gap: .78rem; font-size: clamp(1rem, 1.35vw, 1.55rem); font-weight: 550; letter-spacing: -.025em; margin-bottom: clamp(21px, 3.3vh, 38px); }
@@ -127,39 +110,6 @@ html[lang=ar] .folio-hero__foot p { line-height: 1.78; letter-spacing: 0; font-w
 .folio-social a:hover { translate: 0 -3px; color: var(--acid); }
 
 .folio-instrument { min-inline-size: 0; margin: 0; }
-.folio-home .folio-instrument { grid-area: 1/2/3/3; align-self: stretch; display: grid; grid-template-rows: subgrid; grid-template-columns: minmax(0,1fr); }
-.scene-stage {
-  position: relative; align-self: center; justify-self: center; width: min(56vw,81vh,1000px); aspect-ratio: 1;
-  direction: ltr; margin-block: -13%; pointer-events: none;
-}
-.scene-stage::before {
-  content: ''; position: absolute; inset: 91% 19% 1%;
-  background: radial-gradient(closest-side,#bb88ff80,#7225ff60 40%,transparent 86%); filter: blur(10px);
-}
-.scene-stage canvas, .folio-instrument__still { position: absolute; inset: 0; width: 100%; height: 100%; }
-.scene-stage canvas { pointer-events: auto; cursor: grab; touch-action: pan-y; border-radius: 50%; }
-.scene-stage canvas:not([data-ready]) { visibility: hidden; }
-.scene-stage canvas:active { cursor: grabbing; }
-.scene-orbit { position: absolute; inset: 31% 1%; transform: rotate(-27deg); border: 1px solid #9f81ff90; border-radius: 50%; }
-.scene-orbit::before, .scene-orbit::after { content: ''; position: absolute; width: 1.25%; aspect-ratio: 1; border-radius: 50%; background: #cabbff; box-shadow: 0 0 7px #bc8eff,0 0 19px #984aff; top: 49%; left: -.62%; }
-.scene-orbit::after { top: 30%; left: auto; right: 3.3%; }
-.scene-satellites i {
-  position: absolute; width: 8%; aspect-ratio: 1; left: 18%; top: 15%; border-radius: 50%;
-  background: radial-gradient(circle at 30% 23%, white 2%, transparent 20%),
-    radial-gradient(ellipse at 42% 34%, #e8cbff 5%, #b4adff 33%, #8172ff 44%, #4726c8 59%, #a472ff 66%, #fdcfff 73%, #2835b7);
-  box-shadow: inset -1px -3px 4px #4732bc88, inset 3px 3px 4px #fff9;
-}
-.scene-satellites i:nth-child(2) { width: 5.2%; left: 86%; top: 66%; filter: hue-rotate(-25deg); }
-.scene-satellites i:nth-child(3) { width: 3.1%; left: 22%; top: 79%; }
-.scene-tip { display: flex; align-items: center; justify-content: center; gap: .45rem; color: #cbc3ea; font-size: .82rem; font-weight: 500; position: absolute; inset: 94% 0 auto; }
-.scene-controls { display: flex; gap: 9px; justify-self: end; align-items: center; position: relative; z-index: 1; }
-
-.scene-title { display: flex; align-items: center; gap: 14px; margin-right: 1rem; font-size: .92rem; font-weight: 550; }
-.scene-title b { font: 600 .85rem/1 'Space Grotesk Variable',sans-serif; color: var(--acid); }
-.scene-title i { width: clamp(32px, 4vw, 78px); height: 1px; background: #a199c898; }
-.scene-controls button { border-radius: 50%; height: 42px; width: 42px; cursor: pointer; display: grid; place-items: center; color: var(--ink); background: transparent; border: 1px solid #ede9ff5e; transition: background-color .24s, color .24s; }
-.scene-controls button:hover { color: var(--night); background: var(--ink); }
-.scene-controls svg { stroke: currentColor; fill: none; stroke-width: 1.6; }
 .folio-instrument__field { aspect-ratio: 1.5; position: relative; overflow: clip; }
 .scene-stage__canvas { width: 100%; height: 100%; }
 .folio-instrument__caption { min-height: 44px; margin-top: .3rem; color: var(--muted); font-size: .82rem; }
@@ -352,23 +302,18 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
 .folio-footer__main .folio-display { text-wrap: initial; }
 
 @keyframes arrive { from { transform: translateY(28px); opacity: 0; } }
-@keyframes float { to { translate: 0 25%; } }
 @keyframes sparkle { 65%,100% { rotate: 180deg; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .folio-hero__copy, .folio-case__header { animation: arrive .72s cubic-bezier(.16,.7,.27,1) both; }
   .folio-hero__foot { animation: arrive .72s .1s cubic-bezier(.16,.7,.27,1) both; }
   .folio-hero__role svg { animation: sparkle 2.3s ease-in-out; }
-  .scene-satellites i { animation: float 3.1s infinite alternate ease-in-out; }
-  [data-motion=paused] .scene-satellites i { animation-play-state: paused; }
-  .scene-satellites i:nth-child(2) { animation-delay: -2s; }
   .folio-photography__plates:hover img { transform: translateY(-4%) rotate(-3deg); }
   .folio-photography__plates:hover img:nth-child(2) { transform: translateY(-10%) rotate(2deg); }
 }
 
 @media (min-width: 941px) and (max-height: 800px) {
   .folio { --header: 80px; }
-  .folio-home .folio-hero { padding-block: 22px 26px; }
   .folio-hero__role { margin-bottom: 20px; }
   .folio-hero__foot { gap: 23px; margin-top: 30px; }
 }
@@ -400,9 +345,7 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
   .folio .folio-mobile-contact { display: block; }
   .folio-nav a { font-size: 1rem; border-bottom: 1px solid var(--line); padding-block: .72rem; }
   .folio-nav a:last-child { border: 0; }
-  .folio-home .folio-hero { min-height: min(80vw, 92svh); }
   .folio-hero__role { font-size: .92rem; gap: .5rem; }
-  .scene-title { gap: .6rem; margin-right: .25rem; }
   .folio-hero__actions .folio-button { font-size: .86rem; padding-inline: .8rem; }
   .folio-showcase--lead .folio-showcase__link { grid-template-columns: 1.5fr 1fr; gap: 3vw; }
   .folio-showcase__caption p { font-size: 1rem; }
@@ -413,8 +356,7 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
   .folio { --gutter: clamp(16px,5.4vw,40px); --header: 68px; }
   .folio-header__inner { gap: .6rem; }
   .folio-header__actions { gap: .5rem; }
-  .folio-home, [dir=rtl] .folio-home { --glow: 54%; }
-  .folio-hero, .folio-home .folio-hero { grid-template-columns: minmax(0,1fr); row-gap: 2rem; padding-block: clamp(24px, 4svh, 52px) 25px; }
+  .folio-hero { grid-template-columns: minmax(0,1fr); row-gap: 2rem; padding-block: clamp(24px, 4svh, 52px) 25px; }
   .folio-hero__copy { padding-inline: 0; }
   .folio-hero__role { font-size: clamp(.85rem,3.8vw,1.06rem); margin-bottom: 22px; }
   .folio-hero__title { font-size: clamp(4.5rem, 20.5vw, 7rem); line-height: .87; }
@@ -424,12 +366,6 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
   .folio-hero__foot p { font-size: 1.02rem; }
   .folio-hero__actions .folio-button { min-height: 46px; font-size: clamp(.79rem,3.55vw,1rem); padding-inline: clamp(.65rem, 4vw, 1.4rem); }
   html[lang=ar] .folio-hero__actions .folio-button { padding-inline: 3vw; }
-  .folio-home .folio-instrument { grid-area: auto; grid-template-rows: auto auto; row-gap: 1.5rem; }
-  .scene-stage { width: min(99vw,540px); margin-block: -8% 0; }
-  .scene-tip { font-size: .75rem; }
-  .scene-controls { justify-self: center; }
-  .scene-title { gap: .6rem; margin-right: .25rem; font-size: .85rem; }
-  .folio-social { display: none; }
   .folio-display:not(.folio-hero__title) { font-size: clamp(2.55rem, 11vw, 4.8rem); }
   .folio-section-head { grid-template-columns: 1fr; gap: 1rem; }
   .folio-section-head h2 { text-wrap: initial; }
@@ -457,13 +393,11 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
 @media (max-width: 370px) {
   .folio-languages .folio-language { width: 30px; }
   .folio-hero__actions .folio-button { padding-inline: .6rem; gap: .35rem; }
-  .scene-controls { gap: 6px; }
-  .scene-title i { width: 18px; }
   html[lang=ar] .folio-hero__actions .folio-button { font-size: .76rem; padding-inline: .5rem; }
 }
 
-.folio-photography__copy .rillo-link { max-inline-size: 100%; white-space: normal; }
-.rillo-link img { flex: none; border-radius: 9px; }
+.folio-photography__copy .campaign-link { max-inline-size: 100%; white-space: normal; }
+.campaign-link img { flex: none; border-radius: 9px; }
 
 /* The garden leads the case studies, followed by a grid of selected work. */
 .folio-plate--lodge { --plate-bg: #142820; --plate-light: #947047; --plate-stroke: #f4d2ad; }

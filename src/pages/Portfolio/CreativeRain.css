@@ -1,0 +1,209 @@
+/* The isolated animation labs still use the split layout. */
+.folio-home .folio-hero {
+  --base: clamp(24px, 4.7svh, 64px);
+  inline-size: 100%;
+  min-block-size: min(1200px, 100svh - var(--header));
+  padding: clamp(32px, 5svh, 72px) max(var(--gutter), 50% - 790px) var(--base);
+  grid-template: 1fr 44px / repeat(2, minmax(0, 1fr));
+  row-gap: clamp(32px, 7svh, 85px);
+}
+.folio-home .folio-hero__copy {
+  grid-area: 1 / 1 / 2 / -1;
+  padding: 0;
+  text-align: center;
+  justify-self: center;
+  max-width: 100%;
+}
+.folio-home .folio-hero__role {
+  justify-content: center;
+  margin-bottom: clamp(20px, 4.2svh, 52px);
+  line-height: 1.5;
+}
+.folio-home .folio-hero__role svg {
+  color: #dfabff;
+  filter: drop-shadow(0 0 4px #d58aff) drop-shadow(0 0 12px #9f30fa);
+  width: 1.55em;
+  height: 1.55em;
+}
+.folio-home .folio-hero__title {
+  margin: 0;
+  font-size: min(10vw, 18svh, 11.6rem);
+  line-height: 1;
+  letter-spacing: -.062em;
+  word-spacing: .025em;
+  text-shadow: 0 5px 42px #bd64ff14;
+}
+.folio-home .folio-hero__title span { display: inline-block; }
+.folio-home .folio-hero__title span:nth-child(2) {
+  background-image: linear-gradient(115deg, #f8edff 3%, #d7acff 38%, #a67aff 72%, #987dff);
+}
+.folio-home .folio-hero__title i {
+  background: #d7a4ff;
+  box-shadow: inset 0 1px 5px #fff, 0 0 .11em #ac61ff, 0 0 .28em .045em #9b42ffe0;
+}
+html[lang=ar] .folio-home .folio-hero__title {
+  font-size: min(10.3vw, 16svh, 12rem);
+  line-height: 1.24;
+  word-spacing: .012em;
+}
+html[lang=ar] .folio-home .folio-hero__title span:nth-child(2) { background-image: linear-gradient(250deg, #ead3ff, #ac7aff 70%, #9a7fff); }
+.folio-home .folio-hero__foot {
+  gap: clamp(27px, 5svh, 56px);
+  margin-top: clamp(24px, 4svh, 44px);
+  justify-items: center;
+}
+.folio-home .folio-hero__foot p {
+  max-inline-size: min(52vw, 29em);
+  font-size: clamp(1.05rem, 1.55vw, 1.72rem);
+  color: #ddd6f1;
+  text-wrap: balance;
+  line-height: 1.48;
+}
+.folio-home .folio-hero__actions { justify-content: center; gap: clamp(16px, 1.7vw, 28px); }
+.folio-home .folio-hero__actions .folio-button {
+  min-height: clamp(52px, 4.2vw, 70px);
+  padding-inline: clamp(1.35rem, 2.45vw, 3rem);
+  font-size: clamp(1rem, 1.32vw, 1.42rem);
+}
+.folio-home .folio-hero__actions .folio-button--dark:not(:hover) {
+  background: linear-gradient(115deg, #9c58ff, #6738f4 52%, #5022c5);
+  box-shadow: inset 1px 1px 8px #fdf2ff70, 0 0 30px #8034f65f;
+}
+.folio-home .folio-hero__actions .folio-button--outline:not(:hover) {
+  background: #180e2a99;
+  border-color: #dac2ff96;
+  box-shadow: inset 0 0 20px #ab66ff1c;
+}
+.folio-home .folio-social { grid-area: 2 / 1; margin: 0; justify-self: start; }
+.folio-home .folio-scroll { bottom: var(--base); min-height: 44px; font-size: clamp(.85rem, 1.08vw, 1.25rem); }
+.hero-playback {
+  grid-area: 2 / 2;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: #160e2980;
+  color: var(--ink);
+  border: 1px solid #d6befc80;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color .24s, box-shadow .24s;
+}
+.hero-playback:hover { background-color: #7434eb85; box-shadow: 0 0 18px #8040fc80; }
+
+.hero-sky {
+  position: absolute;
+  inset: calc(-1 * var(--header)) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 50% 42%, #6024a562, transparent 56%),
+    radial-gradient(ellipse 32% 62% at 88% 40%, #26277748, transparent),
+    radial-gradient(ellipse 30% 53% at 13% 48%, #351b7147, transparent),
+    radial-gradient(ellipse 58% 52% at 50% 103%, #40188555, transparent),
+    #0a0716;
+}
+.hero-sky canvas {
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent calc(var(--header) * .68), black calc(var(--header) + 56px), black 82%, transparent 93%);
+}
+.hero-tool {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  width: min(var(--size), 21svh, 250px);
+  height: auto;
+  filter: drop-shadow(0 12px 12px #04000f80) drop-shadow(0 0 22px var(--aura, #8540ff48));
+}
+.hero-tool--megaphone { --x: 17%; --y: 23%; --size: 10.1vw; --aura: #2f9cff3d; }
+.hero-tool--code      { --x: 9.5%; --y: 49%; --size: 14.2vw; --aura: #6648ff7a; }
+.hero-tool--chart     { --x: 18%; --y: 74%; --size: 8vw; --aura: #146bff52; }
+.hero-tool--camera    { --x: 83.3%; --y: 23.5%; --size: 12.5vw; }
+.hero-tool--pen       { --x: 90.5%; --y: 50%; --size: 11vw; --aura: #a74fff5e; }
+.hero-tool--cursor    { --x: 80%; --y: 74%; --size: 8.6vw; --aura: #4063ff66; }
+
+@media (min-width: 741px) {
+  .folio-home .folio-hero__foot p { white-space: pre-line; }
+  .folio-home .folio-social { gap: clamp(18px, 2.45vw, 46px); }
+  .folio-home .folio-social svg { width: clamp(23px, 1.86vw, 34px); height: auto; }
+}
+@media (min-width: 941px) and (max-width: 1090px) {
+  .folio-home .folio-header__contact { white-space: nowrap; padding-inline: .8rem; gap: .4rem; font-size: .9rem; }
+  .folio-home .folio-header__actions { gap: 1rem; }
+  .folio-home .folio-nav { gap: 1.65vw; margin-inline-start: 0; font-size: .95rem; }
+}
+@media (min-width: 1150px) {
+  .folio-home { --header: clamp(80px, 5.65vw, 106px); }
+  .folio-home .folio-brand svg { width: clamp(64px, 5.2vw, 94px); height: auto; }
+  .folio-home .folio-nav { gap: min(2.45vw, 46px); }
+  .folio-home .folio-nav a { font-size: min(1.33vw, 1.45rem); }
+  .folio-home .folio-languages a { font-size: min(1.04vw, 1.15rem); width: min(2.85vw, 52px); }
+  .folio-home .folio-header__contact { font-size: min(1.2vw, 1.3rem); padding-inline: 1.5rem; min-height: min(3.35vw, 64px); }
+}
+@media (min-width: 741px) and (max-height: 650px) {
+  .folio-home .folio-hero { padding-block-start: 20px; row-gap: 22px; }
+  .folio-home .folio-hero__role { margin-bottom: 12px; }
+  .folio-home .folio-hero__foot { gap: 20px; margin-top: 20px; }
+  .hero-tool--camera, .hero-tool--megaphone { --y: 26%; }
+}
+@media (min-width: 741px) and (max-width: 1050px) {
+  .folio-home .folio-hero__actions .folio-button { padding-inline: 1.12rem; font-size: .92rem; gap: .5rem; }
+  .folio-home .folio-hero__foot p { max-inline-size: 56vw; }
+}
+@media (min-width: 741px) and (max-height: 490px) {
+  .folio-home { --header: 60px; }
+  .folio-home .folio-hero { --base: 10px; padding-block-start: 9px; row-gap: 12px; }
+  .folio-home .folio-hero__foot { gap: 15px; margin-top: 15px; }
+  .folio-home .folio-hero__foot p { font-size: .94rem; }
+  .folio-home .folio-hero__actions .folio-button { min-height: 44px; padding-block: .5rem; }
+}
+/* On phones the tools frame the copy above and below instead of the sides. */
+@media (max-width: 740px) {
+  .folio-home .folio-hero {
+    --base: clamp(16px, 3.2svh, 28px);
+    --band: clamp(96px, min(34vw, 19svh), 174px);
+    padding-block-start: var(--band);
+    row-gap: var(--band);
+  }
+  .folio-home .folio-hero__title { font-size: min(20vw, 6.7rem); line-height: .96; }
+  .folio-home .folio-hero__title span { display: block; margin-inline: auto; }
+  .folio-home .folio-hero__title span:nth-child(2) { padding-bottom: .28em; margin-bottom: -.28em; }
+  html[lang=ar] .folio-home .folio-hero__title { font-size: min(15vw, 6.25rem); line-height: 1.4; }
+  html[lang=ar] .folio-home .folio-hero__title span { display: inline; }
+  .folio-home .folio-hero__role { gap: .46rem; font-size: clamp(.76rem, 3.62vw, 1.12rem); margin-bottom: 1.25rem; }
+  .folio-home .folio-hero__foot { margin-top: 1.65rem; gap: 1.65rem; }
+  .folio-home .folio-hero__foot p { font-size: clamp(.96rem, 4vw, 1.12rem); max-inline-size: min(84vw, 26em); }
+  .folio-home .folio-hero__actions { gap: 2.5vw; }
+  .folio-home .folio-hero__actions .folio-button {
+    padding-inline: clamp(.57rem, 3.95vw, 1.6rem); gap: .4rem; min-height: 47px; font-size: clamp(.78rem, 3.6vw, 1rem);
+  }
+  .folio-home .folio-hero__actions svg { width: 1.14em; height: 1.14em; }
+  .folio-home .folio-social { gap: .78rem; }
+  .folio-home .folio-social svg { width: 21px; height: 21px; }
+  .hero-sky {
+    --top: calc(var(--header) + var(--band) * .44);
+    --low: calc(100% - var(--base) - 44px - var(--band) * .39);
+  }
+  .hero-tool { width: min(var(--size), var(--band) * .79); }
+  .hero-tool--megaphone { --x: 14%; --y: calc(var(--top) + 2.4svh); --size: 19vw; }
+  .hero-tool--code      { --x: 49%; --y: var(--top); --size: 24vw; }
+  .hero-tool--camera    { --x: 85%; --y: calc(var(--top) + 2.1svh); --size: 22vw; }
+  .hero-tool--chart     { --x: 16%; --y: calc(var(--low) - 1.6svh); --size: 16vw; }
+  .hero-tool--pen       { --x: 51%; --y: var(--low); --size: 21vw; }
+  .hero-tool--cursor    { --x: 84%; --y: calc(var(--low) - 1.7svh); --size: 16vw; }
+}
+@media (max-width: 365px) {
+  .folio-home .folio-hero__actions .folio-button { padding-inline: .5rem; font-size: .74rem; }
+}
+
+@media (max-width: 740px) and (max-height: 740px) {
+  .folio-home .folio-hero { --band: clamp(84px, 13svh, 96px); --base: 12px; }
+  .folio-home .folio-hero__title { font-size: min(18vw, 10.4svh); }
+  .folio-home .folio-hero__foot { gap: 18px; margin-top: 21px; }
+  .folio-home .folio-hero__foot p { font-size: .92rem; }
+  .folio-home .folio-hero__role { margin-bottom: 14px; }
+}

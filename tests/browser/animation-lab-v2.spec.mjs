@@ -136,7 +136,7 @@ test('the homepage and the first lab load their own scenes without the rest of t
   const requests = [];
   page.on('request', request => requests.push(request.url()));
   await page.goto('/');
-  await expect(page.locator('.folio-instrument .scene-stage canvas[data-ready]')).toBeVisible();
+  await expect(page.locator('.hero-sky canvas')).toBeVisible();
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /^index,follow/);
   await page.goto('/portfolio/animation-lab/?variant=a');
   await expect(page.locator('.lab-artwork')).toBeVisible();

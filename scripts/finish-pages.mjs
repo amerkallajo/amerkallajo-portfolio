@@ -28,7 +28,7 @@ function escape(text) {
   return String(text).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
-function metadata({ lang = 'ar', route = '', title, description, photo, fallback, home = false, lab = false, previewId }) {
+function metadata({ lang = 'ar', route = '', title, description, photo = lang === 'en' ? '/og-image.png' : `/og-image-${lang}.jpg`, fallback, home = false, lab = false, previewId }) {
   const local = dictionaries[lang];
   const canonical = `${origin}/${route ? `${route}/` : ''}`;
   const direction = lang === 'ar' ? 'rtl' : 'ltr';
@@ -44,7 +44,7 @@ function metadata({ lang = 'ar', route = '', title, description, photo, fallback
   const deUrl = localized('de');
 
   const preload = (home || lab) ? [
-    home && '<link rel="preload" as="image" href="/images/hero/form-0.webp" fetchpriority="high">',
+    home && '<link rel="preload" as="image" href="/images/hero/camera.webp" fetchpriority="high">',
     homeFont[lang] && `<link rel="preload" as="font" type="font/woff2" href="/assets/${homeFont[lang]}" crossorigin>`,
   ].filter(Boolean).join('\n    ') : '';
 

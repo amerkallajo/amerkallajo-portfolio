@@ -152,7 +152,7 @@ test('mobile menu, bilingual case navigation and reduced motion work', async ({ 
   await expect(menu).toBeFocused();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('.folio-hero__copy')).toHaveCSS('animation-name', 'none');
-  await expect(page.locator('.folio-instrument')).toHaveAttribute('data-motion', 'paused');
+  await expect(page.locator('.hero-sky')).toHaveAttribute('data-motion', 'paused');
   await page.getByRole('link', { name: 'Afandi Group', exact: true }).click();
   await expect(page).toHaveURL(/\/portfolio\/en\/case-studies\/afandi-group\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Afandi Group' })).toBeVisible();
@@ -162,58 +162,65 @@ test('mobile menu, bilingual case navigation and reduced motion work', async ({ 
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 });
 
-test('the 3D hero animates, pauses, rotates by keyboard and switches sculptures', async ({ page }) => {
+test('keyboard playback freezes the rain and the floating tools, then resumes them', async ({ page }) => {
   await page.goto('/en/');
-  const stage = page.locator('.folio-instrument');
-  const canvas = stage.locator('canvas[data-ready]');
-  await expect(canvas).toBeVisible();
-  await expect(stage).toHaveAttribute('data-motion', 'playing');
-  const early = await canvas.screenshot();
-  await expect.poll(async () => early.equals(await canvas.screenshot())).toBe(false);
-  await stage.getByRole('button', { name: 'Pause motion' }).click();
-  await expect(stage).toHaveAttribute('data-motion', 'paused');
-  const paused = await canvas.screenshot();
+  const sky = page.locator('.hero-sky');
+  const control = page.locator('.hero-playback');
+  const frame = () => sky.locator('canvas').evaluate(canvas => canvas.toDataURL());
+  const tool = sky.locator('img').first();
+  await expect(sky).toHaveAttribute('data-motion', 'playing');
+  await expect(control).toHaveAccessibleName('Pause motion');
+  const early = await frame();
+  await expect.poll(async () => await frame() !== early).toBe(true);
+
+  await control.press('Space');
+  await expect(control).toHaveAccessibleName('Play motion');
+  await expect(sky).toHaveAttribute('data-motion', 'paused');
+  const paused = await frame();
+  const position = await tool.boundingBox();
   await page.waitForTimeout(200);
-  expect(await canvas.screenshot()).toEqual(paused);
-  const box = await canvas.boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(box.x + box.width * .65, box.y + box.height * .6);
-  await page.mouse.up();
-  const dragged = await canvas.screenshot();
-  expect(dragged.equals(paused)).toBe(false);
-  await canvas.press('ArrowRight');
-  expect((await canvas.screenshot()).equals(dragged)).toBe(false);
-  await stage.getByRole('button', { name: 'Next sculpture' }).click();
-  await expect(stage).toContainText('Petal');
-  await stage.getByRole('button', { name: 'Previous sculpture' }).click();
-  await expect(stage).toContainText('Liquid knot');
-  await stage.getByRole('button', { name: 'Play motion' }).click();
-  await expect(stage).toHaveAttribute('data-motion', 'playing');
+  expect(await frame() === paused).toBe(true);
+  expect(await tool.boundingBox()).toEqual(position);
+
+  await control.press('Enter');
+  await expect(sky).toHaveAttribute('data-motion', 'playing');
+  await expect.poll(async () => await frame() !== paused).toBe(true);
+  await expect.poll(() => tool.boundingBox()).not.toEqual(position);
 });
 
-test('the Arabic hero starts paused with reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  const stage = page.locator('.folio-instrument');
-  await expect(stage.locator('canvas')).toHaveAttribute('data-ready', '');
-  await expect(stage).toHaveAttribute('data-motion', 'paused');
-  await expect(stage.getByRole('button', { name: 'تشغيل الحركة' })).toBeVisible();
+test.describe('mobile hero', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('Arabic reduced motion starts paused and visitors can opt in by touch', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const sky = page.locator('.hero-sky');
+    await expect(sky).toHaveAttribute('data-motion', 'paused');
+    await page.getByRole('button', { name: 'تشغيل الحركة' }).tap();
+    await expect(sky).toHaveAttribute('data-motion', 'playing');
+    await page.getByRole('button', { name: 'إيقاف الحركة' }).tap();
+    await expect(sky).toHaveAttribute('data-motion', 'paused');
+  });
 });
 
-test('the sculptures are browsable without WebGL', async ({ page }) => {
+test('the German hero loads all six tools and animates without WebGL', async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function getContext(type, ...rest) {
       return /webgl/.test(type) ? null : original.call(this, type, ...rest);
     };
   });
-  await page.goto('/');
-  const still = page.locator('.folio-instrument__still');
-  await expect(still).toBeVisible();
-  await page.getByRole('button', { name: 'المجسّم التالي' }).click();
-  await expect(still).toHaveAttribute('src', '/images/hero/form-1.webp');
-  await expect.poll(() => still.evaluate(image => (image.complete ? image.naturalWidth : 0))).toBeGreaterThan(0);
+  await page.goto('/portfolio/de/');
+  const sky = page.locator('.hero-sky');
+  await expect(sky).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.getByRole('button', { name: 'Animation pausieren' })).toBeVisible();
+  const tools = sky.locator('img');
+  await expect(tools).toHaveCount(6);
+  await expect.poll(() => tools.evaluateAll(images =>
+    images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
+  const frame = () => sky.locator('canvas').evaluate(canvas => canvas.toDataURL());
+  const first = await frame();
+  await expect.poll(async () => await frame() !== first).toBe(true);
 });
 
 test('production serves direct localized case routes and canonical metadata', async ({ request }) => {

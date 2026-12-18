@@ -13,11 +13,12 @@ import WorkSection from '../HumanApiPage/WorkSection.jsx';
 import { casePath, cases } from './cases.js';
 import { editorial } from './editorial.js';
 import { copyText } from '../../utils/copyText.js';
-import Sculpture from './Sculpture.jsx';
+import CreativeRain from './CreativeRain.jsx';
 import LightTrails from './LightTrails.jsx';
 import { useScrollMotion } from './useScrollMotion.js';
 import './Portfolio.css';
 import './Motion.css';
+import './CreativeRain.css';
 import { CasePreview, DemoShelf, SampleNav, SimilarInquiry } from './Showroom.jsx';
 
 const resources = ['/human-api.json', '/evidence.json', '/ai-profile.json', '/llms.txt', '/.well-known/human-api.json', '/openapi.json'];
@@ -106,15 +107,14 @@ export function Hero({ artwork, workHref = '#selected-work' }) {
 
   return (
     <section className="folio-hero folio-frame" id="top" aria-labelledby="hero-title">
-      {!artwork && <LightTrails />}
       <div className="folio-hero__copy">
         <p className="folio-hero__role">
-          <svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-            <path d="M13 0v26M0 13h26M3.8 3.8l18.4 18.4M22.2 3.8 3.8 22.2" />
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true">
+            <path d="M13 0C15.2 10.4 15.6 10.8 26 13 15.6 15.2 15.2 15.6 13 26 10.8 15.6 10.4 15.2 0 13 10.4 10.8 10.8 10.4 13 0Z" />
           </svg>{copy.role}
         </p>
         <h1 id="hero-title" className="folio-display folio-hero__title">
-          <span>{copy.name[0]} </span><span>{copy.name[1]}<i aria-hidden="true" /></span>
+          <span>{copy.name[0]}</span>{' '}<span>{copy.name[1]}<i aria-hidden="true" /></span>
         </h1>
         <div className="folio-hero__foot">
           <p>{copy.intro}</p>
@@ -127,7 +127,7 @@ export function Hero({ artwork, workHref = '#selected-work' }) {
           </div>
         </div>
       </div>
-      {artwork ?? <Sculpture />}
+      {artwork ?? <CreativeRain lang={lang} />}
       {!artwork && <a className="folio-scroll" href={workHref}>
         <span aria-hidden="true" />
         {{ ar: 'مرّر للاستكشاف', en: 'Scroll to explore', de: 'Weiter scrollen' }[lang]}
@@ -249,19 +249,19 @@ function Photography() {
           <h2 id="photography-title" className="folio-display">{copy.photosTitle}</h2>
           <p>{copy.photosIntro}</p>
           <Link className="folio-button folio-button--outline" to={gallery}>{copy.photosLink}<Arrow direction="inline" /></Link>
-          <a id="fc-adler" className="folio-inline rillo-link" href={'/fc-adler/?lang=' + lang}>
+          <a id="fc-adler" className="folio-inline campaign-link" href={'/fc-adler/?lang=' + lang}>
             <img src="/fc-adler/nine.webp" width="50" height="50" loading="lazy" alt="" />
             {{ de: 'FC Adler · Freies Konzept', en: 'FC Adler · Independent concept', ar: 'نادي آدلر · مشروع مستقل' }[lang]} <Arrow />
           </a>
-          <a id="kraftwerk" className="folio-inline rillo-link" href={'/kraftwerk/?lang=' + lang}>
+          <a id="kraftwerk" className="folio-inline campaign-link" href={'/kraftwerk/?lang=' + lang}>
             <img src="/kraftwerk/wheel.webp" width="50" height="50" loading="lazy" alt="" />
             {{ de: 'Kraftwerk Automotive · Freies Konzept', en: 'Kraftwerk Automotive · Independent concept', ar: 'كرافت فيرك للسيارات · مشروع مستقل' }[lang]} <Arrow />
           </a>
-          <a id="brutal-burger" className="folio-inline rillo-link" href={'/brutal-burger/?lang=' + lang}>
+          <a id="brutal-burger" className="folio-inline campaign-link" href={'/brutal-burger/?lang=' + lang}>
             <img src="/brutal-burger/main.webp" width="50" height="50" loading="lazy" alt="" />
             {{ de: 'Brutal Burger · Freies Konzept', en: 'Brutal Burger · Independent concept', ar: 'بروتال برغر · مشروع مستقل' }[lang]} <Arrow />
           </a>
-          <a className="folio-inline rillo-link" href={'https://amerkallajo.github.io/work/rillo/?lang=' + lang}>
+          <a className="folio-inline campaign-link rillo-link" href={'https://amerkallajo.github.io/work/rillo/?lang=' + lang}>
             <img src="/images/work/rillo-pack.webp" width="50" height="50" loading="lazy" alt="" />
             {copy.brandLink} <Arrow />
           </a>

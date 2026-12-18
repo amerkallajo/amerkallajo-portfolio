@@ -11,18 +11,21 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const [path, width] of [['/portfolio/en/', 1440], ['/', 390]]) {
-  test(`scroll leaves the hero alone and reveals the projects and photos at ${width}px`, async ({ page }) => {
+  test(`scroll keeps the hero moving and reveals the projects and photos at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(path);
     const plate = page.locator('.folio-plate').first();
     await expect(plate).toHaveAttribute('data-entered', 'false');
-    const orbit = page.locator('.scene-orbit');
-    const before = await orbit.evaluate(el => getComputedStyle(el).transform);
+    const sky = page.locator('.hero-sky');
+    await expect(sky).toHaveAttribute('data-motion', 'playing');
     await page.evaluate(() => window.scrollTo({ top: 320, behavior: 'instant' }));
     await expect.poll(() => page.locator('.folio-header').evaluate(el =>
       Number(el.style.getPropertyValue('--reading')))).toBeGreaterThan(0);
-    await expect(orbit).toHaveCSS('transform', before);
-    await expect(page.locator('.folio-instrument__still')).toHaveCSS('scale', 'none');
+    await expect(sky).toBeInViewport();
+    await expect(sky).toHaveAttribute('data-motion', 'playing');
+    const frame = () => sky.locator('canvas').evaluate(canvas => canvas.toDataURL());
+    const first = await frame();
+    await expect.poll(async () => await frame() !== first).toBe(true);
     await expect(page.locator('.folio-hero[data-scroll], .folio-ribbon[data-scroll]')).toHaveCount(0);
 
     await plate.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -45,7 +48,8 @@ for (const [path, width] of [['/portfolio/en/', 1440], ['/', 390]]) {
     await expect(plate).not.toHaveAttribute('data-entered');
     await expect(phone).toHaveCSS('translate', 'none');
     await expect.poll(spread).toBeGreaterThan(.6);
-    await expect(orbit).toHaveCSS('transform', before);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(sky).toHaveAttribute('data-motion', 'paused');
   });
 }
 

@@ -3,7 +3,7 @@ export const editorial = {
     name: ['Amer', 'Kallajo'],
     brand: 'Amer Kallajo',
     role: 'Software Developer & Digital Designer',
-    intro: 'I build multilingual websites and business software. I also design brand identities and product campaigns.',
+    intro: 'I build multilingual websites and business software.\nI also design brand identities and product campaigns.',
     projectInquiry: 'Discuss a project',
     projectSubject: 'Website or software project',
     view: 'View work',
