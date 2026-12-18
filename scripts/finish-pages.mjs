@@ -1,3 +1,4 @@
+import { publishWorkflows } from './automation-pages.mjs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { cases } from '../src/pages/Portfolio/cases.js';
 import { editorial } from '../src/pages/Portfolio/editorial.js';
@@ -100,7 +101,7 @@ for (const [paths, copies] of [[animationLabPaths, labCopy], [animationLabV2Path
   }));
 }
 
-const indexed = [];
+const indexed = await publishWorkflows(out, homeFont);
 for (const lang of ['en', 'de']) {
   const route = prefixes[lang].replace(/\/$/, '');
   await page(route, metadata({ lang, route, fallback: homeFallback(lang), home: true }));

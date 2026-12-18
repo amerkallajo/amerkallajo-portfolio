@@ -1,3 +1,4 @@
+import WorkflowShelf from './WorkflowShelf.jsx';
 import HotelJourney from './HotelJourney.jsx';
 import VanteraFinish from './VanteraFinish.jsx';
 import KernStride from './KernStride.jsx';
@@ -300,7 +301,7 @@ function Services() {
       </div>
       <div className="folio-services__list">
         {copy.capabilities.map(([title, description, label], index) => {
-          const href = [casePath(home, 'afandi-group'), casePath(home, 'uae-tax'), gallery, casePath(home, 'taxi-fuel')][index];
+          const href = [casePath(home, 'afandi-group'), '#automation', gallery, casePath(home, 'taxi-fuel')][index];
           return (
             <article key={title} onPointerMove={lightCard} data-reveal="service" className="folio-service">
               <div className="folio-service__mark">
@@ -439,6 +440,7 @@ export function Portfolio() {
         <StudioRibbon />
         <SelectedWork />
         <DemoShelf />
+        <WorkflowShelf />
         <Photography />
         <WorkSection />
         <Services />

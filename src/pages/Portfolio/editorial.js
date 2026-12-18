@@ -27,7 +27,7 @@ export const editorial = {
     capabilitiesIntro: 'Bring me a product to launch, a workflow to improve, or an idea you need to test.',
     capabilities: [
       ['Websites & digital products', 'Design and build a public website, internal dashboard or interactive prototype. Plan for responsive layouts, multilingual content and the features people need to get things done.', 'See Afandi Group'],
-      ['AI & business workflows', 'Work through a manual process and identify which steps benefit from automation. Prototype the workflow, build in human review, and give the people using it visibility into the result.', 'See the UAE Tax Client Engine'],
+      ['Business automation & AI', 'I design workflows for sales, inventory and invoices. Start with one repetitive task, test the rules on sample records and decide which exceptions need a person.', 'Try three automation demos'],
       ['Visual design & photography', 'Build the visual identity for a product or launch through art direction, product photography and graphic design, then carry it through to the website and launch materials.', 'See the image gallery'],
       ['Engineering & prototyping', 'Turn technical requirements into an interface people can use. Test a first version against real constraints such as connectivity, hardware and small screens.', 'See Road Cost'],
     ],
@@ -73,7 +73,7 @@ export const editorial = {
     capabilitiesTitle: ['Was wir gemeinsam', 'entwickeln können'], capabilitiesIntro: 'Ob Produktlaunch, Workflow-Optimierung oder eine Idee, die Sie testen möchten – sprechen wir darüber.',
     capabilities: [
       ['Websites & digitale Produkte', 'Konzeption und Entwicklung öffentlicher Websites, interner Dashboards und interaktiver Prototypen. Responsive Layouts, Mehrsprachigkeit und nutzerorientierte Funktionen werden von Anfang an berücksichtigt.', 'Afandi Group ansehen'],
-      ['KI & Geschäftsprozesse', 'Manuelle Abläufe analysieren, sinnvolle Automatisierungsschritte identifizieren und einen Prototyp mit menschlichen Freigaben und nachvollziehbaren Ergebnissen entwickeln.', 'UAE Tax Client Engine ansehen'],
+      ['Automatisierung & KI', 'Ich entwickle Abläufe für Vertrieb, Lager und Rechnungsprüfung. Wir testen die Regeln mit Beispieldaten und legen fest, welche Fälle Menschen prüfen sollen.', 'Drei Automatisierungen testen'],
       ['Visuelles Design & Fotografie', 'Visuelle Identitäten für Produkte und Launches entwickeln – von Art Direction, Produktfotografie und Grafikdesign bis zur Umsetzung auf Websites und in Launch-Materialien.', 'Bildgalerie ansehen'],
       ['Engineering & Prototyping', 'Technische Anforderungen in nutzbare Oberflächen übersetzen und eine erste Version unter realen Bedingungen wie Konnektivität, Hardware und kleinen Displays testen.', 'Road Cost ansehen'],
     ],
@@ -114,7 +114,7 @@ export const editorial = {
     capabilitiesIntro: 'لنتحدث عن منتج تريد إطلاقه، أو سير عمل تريد تحسينه، أو فكرة تريد اختبارها.',
     capabilities: [
       ['مواقع ومنتجات رقمية', 'أصمّم وأطوّر المواقع ولوحات العمل الداخلية والنماذج التفاعلية، مع مراعاة الشاشات المختلفة وتعدّد اللغات والوظائف التي يحتاجها المستخدم.', 'شاهد مجموعة الأفندي'],
-      ['ذكاء اصطناعي وأتمتة الأعمال', 'أحلّل الخطوات اليدوية وأحدّد ما يستحق الأتمتة، ثم أبني نموذجًا يبيّن النتائج بوضوح ويترك القرار النهائي بيد الإنسان.', 'شاهد محرك ضريبة الشركات'],
+      ['أتمتة الأعمال والذكاء الاصطناعي', 'أصمّم مسارات لأتمتة المبيعات والمخزون والفواتير. نبدأ بمهمة متكررة ونختبر قواعدها ببيانات تجريبية ونحدّد الحالات التي تحتاج إلى تدخّل بشري.', 'جرّب ثلاثة نماذج للأتمتة'],
       ['تصميم بصري وتصوير', 'أبني لغة بصرية للمنتج أو الإطلاق، من الإخراج الفني وتصوير المنتجات والتصميم الغرافيكي إلى تطبيقها على الموقع ومواد الإطلاق.', 'شاهد معرض الصور'],
       ['هندسة ونماذج أولية', 'أحوّل المتطلبات التقنية إلى واجهة قابلة للاستخدام وأختبر النسخة الأولى ضمن ظروف فعلية تشمل الاتصال والأجهزة والشاشات الصغيرة.', 'شاهد Road Cost'],
     ],

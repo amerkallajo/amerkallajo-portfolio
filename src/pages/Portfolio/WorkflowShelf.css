@@ -1,0 +1,23 @@
+.folio .workflow-shelf { padding-block: 0 var(--space-section); scroll-margin-top: calc(var(--header) + 24px); }
+.workflow-intro { display: flex; flex-wrap: wrap; align-items: end; gap: 1.5rem 4rem; margin-block-end: clamp(24px, 3vw, 46px); }
+.workflow-intro .folio-display { flex: 1 1 9em; font-size: clamp(2.2rem, 5vw, 6rem); overflow-wrap: anywhere; }
+.workflow-intro p { flex: 1 1 22rem; max-width: 48ch; font-size: clamp(1rem, 1.2vw, 1.25rem); color: var(--muted); margin: 0; }
+.workflow-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px,1.5vw,28px); }
+.workflow-grid .workflow-link { --tone: #c4a4ff; --accent: #7844c331; display: flex; flex-direction: column; border-radius: 24px; padding: 14px clamp(22px,2.1vw,36px) 25px; background: radial-gradient(ellipse at 50% 20%,var(--accent),transparent 60%),#131222; border: 1px solid var(--line); }
+.workflow-grid .workflow-link:nth-child(2) { --tone: #75dcff; --accent: #2265aa32; }
+.workflow-grid .workflow-link:nth-child(3) { --tone: #6af1c6; --accent: #168d7833; }
+.workflow-grid .workflow-link img { display: block; width: 100%; height: auto; margin: 2px 0 16px; }
+.workflow-grid .workflow-link h3 { font-size: clamp(1.25rem,2vw,2.2rem); line-height: 1.22; font-weight: 600; letter-spacing: -.03em; overflow-wrap: anywhere; hyphens: auto; }
+html[lang=ar] .workflow-grid .workflow-link h3 { letter-spacing: 0; line-height: 1.55; }
+.workflow-link p { font-size: clamp(.97rem,1.13vw,1.15rem); color: var(--muted); margin: .75rem 0 1.5rem; }
+.workflow-link > span { display: flex; align-items: center; gap: .6rem; color: var(--tone); margin-top: auto; font-weight: 600; }
+.workflow-link > span span { font-size: 1.3em; transform: scaleX(var(--arrow-direction,1)); }
+.workflow-grid .workflow-link:is(:hover,:focus-visible) { border-color: var(--tone); }
+@media (max-width: 850px) {
+  .workflow-grid { grid-template-columns: minmax(0,1fr); }
+  .workflow-grid .workflow-link img { max-width: 330px; align-self: center; margin-block: 0 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-grid .workflow-link { transition: border-color .2s, translate .25s; }
+  .workflow-grid .workflow-link:hover { translate: 0 -4px; }
+}
