@@ -1,26 +1,18 @@
+import { drawFlake, scatter, snowPosition } from './snowfall.js';
 import { iconSets } from './rainIcons.js';
 import { clamp, fitCanvas, sprite } from './rainSprites.js';
 
 const colors = ['#c97cff', '#a28bff', '#58baff', '#de75ff'];
 
-// Stagger the lanes, keeping the icons within a lane equally spaced. This
-// gives the still frame a deliberate layout and avoids bunching over time.
-function makeDrops(compact) {
-  const lanes = compact
-    ? [.031, .145, .284, .425, .575, .716, .855, .969]
-    : [.026, .073, .12, .17, .218, .277, .34, .42, .5, .58, .66, .723, .782, .83, .88, .927, .974];
-  const rows = compact ? 6 : 5;
-  return lanes.flatMap((x, lane) => Array.from({ length: rows }, (_, row) => {
-    const index = lane * rows + row;
-    const name = iconSets.hero[(index * 13 + lane * 2) % iconSets.hero.length];
-    const color = colors[(lane + row * 3) % colors.length];
+function makeDrops(width, height, compact) {
+  return scatter(compact ? 48 : 85, width, height).map((flake, index) => {
+    const name = iconSets.hero[(index * 13) % iconSets.hero.length];
+    const color = colors[index % colors.length];
     return {
-      x, phase: (row + (lane * .618 + .23) % 1) / rows,
-      speed: .043 + .009 * (lane * 3 % 5),
-      scale: .68 + .11 * ((index * 3) % 5),
+      flake, scale: .68 + .11 * ((index * 3) % 5),
       image: sprite(color, name), streak: sprite(color),
     };
-  }));
+  });
 }
 
 export function animateSky(sky) {
@@ -73,7 +65,7 @@ export function animateSky(sky) {
     // Distant, slower pinpoints add depth between the falling streaks.
     ctx.fillStyle = '#e6ccff';
     for (let i = 0; i < count; i++) {
-      const x = width * ((i * .2917) % 1);
+      const x = width * ((i * .2917) % 1) + 8 * Math.sin(time * .4 + i);
       const y = height * ((i * .1618 + time * .018) % 1);
       const size = i % 4 === 0 ? 2 : 1;
       ctx.globalAlpha = visibility(x, y, 0) * (.44 + .34 * Math.sin(i + time * 1.8));
@@ -88,23 +80,26 @@ export function animateSky(sky) {
     }
     for (let i = 0; i < count; i++) {
       const depth = ((i * 13) % 17) / 17;
-      const x = width * ((i * .618034 + .02) % 1) + 10 * pointerX * depth;
+      const x = width * ((i * .618034 + .02) % 1)
+        + depth * (10 * pointerX + 16 * Math.sin(time * (.44 + depth * .3) + i));
       const y = height * ((i * .4132 + Math.sin(i * 42) * .15 + .16 + time * (.063 + depth * .126)) % 1);
       const length = height * (.08 + depth * .18);
       const beam = 12 + depth * 22;
       ctx.globalAlpha = visibility(x, y, 0) * (.25 + .72 * depth);
       trail(streaks[i % 4], x, y, beam, length);
     }
-    for (const [i, drop] of drops.entries()) {
-      const x = width * drop.x + (compact ? 1.4 : 5) * Math.sin(time + i) + pointerX * (compact ? 1 : 9);
-      const y = height * ((drop.phase + time * drop.speed) % 1);
-      const size = Math.min(44, Math.max(21, width * .026), height * .062) * drop.scale;
-      const alpha = visibility(x, y, size);
+    const wind = Math.min(54, width * .035 + 8);
+    const baseSize = Math.min(44, Math.max(21, width * .026), height * .062);
+    const foreground = [];
+    for (const drop of drops) {
+      const position = snowPosition(drop.flake, time, width, height, height * .052, wind);
+      // Bias the cloud toward the open space on either side of the name.
+      const offset = Math.sin(2 * Math.PI * position.x / width) * width * (compact ? .082 : .045);
+      position.x += pointerX * (compact ? 1 : 9) - offset;
+      const size = baseSize * drop.scale;
+      const alpha = visibility(position.x, position.y, size);
       if (!alpha) continue;
-      ctx.globalAlpha = alpha * .58;
-      trail(drop.streak, x, y - size * .58, 22, size * 3);
-      ctx.globalAlpha = alpha * (.5 + .43 * drop.scale);
-      ctx.drawImage(drop.image, x - size, y - size, size * 2, size * 2);
+      drawFlake(ctx, drop.image, drop.streak, position, size, alpha * (.5 + .43 * drop.scale), foreground);
     }
   }
 
@@ -113,7 +108,7 @@ export function animateSky(sky) {
     height = sky.offsetHeight;
     if (compact !== (width <= 740)) {
       compact = width <= 740;
-      if (ctx) drops = makeDrops(compact);
+      if (ctx) drops = makeDrops(width, height, compact);
     }
     introTop = copy.offsetTop - sky.offsetTop;
     introBottom = introTop + copy.offsetHeight;
