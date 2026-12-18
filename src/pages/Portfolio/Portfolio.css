@@ -69,6 +69,8 @@ html[lang=ar] .folio :is(.folio-display,.folio-label) { letter-spacing: 0; line-
     box-shadow: 0 1px 0 #a49fff2b;
   }
   .folio :where([id],a,button,input,summary,textarea) { scroll-margin-block-start: calc(var(--header) + 10px); }
+  /* The sticky controls are already visible when focused by keyboard. */
+  .folio-header :is(a,button) { scroll-margin-block-start: 0; }
 }
 .folio-header__inner { display: flex; align-items: center; justify-content: space-between; min-height: var(--header); gap: 1rem; }
 .folio-brand { display: inline-flex; gap: .7rem; align-items: center; width: fit-content; font-weight: 700; }
@@ -116,7 +118,7 @@ html[lang=ar] .folio-hero__foot p { line-height: 1.78; letter-spacing: 0; font-w
 .folio-instrument__caption-title { display: inline-flex; gap: .6rem; align-items: center; }
 .folio-instrument__caption-title i { width: .43rem; height: .43rem; background: var(--acid); rotate: 45deg; }
 
-.folio-selected { background: var(--paper); padding-block: var(--space-section); }
+.folio-selected { padding-block: var(--space-section); }
 .folio-section-head { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .7fr); gap: 2rem; align-items: end; margin-bottom: clamp(32px, 5vw, 82px); }
 .folio-section-head > p { max-inline-size: 36ch; font-size: clamp(1rem, 1.35vw, 1.23rem); }
 .folio-selected__head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; margin-bottom: clamp(28px, 4vw, 64px); }
@@ -161,7 +163,7 @@ html[lang=ar] .folio-showcase__caption h3 { letter-spacing: 0; line-height: 1.4;
 .folio-showcase__link:hover .folio-plate__browser { transform: translate(-1%, -2%); }
 .folio-showcase__link:hover .folio-plate__phone { transform: translate(3%, -4%); }
 
-.folio-photography { background: radial-gradient(ellipse at 64% 35%,#391a61,transparent 58%),linear-gradient(125deg,#181326,#101629); color: white; --muted: #ccc9df; --acid: #bbabff; padding-block: clamp(48px, 5.5vw, 88px); }
+.folio-photography { --rain-ground: radial-gradient(ellipse at 64% 35%,#391a61,transparent 58%),linear-gradient(125deg,#181326,#101629); color: white; --muted: #ccc9df; --acid: #bbabff; padding-block: clamp(48px, 5.5vw, 88px); }
 .folio-photography__inner { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr); align-items: center; gap: clamp(24px, 4.8vw, 70px); }
 .folio-photography__copy { display: grid; gap: 1.2rem; }
 .folio-photography__copy .folio-label { color: var(--acid); }
@@ -185,7 +187,7 @@ html[lang=ar] .folio-showcase__caption h3 { letter-spacing: 0; line-height: 1.4;
 .folio-services__technical { margin-block-start: 1.25rem; color: var(--acid); }
 html[lang="ar"] .folio-service h3 { letter-spacing: 0; line-height: 1.38; }
 
-.folio-about { background: radial-gradient(ellipse at 38% 50%, #1a1235, var(--paper) 76%); padding-block: var(--space-section); }
+.folio-about { --rain-ground: radial-gradient(ellipse at 38% 50%, #1a1235, var(--paper) 76%); padding-block: var(--space-section); }
 .folio-about__inner { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: clamp(26px,6vw,100px); align-items: center; }
 .folio-about img { inline-size: 100%; max-inline-size: 430px; block-size: auto; border-radius: 25px; }
 .folio-about .folio-label { color: var(--muted-ink); margin-block-end: 1.4rem; }
@@ -194,7 +196,7 @@ html[lang="ar"] .folio-service h3 { letter-spacing: 0; line-height: 1.38; }
 .folio-about .folio-about__lead { font-size: clamp(1.08rem, 2vw, 1.52rem); line-height: 1.43; }
 .folio-about__links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 
-.folio-api { padding-block: var(--space-section); background: var(--night-deep); color: white; --muted: #c3bfd5; --line: #ffffff52; --acid: #b7aaff; }
+.folio-api { padding-block: var(--space-section); color: white; --muted: #c3bfd5; --line: #ffffff52; --acid: #b7aaff; }
 .folio-api__intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(24px,5vw,85px); align-items: start; padding-block-end: clamp(24px,4vw,55px); }
 .folio-api__intro .folio-display { text-align: start; font: 600 clamp(3rem, 6vw, 7rem)/.95 'Space Grotesk Variable', Arial, sans-serif; letter-spacing: -.06em; }
 [dir="rtl"] .folio-api__intro .folio-display { text-align: right; }
@@ -260,7 +262,7 @@ html[lang="ar"] .folio .folio-technical .section-heading h2 { font-size: clamp(1
 .folio-api__docs a { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; }
 .folio-api__docs a:hover { text-decoration: underline; }
 
-.folio-footer { background: radial-gradient(ellipse at 58% 125%,#4a1f89,transparent 70%),#080812; position: relative; isolation: isolate; overflow: clip; color: var(--ink); padding-block-start: clamp(56px,8vw,130px); }
+.folio-footer { --rain-ground: radial-gradient(ellipse at 58% 125%,#4a1f89,transparent 70%),#080812; background: var(--rain-ground); position: relative; isolation: isolate; overflow: clip; color: var(--ink); padding-block-start: clamp(56px,8vw,130px); }
 .folio-footer__main { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,.5fr); align-items: end; gap: clamp(24px,5vw,120px); padding-block: 1.65rem clamp(48px,6vw,92px); }
 .folio-footer__main > div { display: grid; gap: .9rem; max-inline-size: 29ch; }
 .folio-footer__email { text-align: start; overflow-wrap: anywhere; font-weight: 650; }

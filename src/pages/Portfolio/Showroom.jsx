@@ -76,7 +76,7 @@ export function DemoShelf() {
   const projects = localizeProjects(lang);
   const ui = labels[lang];
   return (
-    <section className="demo-shelf folio-frame" id="demos" aria-labelledby="demos-title">
+    <section className="demo-shelf folio-frame" id="demos" data-rain="demos" aria-labelledby="demos-title">
       <div className="folio-section-head" data-reveal="heading">
         <h2 className="folio-display" id="demos-title">{ui.title}<i aria-hidden="true">.</i></h2>
         <p>

@@ -6,6 +6,7 @@ import Lightbox from '../../components/Lightbox/Lightbox';
 import { useLang } from '../../i18n/useLang.js';
 import { PROFILE } from '../../data/humanApi.js';
 import { collection } from './collection.js';
+import { RainFrame } from '../Portfolio/CreativeRain.jsx';
 import { Arrow, Contact, Header } from '../Portfolio/Portfolio.jsx';
 import { editorial } from '../Portfolio/editorial.js';
 import styles from './ProductPage.module.css';
@@ -67,9 +68,9 @@ function ProductPage() {
   }
 
   return (
-    <div className="folio">
+    <RainFrame>
       <Header />
-      <main className={styles.productPage} id="top">
+      <main className={styles.productPage} data-rain="design" id="top">
         <div className="folio-frame">
           <Link className={`folio-inline ${styles.back}`} to={`${home}#photography-title`}>
             <Arrow direction="inline" /> {ui.back}
@@ -117,7 +118,7 @@ function ProductPage() {
       {selectedIndex >= 0 && (
         <Lightbox images={items} selectedIndex={selectedIndex} opener={opener} onStep={id => syncAddress(filter, id)} onClose={() => { syncAddress(filter); setOpener(null); }} />
       )}
-    </div>
+    </RainFrame>
   );
 }
 

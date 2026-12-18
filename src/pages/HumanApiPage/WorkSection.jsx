@@ -175,7 +175,7 @@ function WorkSection() {
   }, [hash, all]);
 
   return (
-    <section className="folio-archive folio-frame" id="work" aria-labelledby="work-title">
+    <section className="folio-archive folio-frame" id="work" data-rain="index" aria-labelledby="work-title">
       <div data-reveal="heading" className="folio-archive__head">
         <div>
           <p className="folio-label">{copy.count(PROJECTS.length)}</p>

@@ -1,7 +1,7 @@
 .productPage {
   --halo: 82%;
   color: var(--ink);
-  background:
+  --rain-ground:
     radial-gradient(ellipse 52vw 38rem at var(--halo) 12rem, #7850f01f, transparent),
     radial-gradient(ellipse 40vw 35rem at calc(100% - var(--halo)) 8rem, #36309921, transparent),
     var(--paper);

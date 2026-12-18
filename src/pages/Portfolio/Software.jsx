@@ -34,7 +34,7 @@ export default function Software({ projects, lang }) {
   const current = items[active];
   const ui = labels[lang];
   return (
-    <section className="software" id="software" aria-labelledby="software-title">
+    <section className="software" id="software" data-rain="software" aria-labelledby="software-title">
       <h3 id="software-title" data-reveal="heading">{ui.title}</h3>
       <div className="software__body" data-reveal="caption">
         <div className="software__list">

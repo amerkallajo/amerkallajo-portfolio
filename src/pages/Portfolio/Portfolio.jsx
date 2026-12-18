@@ -13,7 +13,7 @@ import WorkSection from '../HumanApiPage/WorkSection.jsx';
 import { casePath, cases } from './cases.js';
 import { editorial } from './editorial.js';
 import { copyText } from '../../utils/copyText.js';
-import CreativeRain from './CreativeRain.jsx';
+import CreativeRain, { RainFrame, RainButton } from './CreativeRain.jsx';
 import LightTrails from './LightTrails.jsx';
 import { useScrollMotion } from './useScrollMotion.js';
 import './Portfolio.css';
@@ -94,6 +94,7 @@ export function Header() {
             {Object.entries({ ar: 'العربية', en: 'English', de: 'Deutsch' }).map(([code, label]) =>
               <a className="folio-language" key={code} href={`${languageHref(code)}${hash}`} lang={code} hrefLang={code} title={label} aria-label={label} aria-current={code === lang ? 'page' : undefined}>{code.toUpperCase()}</a>)}
           </div>
+          <RainButton />
           <a className="folio-header__contact" href="#contact">{copy.sayHello}<Arrow /></a>
         </div>
       </div>
@@ -127,7 +128,7 @@ export function Hero({ artwork, workHref = '#selected-work' }) {
           </div>
         </div>
       </div>
-      {artwork ?? <CreativeRain lang={lang} />}
+      {artwork ?? <CreativeRain />}
       {!artwork && <a className="folio-scroll" href={workHref}>
         <span aria-hidden="true" />
         {{ ar: 'مرّر للاستكشاف', en: 'Scroll to explore', de: 'Weiter scrollen' }[lang]}
@@ -194,7 +195,7 @@ function SelectedWork() {
   const { copy } = useEditorial();
   const [garden, ...projects] = useCaseStudies();
   return (
-    <section className="folio-selected" id="selected-work" aria-labelledby="selected-title">
+    <section className="folio-selected" data-rain="work" id="selected-work" aria-labelledby="selected-title">
       <div className="folio-frame">
         <div data-reveal="heading" className="folio-selected__head">
           <div>
@@ -242,7 +243,7 @@ function SelectedWork() {
 function Photography() {
   const { copy, photos: gallery, lang } = useEditorial();
   return (
-    <section className="folio-photography" aria-labelledby="photography-title">
+    <section className="folio-photography" data-rain="design" aria-labelledby="photography-title">
       <div className="folio-frame folio-photography__inner">
         <div data-reveal="caption" className="folio-photography__copy">
           <p className="folio-label">{copy.photosLabel}</p>
@@ -292,7 +293,7 @@ function lightCard(event) {
 function Services() {
   const { copy, photos: gallery, home } = useEditorial();
   return (
-    <section className="folio-services folio-frame" id="capabilities" aria-labelledby="capabilities-title">
+    <section className="folio-services folio-frame" data-rain="services" id="capabilities" aria-labelledby="capabilities-title">
       <div data-reveal="heading" className="folio-section-head">
         <h2 id="capabilities-title" className="folio-display">{copy.capabilitiesTitle[0]}<br /> <em>{copy.capabilitiesTitle[1]}</em></h2>
         <p>{copy.capabilitiesIntro}</p>
@@ -322,7 +323,7 @@ function Services() {
 function About() {
   const { copy, lang } = useEditorial();
   return (
-    <section className="folio-about" id="profile" aria-labelledby="profile-title">
+    <section className="folio-about" data-rain="about" id="profile" aria-labelledby="profile-title">
       <div className="folio-frame folio-about__inner">
         <div data-scroll data-reveal="portrait" className="folio-portrait">
           <img src="/images/studio/portrait.webp" alt={copy.aboutPhoto} width="640" height="640" loading="lazy" decoding="async" />
@@ -356,7 +357,7 @@ function HumanApi() {
     }
   }
   return (
-    <section className="folio-api" id="human-api" aria-labelledby="human-api-title">
+    <section className="folio-api" data-rain="api" id="human-api" aria-labelledby="human-api-title">
       <div className="folio-frame">
         <div data-reveal="heading" className="folio-api__intro">
           <div>
@@ -402,7 +403,7 @@ function HumanApi() {
 export function Contact() {
   const { copy, lang, home } = useEditorial();
   return (
-    <footer className="folio-footer" id="contact" data-scroll>
+    <footer className="folio-footer" data-rain="contact" id="contact" data-scroll>
       <LightTrails />
       <div className="folio-frame">
         <p className="folio-label">{copy.contactLabel}</p>
@@ -431,7 +432,7 @@ export function Contact() {
 
 export function Portfolio() {
   return (
-    <div className="folio folio-home">
+    <RainFrame home>
       <Header />
       <main>
         <Hero />
@@ -445,7 +446,7 @@ export function Portfolio() {
         <HumanApi />
       </main>
       <Contact />
-    </div>
+    </RainFrame>
   );
 }
 
@@ -456,9 +457,9 @@ function CaseArticle({ item, next }) {
   }, [item.title, copy.brand]);
 
   return (
-    <div className="folio">
+    <RainFrame>
       <Header />
-      <main className="folio-case" id="top">
+      <main className="folio-case" data-rain="work" id="top">
         <div className="folio-frame">
           <Link className="folio-inline folio-case__back" to={`${home}#selected-work`}>{copy.explore}<Arrow direction="inline" /></Link>
           <CasePreview key={item.id} item={item} copy={copy} />
@@ -484,7 +485,7 @@ function CaseArticle({ item, next }) {
         </div>
       </main>
       <Contact />
-    </div>
+    </RainFrame>
   );
 }
 

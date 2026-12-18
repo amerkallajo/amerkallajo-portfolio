@@ -63,7 +63,7 @@ html[lang=ar] .folio-hero__title span:nth-child(2) { padding: .2em .08em .35em; 
   text-shadow: 0 0 18px #aa5bff; font-family: system-ui,sans-serif;
 }
 .folio-ribbon__track span:nth-child(even) i { color: var(--cyan); text-shadow: 0 0 18px #25c6ff; }
-.folio-selected { background: radial-gradient(ellipse at 24% 29%,#1a102f,transparent 58%),var(--paper); }
+.folio-selected { --rain-ground: radial-gradient(ellipse at 24% 29%,#1a102f,transparent 58%),var(--paper); }
 .folio-plate {
   border: 1px solid #d5cdff40;
   box-shadow: 0 24px 70px -24px #000b, 0 0 44px -19px var(--plate-light);
@@ -93,7 +93,7 @@ html[lang=ar] .folio-hero__title span:nth-child(2) { padding: .2em .08em .35em; 
   border-radius: 26px; box-shadow: -15px -14px 58px #39c7ff1f, 20px 30px 60px #7f39ff44;
 }
 .folio-api {
-  background: radial-gradient(ellipse at 20% 0%, #27164a99, transparent 70%), var(--night-deep);
+  --rain-ground: radial-gradient(ellipse at 20% 0%, #27164a99, transparent 70%), var(--night-deep);
   border-top: 1px solid var(--line);
 }
 .folio-api__intro .folio-display i { text-shadow: 0 0 24px #9651ff; }
