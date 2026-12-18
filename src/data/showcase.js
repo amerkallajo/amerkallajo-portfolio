@@ -22,9 +22,10 @@ function originalDemo({ id, url }, lang) {
 
 function screenshot({ id, image }, lang, translated) {
   if (studio.has(id)) return '/images/studio/' + id + (lang === 'en' ? '' : '-' + lang) + '.webp';
-  if (id === 'fc-adler' || id === 'kraftwerk' || id === 'brutal-burger') return image;
   if (id === 'rillo') return '/images/work/rillo-poster-' + lang + '.webp';
-  if (translated) return '/images/work/' + id + '-' + lang + '.webp';
+  if (translated || ['fc-adler', 'kraftwerk', 'brutal-burger'].includes(id)) {
+    return '/images/work/' + id + '-' + lang + '.webp';
+  }
   if (id === 'eyad' && lang === 'ar') return '/images/work/eyad-ar.webp';
   if (lang !== 'en' && (queryLanguage.has(id) || id === 'damablitz')) {
     return image.replace('.webp', '-' + lang + '.webp');
